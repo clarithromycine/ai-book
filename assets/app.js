@@ -36,6 +36,31 @@
     el.addEventListener('click', function () { setSidebar(false); });
   });
 
+  /* 左侧目录：让当前章节在目录中可见（页面加载时不要在顶部，切换章节也保持定位） */
+  var sideBar = $('#sidebar');
+  function centerActiveInSidebar(smooth) {
+    if (!sideBar) return;
+    var act = $('.side-link.is-active, .side-part-title.is-active, .side-top-link.is-active', sideBar);
+    if (!act) return;
+    var box = sideBar.getBoundingClientRect();
+    var r = act.getBoundingClientRect();
+    if (!box.height) return;
+    var target = sideBar.scrollTop + (r.top - box.top) - (box.height * 0.36 - r.height / 2);
+    var max = sideBar.scrollHeight - sideBar.clientHeight;
+    target = Math.max(0, Math.min(max, target));
+    if (smooth && typeof sideBar.scrollTo === 'function') {
+      sideBar.scrollTo({ top: target, behavior: 'smooth' });
+    } else {
+      sideBar.scrollTop = target;
+    }
+  }
+  centerActiveInSidebar(false);
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      if (!doc.body.classList.contains('sidebar-open')) centerActiveInSidebar(false);
+    });
+  }
+
   /* ------------------------- 滚动：顶部栏 / 进度 / 目录高亮 / 回顶 ------------------------- */
   var topbar = $('#topbar');
   var progressBar = $('#progressBar');
