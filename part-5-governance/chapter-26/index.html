@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十六章　AI 质量管理 · AI Native 应用开发框架</title>
+<meta name="description" content="在一个传统的学习管理应用中，如果教师已经输入了练习内容、标准答案和评分规则，软件需要保障学生能够访问正确的任务、提交答案并获得符合规则的评分。研发人员可以围绕这些功能建立相对确定的…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十六章　AI 质量管理 · AI Native 应用开发框架">
+<meta property="og:description" content="在一个传统的学习管理应用中，如果教师已经输入了练习内容、标准答案和评分规则，软件需要保障学生能够访问正确的任务、提交答案并获得符合规则的评分。研发人员可以围绕这些功能建立相对确定的…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a><span class="crumb-sep">/</span><span>第 26 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十六章　AI 质量管理</h1>
+        
+        <p class="doc-meta">约 9,881 字 · 阅读约 24 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#261-从软件功能正确性走向业务活动质量" data-toc-id="261-从软件功能正确性走向业务活动质量">26.1 从软件功能正确性走向业务活动质量</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#建立面向业务活动的质量观察对象" data-toc-id="建立面向业务活动的质量观察对象">建立面向业务活动的质量观察对象</a></li>
+<li><a class="toc-link toc-l3" href="#从质量问题反向寻找责任边界" data-toc-id="从质量问题反向寻找责任边界">从质量问题反向寻找责任边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#262-将业务质量要求转化为可评价的条件" data-toc-id="262-将业务质量要求转化为可评价的条件">26.2 将业务质量要求转化为可评价的条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分能够精确判断的条件与需要综合评价的要求" data-toc-id="区分能够精确判断的条件与需要综合评价的要求">区分能够精确判断的条件与需要综合评价的要求</a></li>
+<li><a class="toc-link toc-l3" href="#让检查结果能够支持下一步行动" data-toc-id="让检查结果能够支持下一步行动">让检查结果能够支持下一步行动</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#263-事前规范与事后检查的统一设计" data-toc-id="263-事前规范与事后检查的统一设计">26.3 事前规范与事后检查的统一设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在产物形成之后建立专门的评价环节" data-toc-id="在产物形成之后建立专门的评价环节">在产物形成之后建立专门的评价环节</a></li>
+<li><a class="toc-link toc-l3" href="#使评价过程具有适当的独立性" data-toc-id="使评价过程具有适当的独立性">使评价过程具有适当的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#264-从单次产物审核走向连续业务治理" data-toc-id="264-从单次产物审核走向连续业务治理">26.4 从单次产物审核走向连续业务治理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让不同类型的反馈获得不同的处理方式" data-toc-id="让不同类型的反馈获得不同的处理方式">让不同类型的反馈获得不同的处理方式</a></li>
+<li><a class="toc-link toc-l3" href="#在业务恢复时重新建立质量条件" data-toc-id="在业务恢复时重新建立质量条件">在业务恢复时重新建立质量条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#265-观察执行质量与业务完成情况" data-toc-id="265-观察执行质量与业务完成情况">26.5 观察执行质量与业务完成情况</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用实际事件而非执行叙述建立证据" data-toc-id="利用实际事件而非执行叙述建立证据">利用实际事件而非执行叙述建立证据</a></li>
+<li><a class="toc-link toc-l3" href="#从执行观察中确定需要改善的环节" data-toc-id="从执行观察中确定需要改善的环节">从执行观察中确定需要改善的环节</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#266-建立可持续演进的业务评价体系" data-toc-id="266-建立可持续演进的业务评价体系">26.6 建立可持续演进的业务评价体系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将评价机制与应用的演进过程联系起来" data-toc-id="将评价机制与应用的演进过程联系起来">将评价机制与应用的演进过程联系起来</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#267-学习管理应用的质量治理设计" data-toc-id="267-学习管理应用的质量治理设计">26.7 学习管理应用的质量治理设计</a>
+
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="261-从软件功能正确性走向业务活动质量" tabindex="-1">26.1 从软件功能正确性走向业务活动质量<a class="heading-anchor" href="#261-从软件功能正确性走向业务活动质量" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在一个传统的学习管理应用中，如果教师已经输入了练习内容、标准答案和评分规则，软件需要保障学生能够访问正确的任务、提交答案并获得符合规则的评分。研发人员可以围绕这些功能建立相对确定的测试条件。引入 AI 之后，教师可能只提出一个训练目标，由 AI 根据学生近期的学习情况决定题目内容、难度和评价方式。即使应用中的所有业务接口都正常工作，最终提供给学生的练习仍然可能存在问题，因为练习本身的设计及其对学生的适用性已经成为业务活动的一部分。</p>
+<p>这类变化使软件质量的观察范围有所扩大。此前我们主要检查程序是否按照设计完成了预定操作，现在还需要检查由 AI 动态形成的业务方案是否符合目标、所使用的认识是否可靠、执行过程是否正确，以及交付结果是否具有实际价值。程序的功能正确性依然是基础条件，但它无法独立覆盖这些新增要求。例如，一个应用可以可靠地保存并发布一份练习，然而其中某道题可能存在两个合理答案，或者练习实际考察的知识并不属于本次训练目标。对此，仅仅检查任务是否发布成功显然是不够的。</p>
+<h3 id="建立面向业务活动的质量观察对象" tabindex="-1">建立面向业务活动的质量观察对象<a class="heading-anchor" href="#建立面向业务活动的质量观察对象" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在第二篇中，我们研究了业务认知和业务策略的形成及其使用方式。它们为 AI 开展业务活动提供了重要依据，但自身也可能存在质量问题。一份学习认知可能将某一次偶然失误解释为稳定的知识缺陷，一项已经过时的训练策略也可能继续影响题目设计。如果业务活动建立在这些信息之上，即使 AI 很好地遵守了相关策略，最终结果仍有可能偏离实际需求。因此，质量管理需要从生成结果进一步向前追溯，检查支持业务活动的认知和策略是否准确、完整及适用。</p>
+<p>另一方面，即使相关认知具有足够质量，执行过程中也可能出现遗漏或误用。AI 可能读取了正确的学习认知，却没有利用其中关于阅读题干扰项的要求；也可能正确分析了训练需求，但尚未将题目保存到应用中便宣告任务完成。这里涉及两种不同的问题，前者是认知和策略的应用质量，后者是业务执行质量。两种问题可能同时发生，也可能各自独立存在。在设计质量检查机制时，应使这些情况能够被区分和定位，而不能仅用一个总体评价代替具体判断。</p>
+<figure class="fig"><img src="../../assets/img/9b259c48-d10b-5f75-9b5c-c7c2eb8a0fcf.svg" alt="AI 参与业务活动后的质量观察范围" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-1</span><span class="fig-txt">AI 参与业务活动后的质量观察范围</span></figcaption></figure>
+<p>本书将 AI 质量管理理解为：围绕 AI 参与的业务活动，对支撑活动的认知与策略、实际执行过程及业务结果建立质量要求、观察和评价机制，并依据实际证据持续改善这些要素的工程活动。这个概念关注的是应用中的业务质量，不局限于基础模型的能力评价，也不意味着将整个业务活动的质量责任交给 AI。传统程序、业务人员以及 AI 所承担的职责，需要共同纳入相应的治理设计之中。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-1</span><span class="fig-txt">不同质量对象的主要观察内容</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>质量对象</th>
+<th>需要回答的问题</th>
+<th>典型证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务认知与策略</td>
+<td>依据是否可靠、完整、适用</td>
+<td>原始事实、版本、适用条件</td>
+</tr>
+<tr>
+<td>业务活动执行</td>
+<td>是否正确利用认知、完成必要操作</td>
+<td>召回记录、操作事件、状态变化</td>
+</tr>
+<tr>
+<td>业务产物</td>
+<td>内容是否正确、完整、符合要求</td>
+<td>实际产物、规则检查、专业评价</td>
+</tr>
+<tr>
+<td>业务结果</td>
+<td>是否实现了本次业务目标</td>
+<td>权威业务状态、用户验收、后续反馈</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="从质量问题反向寻找责任边界" tabindex="-1">从质量问题反向寻找责任边界<a class="heading-anchor" href="#从质量问题反向寻找责任边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果学习练习出现错误，可以先检查错误是否来自基础事实。例如，AI 所获得的知识范围是否与学生当前学习阶段一致，题目所引用的文章是否完整。然后再检查策略是否适用、生成内容是否遵循要求，以及后续检查是否发现了问题。对于已经出现的业务错误，还应检查应用是否能够阻止不合格任务进入正式发布状态，或者能够根据影响范围进行纠正。这样的分析方式能够帮助团队确定应该改善认知、生成过程、检查方法还是业务系统，而不会将所有错误简单归因于模型能力不足。</p>
+<p>质量要求也需要根据实际业务活动确定。一个只用于讨论学习方向的初步建议，可以允许存在尚未验证的假设；准备正式发布给学生的训练任务，则需要更加明确的内容依据和评价条件。如果把两个阶段采用同样的检查要求，可能既增加探索阶段的成本，又未能充分保护正式活动的质量。因此，质量管理应当与业务活动的实际阶段、风险及使用目的建立联系，而不只是对 AI 的所有输出实施一套固定的评价流程。</p>
+<h2 id="262-将业务质量要求转化为可评价的条件" tabindex="-1">26.2 将业务质量要求转化为可评价的条件<a class="heading-anchor" href="#262-将业务质量要求转化为可评价的条件" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当业务人员提出希望 AI 生成高质量的客户分析报告时，研发团队需要进一步理解什么样的报告能够支持实际工作。客户经理可能希望报告准确描述客户近期的业务状态，指出需要进一步关注的问题，并给出有事实依据的跟进建议。管理人员则可能更加关注报告是否覆盖了相关风险，以及是否能够区分已经确认的问题和初步判断。这些要求并不天然具有可以由程序直接判断的形式，只有将它们与具体业务用途建立关系，才可能进一步设计适当的评价方法。</p>
+<p>在设计质量条件时，可以从业务对象、目标和结果三个方面开展分析。首先确认哪些事实和认识是完成工作所需要的，其次明确业务活动希望获得怎样的结果，最后研究通过哪些证据可以判断结果是否符合预期。例如，对客户风险分析而言，订单状态、服务记录以及相关时间范围可能属于必需依据，报告中的风险判断需要与这些依据建立可理解的关系，而建议的合理性则需要结合客户经理的实际职责进行评价。这样形成的质量条件既能指导 AI 工作，也能够支持后续检查。</p>
+<h3 id="区分能够精确判断的条件与需要综合评价的要求" tabindex="-1">区分能够精确判断的条件与需要综合评价的要求<a class="heading-anchor" href="#区分能够精确判断的条件与需要综合评价的要求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>本书写作中采用的段落字数规范（具体实践见第28章），具有一个很有价值的特点：它能够通过程序进行确定性统计，但统计结果却不能直接代表整篇文章的质量。普通正文段落处于指定长度区间，可以作为写作风格的一项观察指标；定义、过渡以及某些独立观点则可能合理地偏离这个区间。如果为了使统计结果达到百分之百而将相互无关的论点强行合并，或者不断补充没有实际价值的文字，就会使一个原本用于改善阅读体验的要求反过来损害文章的质量。</p>
+<p>这种情况在其他业务活动中也很常见。对于学习任务，题目数量、选项格式以及引用的任务版本可以通过程序判断；题目是否真正考察了某种阅读能力，通常需要理解文章、题干、选项及学生的学习目标。某些判断可以通过构造答案和反例来增强可靠性，但仍然需要结合具体业务语义进行评价。团队应当根据要求的性质选择检查方法，而不是为了实现自动化评价，将所有质量要求强行转换为简单的数值指标。</p>
+<figure class="fig"><img src="../../assets/img/dbe790a2-e08e-5326-bf28-e1f0e4ed64a6.svg" alt="业务要求、评价条件与证据的对应关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-2</span><span class="fig-txt">业务要求、评价条件与证据的对应关系</span></figcaption></figure>
+<p>对于必须成立且能够确定判断的条件，应当尽量使用程序直接检查。例如，训练题的正确选项必须属于有效选项集合，正式发布的任务必须具有对应的业务记录。对于具有弹性的质量要求，可以建立相对明确的观察指标，同时保留合理例外和综合评价机制。对于尚未具备可靠评价方法的业务价值，应当先保留具体观察和判断依据，通过实际使用逐渐完善评价标准，而不宜过早赋予某个数值以精确判断业务质量的含义。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-2</span><span class="fig-txt">质量条件与检查方法的选择</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要求性质</th>
+<th>示例</th>
+<th>适合的检查方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>确定性条件</td>
+<td>正确选项存在、文件可打开</td>
+<td>程序检查</td>
+</tr>
+<tr>
+<td>柔性量化要求</td>
+<td>普通正文长度、训练难度范围</td>
+<td>统计与例外分析</td>
+</tr>
+<tr>
+<td>业务语义要求</td>
+<td>答案依据充分、建议适合客户</td>
+<td>AI 综合评价及证据核对</td>
+</tr>
+<tr>
+<td>高影响专业判断</td>
+<td>重大业务结论及关键取舍</td>
+<td>有权专业人员判断</td>
+</tr>
+<tr>
+<td>后续业务效果</td>
+<td>学习能力是否改善</td>
+<td>持续观察及对照验证</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="让检查结果能够支持下一步行动" tabindex="-1">让检查结果能够支持下一步行动<a class="heading-anchor" href="#让检查结果能够支持下一步行动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>质量评价的表达也会影响治理效果。如果一份练习仅被评价为不够理想，AI 很难据此确定应该修改哪些内容。更有价值的评价应指出具体问题、对应的质量要求、涉及的业务对象以及支持判断的证据。例如，某道阅读题的两个选项都能够从文章中的不同句子得到支持，因此不满足本次单项选择题应具有唯一合理答案的要求。这样的结果可以直接支持题目修正，也可以帮助未来的出题活动增加相关检查条件。</p>
+<p>评价标准本身也需要验证。团队可以使用已经获得人工确认的典型案例检查评价机制是否能够识别相应问题，同时观察是否会把合理的结果误判为错误。随着实际业务的开展，还应收集原有检查未能发现的问题及其影响，逐渐完善评价条件。对于已经能够可靠判断的要求，可以将其转化为可复用的检查能力；对于仍需要专业判断的要求，则应保留必要的人类参与及解释信息。评价机制的改进目标是提高业务结果的可靠性，而不是单纯提高自动审核的通过率。</p>
+<h2 id="263-事前规范与事后检查的统一设计" tabindex="-1">26.3 事前规范与事后检查的统一设计<a class="heading-anchor" href="#263-事前规范与事后检查的统一设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在建立质量要求之后，一种直观的做法是将这些要求作为业务策略提供给 AI，使它在开展活动时能够按照既定规范执行。例如，在生成阅读任务之前，可以提供文章难度、词汇使用、题目形式、答案依据及干扰项设计等方面的要求。相比让 AI 在缺乏相关认识的情况下自行决定如何出题，这些规范能够减少重复解释，并使生成的内容更接近业务人员的预期。对于持续开展的学习活动，事前规范也使已经形成的有效经验能够被后续工作继承。</p>
+<p>不过，本书的写作实践已经表明，规范的存在、规范被获取以及规范实际得到遵守，是不同的事情。即使 AI 获得了完整的写作要求，连续生成多个章节之后，产物仍可能逐渐偏离预期。业务人员也很难在事前穷举所有可能出现的问题，因此持续增加规范的详细程度，并不能确保所有业务结果都具有足够质量。规范过于庞大时，还需要考虑与当前任务真正相关的要求是否得到了清晰表达，以及新增要求是否与既有要求产生了冲突。</p>
+<h3 id="在产物形成之后建立专门的评价环节" tabindex="-1">在产物形成之后建立专门的评价环节<a class="heading-anchor" href="#在产物形成之后建立专门的评价环节" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于阅读题生成活动，可以在题目形成之后重新阅读文章、独立求解题目，并检查预定答案及其依据是否合理。此时审核活动所面对的是一个已经存在的具体产物，而不是对于未来产物的抽象要求。审核者可以根据实际题目发现先前规范没有覆盖的情况，也可以核查某项已经存在的规范是否得到了有效遵守。这种评价不必干预 AI 形成题目的每一步，但需要在正式发布之前完成与该业务风险相适应的检查。</p>
+<p>事后检查不能替代事前指导。如果完全不向 AI 提供本次训练目标以及已经形成的出题经验，审核过程就可能不断发现相同问题，并消耗大量时间进行修正。相反，如果只提供规范却没有适当的审核，就无法知道实际产物是否符合要求。将两者作为同一个质量治理过程进行设计，可以使生成阶段和评价阶段共享业务目标，又允许它们分别采用更加合适的工作方式。事前强调如何开展活动，事后强调通过实际证据判断活动质量。</p>
+<figure class="fig"><img src="../../assets/img/17b55c88-7e79-5494-84d0-38bb192fb852.svg" alt="事前规范、事中控制与事后检查的职责" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-3</span><span class="fig-txt">事前规范、事中控制与事后检查的职责</span></figcaption></figure>
+<p class="keyline">AI Native 应用的质量，需要通过事前规范与事后检查治理的有机结合来实现。</p>
+<p>对于权限、事务、数据完整性等不可违反的条件，第25章已经研究了相应的程序控制机制。它们应当在可能产生不允许的业务效果之前发挥作用，而不能依靠事后发现错误来代替。例如，未经确认的任务不能被正式发布，其他学生的信息不能被无权访问。这里的事后检查是相对于被评价的生成或执行环节而言的，并不一定发生在整个业务活动结束之后。一个练习草稿的事后检查，可以同时成为正式发布操作的前置条件。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-3</span><span class="fig-txt">质量治理在不同业务阶段的职责</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>主要职责</th>
+<th>学习任务中的示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事前规范</td>
+<td>提供目标、方法和质量要求</td>
+<td>明确本次阅读训练目标与出题策略</td>
+</tr>
+<tr>
+<td>事中控制</td>
+<td>保护不可违反的业务边界</td>
+<td>无有效确认不能正式发布</td>
+</tr>
+<tr>
+<td>事后检查</td>
+<td>评价已形成的内容及实际结果</td>
+<td>独立解题、检查答案依据</td>
+</tr>
+<tr>
+<td>反馈与修正</td>
+<td>修正产物并改善后续活动</td>
+<td>修复歧义题、补充检查要求</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="使评价过程具有适当的独立性" tabindex="-1">使评价过程具有适当的独立性<a class="heading-anchor" href="#使评价过程具有适当的独立性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于简单的任务，AI 可以在完成初稿后按照明确条件进行一次专门的自我检查。生成和审核使用同一个模型或同一个会话并不意味着检查没有价值，但也不能将这种检查视为具有充分独立性的证据。对于容易产生相同误判的任务，可以让审核环节从原始材料和目标条件出发独立形成判断，再与原产物进行比较，避免只根据生成者已经给出的答案寻找支持理由。必要时可使用独立会话、不同模型、确定性程序或具备相应专业能力的人员进行交叉验证。</p>
+<p>检查的独立程度应当根据业务影响和验证成本确定，而不是为每一项活动都安排多次模型调用。简单格式问题可以直接通过程序发现，具有明确解法的数学题可以采用计算或反例验证，具有复杂业务语义的问题则需要更有针对性的评价。即使两个审核者给出相同结论，也不代表结论一定正确，因为它们可能依赖相同的错误信息或判断方式。质量治理需要保存能够支持结论的实际依据，使审核结果能够被进一步理解和复核。</p>
+<h2 id="264-从单次产物审核走向连续业务治理" tabindex="-1">26.4 从单次产物审核走向连续业务治理<a class="heading-anchor" href="#264-从单次产物审核走向连续业务治理" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>事后审核通常会形成两类不同的结果。一类是针对当前产物的纠正，例如修改一份练习中存在歧义的题目；另一类是对于后续业务活动的认识，例如发现原有出题策略虽然要求选项具有区分度，却没有明确检查多个选项是否可能同时成立。如果这一认识能够在后续工作中被有效利用，那么审核的价值就不再局限于当前产物，而会进一步影响持续开展的业务活动。对于 AI Native 应用而言，这正是将质量治理与认知演进联系起来的重要机会。</p>
+<p>本书的写作实践提供了一个可以进一步理解连续治理的案例。在已经建立写作规范并引入事后审核之后，第21章仍然出现了明显的风格偏差。按照作者对工作过程的回顾，这一章之前经历了任务间隔、其他主题讨论及工具调用测试，实际交付路径发生变化，原定的自动检查流程没有被触发。这个过程使我们看到，规范的获取、实际执行以及审核是否发生，需要分别观察，治理机制自身也可能在业务活动变化时出现缺失。</p>
+<p>在随后的写作活动中，审核反馈使 AI 重新关注书稿的质量要求，后续章节的相关指标明显恢复。这是作者对实际治理过程的观察，但并不意味着已经确定模型内部注意力变化的机制，也不能排除其他同时变化的条件。第28章将完整呈现这一实践的过程及量化结果。对于本节所讨论的连续治理而言，需要关注的是审核反馈如何从当前产物的评价进入下一次活动，帮助 AI 重新建立适用的质量要求。</p>
+<figure class="fig"><img src="../../assets/img/9bb6bc41-70ac-56f0-b619-fc6b04547bb2.svg" alt="审核反馈在相邻业务活动之间的传递" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-4</span><span class="fig-txt">审核反馈在相邻业务活动之间的传递</span></figcaption></figure>
+<p class="keyline">前一次业务活动的事后治理，可以成为下一次业务活动的事前治理。</p>
+<h3 id="让不同类型的反馈获得不同的处理方式" tabindex="-1">让不同类型的反馈获得不同的处理方式<a class="heading-anchor" href="#让不同类型的反馈获得不同的处理方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当审核发现某项规范没有得到遵守时，并不一定需要立即修改规范。如果规范本身已经足够明确，问题可能来自没有在适当时机提供相关信息，或者执行过程中未能持续关注这些要求。此时可以优先改善任务开始和恢复时的规范召回方式，并将当前偏差作为下一次工作的检查重点。如果审核发现规范的适用条件不明确，或者规范本身不足以指导实际活动，则需要考虑修改规范，并对修改之后的执行效果进行观察。两种措施所解决的问题并不相同。</p>
+<p>对于已经能够反复验证的确定性检查，还可以考虑将检查方法固化为程序能力。例如，在书稿生产过程中，程序能够准确统计自然段的汉字数量，并列出需要进一步审阅的段落；AI 或作者再判断这些段落是否属于合理例外，以及是否存在论述不完整的问题。这样既保留了写作的灵活性，也减少了重复检查的成本。对于尚不具备可靠判断条件的业务要求，则可以继续使用柔性规范及专业审核，不必急于将其固化为不可违反的程序规则。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-4</span><span class="fig-txt">审核发现的问题与后续治理措施</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>审核发现</th>
+<th>优先考虑的措施</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已有规范未被获取</td>
+<td>改善适用条件、召回入口或任务启动机制</td>
+</tr>
+<tr>
+<td>已读取规范但产物偏离</td>
+<td>恢复相关要求、增强检查与反馈</td>
+</tr>
+<tr>
+<td>规范与当前任务不适用</td>
+<td>复核适用范围及规范内容</td>
+</tr>
+<tr>
+<td>同类确定性错误反复出现</td>
+<td>研究程序化检查及必要的执行控制</td>
+</tr>
+<tr>
+<td>审核方法未发现实际缺陷</td>
+<td>补充评价案例、证据及审核条件</td>
+</tr>
+<tr>
+<td>偏差属于合理例外</td>
+<td>记录理由，不为了指标机械修正</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="在业务恢复时重新建立质量条件" tabindex="-1">在业务恢复时重新建立质量条件<a class="heading-anchor" href="#在业务恢复时重新建立质量条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>持续开展的业务活动可能跨越多个会话、多个执行环境以及多次任务切换。按照第24章的交互协议，业务恢复时需要重新确认活动对象、目标、状态和必要认知。质量要求同样属于需要根据实际情况恢复的信息。对于连续进行的写作任务，可以在开始新章节或者从其他研究活动返回写作时，重新建立与当前章节相关的写作要求，同时携带此前审核发现的问题及尚未完成的改进事项。这一过程并不要求每次都重新加载全部历史记录。</p>
+<p>对于如何确定恢复时机，可以结合业务阶段和实际事件进行设计。例如，在每一章结束时建立常规检查，在任务切换、重要策略变化或者执行环境变化之后重新确认相关质量要求。如果现有应用无法获得这些事件，就可以先由业务人员或 AI 在明确恢复任务时主动发起检查，再根据实际使用逐渐改善触发机制。这里所关注的并不是时间间隔是否必然导致质量下降，而是业务恢复过程是否具备能够重新建立正确执行条件的能力。</p>
+<h2 id="265-观察执行质量与业务完成情况" tabindex="-1">26.5 观察执行质量与业务完成情况<a class="heading-anchor" href="#265-观察执行质量与业务完成情况" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当用户请求 AI 将一份分析结果保存为正式业务文档时，最终收到一段准确的分析文字，只能说明部分业务工作已经完成。用户所要求的文档是否真正生成、是否保存到适当位置、是否能够被打开和使用，还需要通过实际执行结果确认。如果 AI 在未调用文件工具的情况下告知用户已经完成文档生成，或者在工具返回异常后没有确认任务结果便结束工作，这些现象无法仅仅通过评价分析文字本身的质量来发现。</p>
+<p>第三篇已经将 AI Model、AI Harness、专业业务能力与执行环境区分为不同的组成部分。质量观察也需要利用这些职责边界，使研发人员能够理解业务活动在哪个环节出现了问题。例如，模型可能没有提出必要的操作请求，Harness 可能没有继续调度后续操作，工具可能已经执行但未返回可确认的结果，业务产物也可能已在执行环境中生成却没有成功交付给用户。如果将所有情况都记录为任务失败，就很难进一步确定应该改善哪个组成部分。</p>
+<h3 id="利用实际事件而非执行叙述建立证据" tabindex="-1">利用实际事件而非执行叙述建立证据<a class="heading-anchor" href="#利用实际事件而非执行叙述建立证据" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在应用能够获得相应执行事件的情况下，可以记录业务活动标识、相关认知及策略版本、能力调用情况、实际业务对象变化、评价结果以及活动最终状态。对于跨多个服务的执行过程，可以使用关联标识将不同系统的事件联系起来。已有的分布式追踪技术能够提供执行关联方面的基础能力，例如 OpenTelemetry 所描述的 Trace、Span 及上下文传播机制。业务应用仍需建立自己的活动及结果语义，因为一次追踪中的操作成功并不必然意味着用户所要求的业务结果已经获得。</p>
+<figure class="fig"><img src="../../assets/img/6394b479-4185-568e-a220-f9de0500d778.svg" alt="业务活动执行证据与质量判断之间的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-5</span><span class="fig-txt">业务活动执行证据与质量判断之间的关系</span></figcaption></figure>
+<p>如果应用使用的是外部 AI 客户端，团队可能无法获取模型生成过程或宿主内部调度的完整信息。在这种情况下，可以利用业务能力服务的请求记录、实际状态变化、用户获得的产物及外部客户端提供的可用事件建立观察范围。缺少某个环节的证据时，应将相应原因保留为未知，而不是根据 AI 的自然语言叙述补全执行历史。对任务完成情况的检查应当优先依赖权威业务系统及可以实际读取的交付结果。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-5</span><span class="fig-txt">执行质量的候选指标与计算口径</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>建议的观察口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>必要操作完成率</td>
+<td>已获得完成证据的必要操作／可判定的必要操作</td>
+</tr>
+<tr>
+<td>业务目标完成率</td>
+<td>满足业务验收条件的活动／纳入评价的活动</td>
+</tr>
+<tr>
+<td>过早终止率</td>
+<td>无合理停止条件且目标未完成的活动／纳入评价的活动</td>
+</tr>
+<tr>
+<td>首次验收通过率</td>
+<td>无需返工即可验收的产物／完成首次评价的产物</td>
+</tr>
+<tr>
+<td>纠偏成本</td>
+<td>修正所消耗的时间、调用费用及人工投入</td>
+</tr>
+<tr>
+<td>未知结果比例</td>
+<td>缺乏充分结果证据的活动／纳入评价的活动</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些指标需要结合实际业务任务进行解释。如果 AI 因为缺乏授权而正确停止，或者在风险超出可接受范围时等待人工判断，这种行为不应当被简单归类为过早终止。如果某项业务可以通过不同的有效方式完成，也不应只因为 AI 没有调用预想中的某个工具就将其判为失败。指标所使用的分母、纳入条件及未知状态的处理方式需要保持透明，否则不同版本、不同执行环境之间的统计就可能缺乏可比较性。</p>
+<h3 id="从执行观察中确定需要改善的环节" tabindex="-1">从执行观察中确定需要改善的环节<a class="heading-anchor" href="#从执行观察中确定需要改善的环节" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当连续多个任务都出现某一类问题时，团队可以进一步分析它们是否与特定的业务类型、策略版本、模型配置或执行环境有关。在可能的情况下，应使用同类任务进行重复验证，并尽量减少同时变化的条件。本书写作过程中曾出现简单文件操作没有被实际发起，却随后成功生成数百页 PDF 的情况；这类观察能够说明需要区分任务决策与运行环境能力，但不足以据此确定某种固定的文件容量阈值或推理配置的因果作用。将异常保留为具体、可再次验证的问题，比过早形成平台限制的结论更有价值。</p>
+<h2 id="266-建立可持续演进的业务评价体系" tabindex="-1">26.6 建立可持续演进的业务评价体系<a class="heading-anchor" href="#266-建立可持续演进的业务评价体系" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>随着 AI 在应用中参与的业务活动逐渐增加，仅依靠业务人员在每次使用时临时判断结果质量，可能难以满足持续演进的需要。研发团队可以将具有代表性的业务需求、实际失败案例、已经确认的评价条件及必要测试数据组织起来，形成可重复使用的评价集合。与传统软件的测试用例相比，这些评价案例还需要考虑同一业务目标可能存在多种合理的解决方式，以及 AI 在不同执行环境或多次运行中可能形成不同结果的特点。</p>
+<p>建立评价集合时，应从实际业务中需要得到保障的能力出发。例如，阅读任务的评价案例可以覆盖答案明确的题目、可能存在多个合理选项的题目、包含复杂限定条件的题目以及不适合当前学生学习阶段的题目。对于每个案例，需要明确哪些问题应被发现、哪些结果属于可接受变化，以及评价时可以使用什么依据。这样既能使测试覆盖实际风险，也能避免把一种参考答案或者某条固定执行路径误当成所有有效结果必须遵守的形式。</p>
+<h3 id="将评价机制与应用的演进过程联系起来" tabindex="-1">将评价机制与应用的演进过程联系起来<a class="heading-anchor" href="#将评价机制与应用的演进过程联系起来" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当模型、Harness、业务策略或者应用能力发生变化时，可以利用这些评价案例检查原有业务能力是否受到影响。评价不应仅覆盖团队希望改善的部分，还应保留具有代表性的正常业务及此前出现过的问题。例如，增加新的阅读训练策略之后，不仅要观察新策略是否能够识别原有训练中未覆盖的能力，还要检查它是否对基础词汇练习、简单阅读任务及正常的发布操作产生不必要的影响。通过保留不同版本的评价结果，可以逐步了解变化所带来的收益与代价。</p>
+<figure class="fig"><img src="../../assets/img/095ec360-e86f-59e2-b887-fc8b1e1786f7.svg" alt="真实业务观察、评价集合与版本改进的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-6</span><span class="fig-txt">真实业务观察、评价集合与版本改进的关系</span></figcaption></figure>
+<p>如果业务结果具有较强的不确定性，单次评价可能不足以支持稳定的结论。团队可以对同类案例进行多次运行，观察结果分布、失败类型及成本变化，并将评价范围和样本数量与结果一起保存。对于由 AI 承担的审核，也需要利用已经获得专业人员判断的案例检查其评价表现，分析误报、漏报以及不同审核者之间的分歧。只报告一个总体通过率，而没有观察具体失败类型，可能使少量但具有重要业务影响的错误被平均数掩盖。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-6</span><span class="fig-txt">业务评价体系中的主要材料</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>典型业务案例</td>
+<td>验证正常业务目标及合理结果范围</td>
+</tr>
+<tr>
+<td>历史失败案例</td>
+<td>检查已经发现的问题是否重复发生</td>
+</tr>
+<tr>
+<td>边界及异常案例</td>
+<td>验证复杂条件、正确停止及异常恢复</td>
+</tr>
+<tr>
+<td>人工确认的评价样本</td>
+<td>检查自动评价方法的可靠性</td>
+</tr>
+<tr>
+<td>版本及执行环境信息</td>
+<td>解释变化、开展有条件的对比</td>
+</tr>
+<tr>
+<td>实际业务反馈</td>
+<td>发现现有评价范围之外的问题</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>评价体系的规模也需要考虑成本。对于业务影响较大的变化，可以扩大评价范围并提高重复次数；对于局部、容易逆转的变化，则可以先运行相关的最小评价集合。真实业务反馈能够帮助团队发现具有价值的新案例，但应避免未经适当处理便将敏感数据纳入测试集合。涉及用户信息的保留、访问及使用，需要遵循第25章的治理要求。在相同的业务条件下，质量改善应当与执行成本、等待时间、人工参与及使用体验一起进行判断。</p>
+<p>业界关于任务特定评价、持续评价及 AI 风险管理已经形成了可供参考的方法。研发人员可以结合实际环境进一步查阅 OpenAI 的 Evaluation best practices，以及 NIST 的 AI Risk Management Framework Generative AI Profile。本书所提出的业务认知、执行与结果质量的组织方式，是为了将这些评价活动与前面所建立的应用设计体系联系起来，并不要求采用某一家模型服务商的评价平台，也不将某个通用风险管理框架直接当成应用的业务验收标准。</p>
+<h2 id="267-学习管理应用的质量治理设计" tabindex="-1">26.7 学习管理应用的质量治理设计<a class="heading-anchor" href="#267-学习管理应用的质量治理设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在前面的章节中，我们已经为学习管理应用建立了一个能够持续开展训练、评价并更新学习认知的基本业务闭环。此时需要进一步研究，怎样保障由 AI 动态生成的任务具有足够质量，怎样观察学习认知是否被适当使用，以及怎样将实际训练结果中的问题转化为后续活动的改进依据。这里所涉及的质量问题需要分别在训练准备、任务发布、学生作答及学习评价等不同阶段观察，而不是只在最终生成一份学习报告时进行一次总体检查。</p>
+<p>以阅读训练为例，在开始设计任务之前，可以根据学生当前学习认知、教师或家长的实际目标以及相关出题策略，确定本次活动需要考察的能力。如果本次任务希望观察学生是否能够根据文章证据区分正确答案与部分正确的选项，训练设计就不应仅关注答案是否正确，还需要使干扰项具有与这一目标相关的特征。AI 可以在适用的词汇、难度和提示要求下形成具体任务，同时明确预期答案及相应文章依据，为后续评价提供可以核查的信息。</p>
+<p>草稿形成之后，可以由程序检查必要内容是否完整、选项及答案关系是否有效，再由 AI 或教师结合原始文章对题目进行评价。对于具有较大歧义的题目，审核者需要指出导致歧义的具体证据，并要求修正或者暂缓发布。对于学生的学习阶段是否适合采用这一类题目，则需要结合此前已有的认知与本次训练目标进行判断。这样形成的审核结果可以与具体草稿版本建立联系；一旦草稿发生变化，需要重新评价受影响的内容，而不能直接沿用原来的审核结果。</p>
+<figure class="fig"><img src="../../assets/img/f037993e-2857-5d5a-aed8-539dd401ed66.svg" alt="学习活动的质量检查及认知反馈闭环" loading="lazy" decoding="async"><figcaption><span class="fig-no">图26-7</span><span class="fig-txt">学习活动的质量检查及认知反馈闭环</span></figcaption></figure>
+<p>任务正式发布并获得学生的实际作答之后，评价活动又会面临新的质量要求。AI 应当根据真实作答及文章依据进行分析，区分回答错误、依据选择错误、提示依赖及其他可能的情况。如果学生能够答对题目却没有选择支持该答案的关键句，系统可以将这一表现作为需要进一步研究的信号，但不能直接认定学生只是猜到了答案。对于缺乏足够证据的学习问题，可以形成带有不确定性的认识，并通过后续训练进行验证，而不是将其立即写入认知作为已经确认的结论。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表26-7</span><span class="fig-txt">学习管理应用初期质量治理的候选设计</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务阶段</th>
+<th>质量检查重点</th>
+<th>后续处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务设计</td>
+<td>学生、训练目标及策略适用性</td>
+<td>补充必要认知或调整目标</td>
+</tr>
+<tr>
+<td>草稿审核</td>
+<td>题目、答案、依据与难度</td>
+<td>修正有问题的草稿</td>
+</tr>
+<tr>
+<td>正式发布</td>
+<td>通过必要检查及有效确认</td>
+<td>由应用保障发布条件</td>
+</tr>
+<tr>
+<td>作答评价</td>
+<td>实际答案与证据的关系</td>
+<td>给出有依据的评价</td>
+</tr>
+<tr>
+<td>认知更新</td>
+<td>新认识的证据与不确定性</td>
+<td>审阅候选变更后保存</td>
+</tr>
+<tr>
+<td>后续训练</td>
+<td>原问题是否重复、能力是否改善</td>
+<td>调整策略并验证效果</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>对于持续重复出现的问题，可以逐步建立适合学习管理应用的评价案例。例如，将一个曾经存在两个合理答案的阅读题作为测试案例，用于检查后续审核机制是否能够发现类似问题；将一次因缺乏足够证据而过度推断学生能力的评价作为候选案例，用于观察认知更新是否保留必要的不确定性。这样的案例在经过适当整理和确认之后，可以成为认知资产或者程序化检查的生产资料，使过去的质量治理经验能够被后续工作重复利用。</p>
+<p>在初期实现中，团队可以先为关键业务活动建立少量明确的事前规范、实际产物审核以及业务结果检查，再根据真实使用中反复出现的问题扩展评价范围。上述设计仍需要在实际学习应用中通过相应的测试及长期观察进行验证，不能仅凭设计本身断定学习效果已经得到改善。通过本章的研究，我们已经能够进一步识别业务活动中的质量治理职责。下一章将讨论其中哪些相对稳定的工程机制可以作为通用组件，减少不同应用反复建设类似能力的成本。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-5-governance/chapter-25/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第二十五章　数据一致性与安全治理</span>
+<span class="pager-kind">第五篇 · 第 25 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-5-governance/chapter-27/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十七章　标准化与可复用组件</span>
+<span class="pager-kind">第五篇 · 第 27 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#261-从软件功能正确性走向业务活动质量" data-toc-id="261-从软件功能正确性走向业务活动质量">26.1 从软件功能正确性走向业务活动质量</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#建立面向业务活动的质量观察对象" data-toc-id="建立面向业务活动的质量观察对象">建立面向业务活动的质量观察对象</a></li>
+<li><a class="toc-link toc-l3" href="#从质量问题反向寻找责任边界" data-toc-id="从质量问题反向寻找责任边界">从质量问题反向寻找责任边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#262-将业务质量要求转化为可评价的条件" data-toc-id="262-将业务质量要求转化为可评价的条件">26.2 将业务质量要求转化为可评价的条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分能够精确判断的条件与需要综合评价的要求" data-toc-id="区分能够精确判断的条件与需要综合评价的要求">区分能够精确判断的条件与需要综合评价的要求</a></li>
+<li><a class="toc-link toc-l3" href="#让检查结果能够支持下一步行动" data-toc-id="让检查结果能够支持下一步行动">让检查结果能够支持下一步行动</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#263-事前规范与事后检查的统一设计" data-toc-id="263-事前规范与事后检查的统一设计">26.3 事前规范与事后检查的统一设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在产物形成之后建立专门的评价环节" data-toc-id="在产物形成之后建立专门的评价环节">在产物形成之后建立专门的评价环节</a></li>
+<li><a class="toc-link toc-l3" href="#使评价过程具有适当的独立性" data-toc-id="使评价过程具有适当的独立性">使评价过程具有适当的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#264-从单次产物审核走向连续业务治理" data-toc-id="264-从单次产物审核走向连续业务治理">26.4 从单次产物审核走向连续业务治理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让不同类型的反馈获得不同的处理方式" data-toc-id="让不同类型的反馈获得不同的处理方式">让不同类型的反馈获得不同的处理方式</a></li>
+<li><a class="toc-link toc-l3" href="#在业务恢复时重新建立质量条件" data-toc-id="在业务恢复时重新建立质量条件">在业务恢复时重新建立质量条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#265-观察执行质量与业务完成情况" data-toc-id="265-观察执行质量与业务完成情况">26.5 观察执行质量与业务完成情况</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用实际事件而非执行叙述建立证据" data-toc-id="利用实际事件而非执行叙述建立证据">利用实际事件而非执行叙述建立证据</a></li>
+<li><a class="toc-link toc-l3" href="#从执行观察中确定需要改善的环节" data-toc-id="从执行观察中确定需要改善的环节">从执行观察中确定需要改善的环节</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#266-建立可持续演进的业务评价体系" data-toc-id="266-建立可持续演进的业务评价体系">26.6 建立可持续演进的业务评价体系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将评价机制与应用的演进过程联系起来" data-toc-id="将评价机制与应用的演进过程联系起来">将评价机制与应用的演进过程联系起来</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#267-学习管理应用的质量治理设计" data-toc-id="267-学习管理应用的质量治理设计">26.7 学习管理应用的质量治理设计</a>
+
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

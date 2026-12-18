@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#527b9b"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10Z" fill="#527b9b"/></marker></defs>
+<rect width="1100" height="410" fill="#fff"/>
+<rect x="35" y="48" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="165.0" y="88.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">家长设定任务</text>
+<text x="165.0" y="116.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">任务与分钟奖励</text>
+<rect x="420" y="48" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="550.0" y="88.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">孩子完成并提交</text>
+<text x="550.0" y="116.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">学习或日常任务</text>
+<rect x="805" y="48" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="935.0" y="88.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">家长审核</text>
+<text x="935.0" y="116.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">批准后才发奖</text>
+<path d="M295 93 H420" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 93 H805" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M935 138 V226" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="950" y="179" text-anchor="start" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">批准</text>
+<rect x="805" y="226" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="935.0" y="266.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">分钟账本</text>
+<text x="935.0" y="294.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">奖励入账、余额</text>
+<rect x="420" y="226" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="550.0" y="266.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">孩子兑换时间</text>
+<text x="550.0" y="294.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">确认兑换、扣减余额</text>
+<rect x="35" y="226" width="260" height="90" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="165.0" y="266.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">iPad 使用授权</text>
+<text x="165.0" y="294.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">本机到期恢复限制</text>
+<path d="M805 271 H680" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M420 271 H295" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="742" y="257" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="normal" fill="#29465d">可用余额</text>
+<text x="357" y="257" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="normal" fill="#29465d">授权</text>
+<path d="M935 48 V26 H550 V48" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="743" y="19" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="16" font-weight="normal" fill="#29465d">退回重做</text>
+<text x="550" y="379" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="20" font-weight="normal" fill="#29465d">业务规则由专业应用维护；AI 不是任务批准、账本结算或设备授权的必要条件。</text>
+</svg>

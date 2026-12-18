@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十九章　从预定义功能到动态业务能力 · AI Native 应用开发框架</title>
+<meta name="description" content="在第一篇中，我们曾经讨论过为什么一个拥有丰富功能的软件，仍然可能无法充分满足用户的实际需求。经过后面几篇的研究，我们已经知道，可以通过业务认知管理、业务能力接口以及可靠的执行与治理…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十九章　从预定义功能到动态业务能力 · AI Native 应用开发框架">
+<meta property="og:description" content="在第一篇中，我们曾经讨论过为什么一个拥有丰富功能的软件，仍然可能无法充分满足用户的实际需求。经过后面几篇的研究，我们已经知道，可以通过业务认知管理、业务能力接口以及可靠的执行与治理…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a><span class="crumb-sep">/</span><span>第 29 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十九章　从预定义功能到动态业务能力</h1>
+        
+        <p class="doc-meta">约 8,927 字 · 阅读约 21 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#291-从功能覆盖到需求响应" data-toc-id="291-从功能覆盖到需求响应">29.1 从功能覆盖到需求响应</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#功能覆盖与能力覆盖的不同" data-toc-id="功能覆盖与能力覆盖的不同">功能覆盖与能力覆盖的不同</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#292-已有业务能力的动态组合" data-toc-id="292-已有业务能力的动态组合">29.2 已有业务能力的动态组合</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不同业务资产在动态活动中的作用" data-toc-id="不同业务资产在动态活动中的作用">不同业务资产在动态活动中的作用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#293-在业务活动中探索新的解决方法" data-toc-id="293-在业务活动中探索新的解决方法">29.3 在业务活动中探索新的解决方法</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让需求研究获得真实的业务结果" data-toc-id="让需求研究获得真实的业务结果">让需求研究获得真实的业务结果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#294-从一次性任务到可重复业务活动" data-toc-id="294-从一次性任务到可重复业务活动">29.4 从一次性任务到可重复业务活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#识别重复出现的业务目标" data-toc-id="识别重复出现的业务目标">识别重复出现的业务目标</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#295-动态业务能力的边界" data-toc-id="295-动态业务能力的边界">29.5 动态业务能力的边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在实际业务活动中识别能力缺口" data-toc-id="在实际业务活动中识别能力缺口">在实际业务活动中识别能力缺口</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#296-重新理解产品的能力边界" data-toc-id="296-重新理解产品的能力边界">29.6 重新理解产品的能力边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分已经支持的活动与仍待探索的空间" data-toc-id="区分已经支持的活动与仍待探索的空间">区分已经支持的活动与仍待探索的空间</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#297-学习管理应用的动态能力扩展" data-toc-id="297-学习管理应用的动态能力扩展">29.7 学习管理应用的动态能力扩展</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从已有训练结果中发现新的研究需求" data-toc-id="从已有训练结果中发现新的研究需求">从已有训练结果中发现新的研究需求</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际学习活动认识新的产品需求" data-toc-id="根据实际学习活动认识新的产品需求">根据实际学习活动认识新的产品需求</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="291-从功能覆盖到需求响应" tabindex="-1">29.1 从功能覆盖到需求响应<a class="heading-anchor" href="#291-从功能覆盖到需求响应" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第一篇中，我们曾经讨论过为什么一个拥有丰富功能的软件，仍然可能无法充分满足用户的实际需求。经过后面几篇的研究，我们已经知道，可以通过业务认知管理、业务能力接口以及可靠的执行与治理机制，使 AI 在应用运行期间参与业务活动。现在需要进一步研究的是，当这些条件已经具备时，产品投入使用之后所面对的新需求，是否仍然需要通过原有的功能建设过程得到满足。</p>
+<p>假设一家企业已经拥有客户管理软件，能够管理客户资料、沟通记录、服务问题及跟进任务。过去，业务人员如果希望了解哪些客户因为服务问题而减少了采购，可能需要分别查询多个业务对象，再自行整理相关材料。如果这样的工作经常发生，产品经理或许会考虑设计一项专门的分析功能。然而，用户第二次提出相似的需求时，所关注的也可能不再是采购变化，而是某类服务问题对客户后续合作意愿的影响。</p>
+<h3 id="功能覆盖与能力覆盖的不同" tabindex="-1">功能覆盖与能力覆盖的不同<a class="heading-anchor" href="#功能覆盖与能力覆盖的不同" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当软件已经能够将这些业务信息及相应的操作能力提供给 AI 时，业务人员可以先提出自己关心的问题，再根据分析过程中获得的信息调整研究范围。AI 可以查询相关记录、识别可能存在的关联，并为业务人员整理需要进一步确认的客户及服务问题。这一活动是否能够完成，主要取决于现有数据、业务能力、适用策略以及实际分析所需要的判断条件，而不完全取决于产品经理是否已经设计了相应的分析功能。</p>
+<figure class="fig"><img src="../../assets/img/ede1ac93-3567-5d1d-9450-42cfbbdccece.svg" alt="已有业务能力对不同需求的支持方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-1</span><span class="fig-txt">已有业务能力对不同需求的支持方式</span></figcaption></figure>
+<p>为了理解这种变化，可以将软件已经能够通过固定交互和处理逻辑满足的需求，与利用已有业务能力动态组织活动后可能满足的需求区分开来。前者通常能够在产品的功能说明中得到比较明确的表达，后者则需要结合实际问题判断。一个应用能够查询客户服务记录，并不意味着它一定能够可靠地判断客户流失的原因，但这个查询能力与其他业务信息及适用的分析方法结合起来，就为开展相关研究提供了必要条件。</p>
+<p>因此，动态需求响应范围不能简单地根据接口数量推算。一个缺少实际服务处理结果的客户管理系统，即使开放了大量查询接口，也可能无法支持有依据的服务质量分析；而一个只提供少量具有清晰业务语义的能力的应用，有时已经足以支持相当多的实际工作。研发人员需要观察已有能力能否满足真实业务目标，以及组合使用这些能力之后，还缺少哪些必要条件，而不是通过计算可能的组合数量评价产品价值。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-1</span><span class="fig-txt">从功能覆盖到需求响应的评价差异</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>评价方向</th>
+<th>主要关注的内容</th>
+<th>需要获得的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已有功能覆盖</td>
+<td>已经建设的功能能否满足明确需求</td>
+<td>功能验收及实际使用结果</td>
+</tr>
+<tr>
+<td>动态需求响应</td>
+<td>已有能力能否支持新的业务活动</td>
+<td>实际执行、产物及业务评价</td>
+</tr>
+<tr>
+<td>可扩展空间</td>
+<td>增加某项基础能力可能支持哪些活动</td>
+<td>已观察到的需求及验证结果</td>
+</tr>
+<tr>
+<td>不可满足的需求</td>
+<td>当前条件下无法可靠完成的工作</td>
+<td>数据、能力、权限或其他限制</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>对产品建设而言，这意味着功能清单仍然是一种有用的表达方式，但它不再足以独立描述应用能够提供的全部业务支持。在已有能力不断完善、业务认知持续积累的条件下，用户可能在没有安装新版本的情况下获得新的工作方式。至于这种工作方式是否具有长期价值，则需要通过实际使用进一步验证。接下来，我们将研究应用中已有的不同性质的资产及能力，怎样成为动态组织业务活动的基础。</p>
+<h2 id="292-已有业务能力的动态组合" tabindex="-1">29.2 已有业务能力的动态组合<a class="heading-anchor" href="#292-已有业务能力的动态组合" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>应用为 AI 提供业务能力接口，并不是为了让 AI 将大量操作随意连接起来。对于一项具体的业务活动，需要首先确定它希望解决的问题，以及已经具备哪些可以利用的条件。客户管理软件中的客户查询、历史沟通记录和任务管理，分别承担着不同的专业职责；只有当它们与当前业务目标及业务对象建立适当关系之后，才可能共同支持一项开发人员没有预先定义的活动。</p>
+<p>假设某个区域的客户经理发现近期售后服务工作明显增加，希望研究是否需要调整客户跟进安排。AI 可以先获取这一范围内的客户及服务问题，结合现有客户认知了解过去已经确认的重点事项。如果发现有些问题涉及其他部门尚未完成的处理工作，可以继续获取具有访问权限的相关状态。根据已经存在的服务策略，AI 可以提出不同客户的跟进建议，并由业务人员决定哪些建议需要落实为实际任务。</p>
+<h3 id="不同业务资产在动态活动中的作用" tabindex="-1">不同业务资产在动态活动中的作用<a class="heading-anchor" href="#不同业务资产在动态活动中的作用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在上述活动中，业务事实为分析提供依据，业务认知帮助参与者继承此前已经形成的认识，业务策略为处理方法及其边界提供指导，而业务能力接口则使 AI 能够获取信息并在适当条件下执行操作。这些内容并不需要针对每一个可能出现的分析主题重新组织为独立的功能。只要各自能够按照明确的业务语义被获取和使用，就可以在实际活动中形成适当的组合关系。</p>
+<figure class="fig"><img src="../../assets/img/33f85cb9-8346-5ba9-a8ac-5c39e8d30e09.svg" alt="动态业务活动与已有业务基础的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-2</span><span class="fig-txt">动态业务活动与已有业务基础的关系</span></figcaption></figure>
+<p>需要特别注意的是，AI 在这里组织的是本次业务活动，而不是重新定义应用中各项基础能力的职责。例如，客户跟进任务的创建条件、负责人及实际状态仍然由客户管理应用负责。即使 AI 根据新的分析结果改变了拟开展的跟进工作，也不能改变应用对合法任务状态的判断方式。通过保持基础业务语义的稳定，软件才能在允许上层活动灵活变化的同时，继续保障实际业务结果的可靠性。</p>
+<p>同一项能力也可能在不同活动中承担不同作用。历史服务记录可以作为分析客户需求的依据，也可以帮助业务人员准备一次客户拜访，还可以用于检查此前提出的服务建议是否得到落实。在设计接口时，如果直接将这些记录的获取方式与某一种分析流程绑定，后续活动可能需要重新开发类似的读取能力。比较合理的做法是按照专业业务对象、实际访问范围及必要条件提供信息，使其能够服务于不同但合法的业务目的。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-2</span><span class="fig-txt">动态组合中的业务基础及设计要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务基础</th>
+<th>在活动中的作用</th>
+<th>应保持稳定的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务数据</td>
+<td>提供当前及历史事实</td>
+<td>对象、来源、版本及访问范围</td>
+</tr>
+<tr>
+<td>业务认知</td>
+<td>继承对对象及问题的认识</td>
+<td>归属、依据及当前有效版本</td>
+</tr>
+<tr>
+<td>业务策略</td>
+<td>指导分析和处理方式</td>
+<td>适用条件、权威及约束</td>
+</tr>
+<tr>
+<td>查询与计算能力</td>
+<td>取得可验证的业务证据</td>
+<td>业务语义及结果口径</td>
+</tr>
+<tr>
+<td>业务操作能力</td>
+<td>将确认的安排落实为结果</td>
+<td>前置条件、权限及状态变化</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>动态组合的价值还取决于能否在实际活动中发现并处理变化。假设分析过程中发现服务问题增加主要来自某一种新产品，AI 可以在授权范围内进一步查看相关客户及产品信息，而不必继续按照最初设想的客户分组进行研究。如果缺少产品相关信息，则应明确说明这一限制，必要时向业务人员提出新的信息需求。活动可以根据中间结果调整，基础能力及其使用边界却仍然保持清晰。</p>
+<p>这样建立的产品基础，与预先设计好一套完整的业务流程有一定区别。研发人员主要需要保证各项能力能够可靠地完成其专业职责，并研究不同活动怎样获得必要的认识和执行条件。至于具体业务问题应该采用什么样的处理方法，可以有一部分留到实际业务发生时再确定。已有能力由此成为探索新业务需求的基础，而不仅仅是实现已经确定的软件功能的内部组成部分。</p>
+<h2 id="293-在业务活动中探索新的解决方法" tabindex="-1">29.3 在业务活动中探索新的解决方法<a class="heading-anchor" href="#293-在业务活动中探索新的解决方法" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第四篇中，我们曾经研究如何在应用建设之前利用 AI 进行需求探索，以减少研发团队在尚不了解实际业务的情况下过早开发功能。但一个应用投入使用之后，需求探索并没有结束。由于业务人员已经能够使用真实业务信息及操作能力，他们在日常工作中所开展的探索，与产品建设之前主要依赖样例、访谈和概念验证的探索相比，具有更加直接的业务基础。</p>
+<p>例如，一位项目负责人希望了解几个正在进行的项目之间是否存在相互影响的技术决策。过去，他可能需要提出建设跨项目分析功能的需求，由研发团队研究怎样表达项目关系、提供何种分析页面以及如何组织最终结果。如果已有的项目管理应用能够按授权提供各项目的实际认知、关键决策及相关依据，那么负责人可以先利用 AI 对几个项目开展比较，看看是否确实存在值得研究的共性或冲突，再决定下一步工作。</p>
+<h3 id="让需求研究获得真实的业务结果" tabindex="-1">让需求研究获得真实的业务结果<a class="heading-anchor" href="#让需求研究获得真实的业务结果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这样的活动中，用户最初提出的要求往往只是一个研究方向。当 AI 比较不同项目的设计之后，可能发现其中一个项目已经形成的工程处理方法，对另一个项目所面对的问题具有参考价值。负责人可以要求进一步研究两者的适用条件，或者发现原来的问题并不成立，转而关注另外一种风险。真正有价值的部分可能是在研究过程中才逐渐明确的，不需要用户事先给出一份完整的功能需求说明。</p>
+<figure class="fig"><img src="../../assets/img/9e871d33-3757-58d8-9255-08afec078463.svg" alt="运行期间的需求探索与研发建设之间的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-3</span><span class="fig-txt">运行期间的需求探索与研发建设之间的关系</span></figcaption></figure>
+<p>研究结果也可以直接服务于当前的业务活动。例如，项目负责人在确认某项共性问题之后，可以先安排相关人员验证两个项目中的实现差异，而不必等待跨项目分析模块上线。对于已经能够通过现有业务能力完成的操作，应用可以保存正式任务及后续结果。对于不能直接完成的工作，负责人也可以保留相应的分析依据，在必要时交给研发团队进一步研究。这使一次需求探索既可能获得实际业务结果，也可能形成有据可查的建设需求。</p>
+<p>这并不意味着运行期间的探索能够代替所有研发前验证。跨项目分析的可行性仍然取决于实际授权和认知质量。如果缺少必要的访问条件，就不能通过动态组合绕过业务边界；如果某项比较依赖尚未采集的真实工程信息，也不能将 AI 根据一般知识得出的推断当作项目事实。这里研究的是在既有条件允许时，将探索与实际使用结合起来的可能性，而不是降低新业务活动的验收要求。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-3</span><span class="fig-txt">运行期间探索可能形成的不同结果</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实际发现</th>
+<th>对当前业务的处理</th>
+<th>对后续建设的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现有能力已足够</td>
+<td>完成并验证本次活动</td>
+<td>不必新增专用功能</td>
+</tr>
+<tr>
+<td>分析方法需要调整</td>
+<td>继续研究并修订方法</td>
+<td>形成待验证的策略</td>
+</tr>
+<tr>
+<td>必要事实缺失</td>
+<td>保留限制并补充信息</td>
+<td>评估数据及采集能力</td>
+</tr>
+<tr>
+<td>合法操作尚未支持</td>
+<td>暂由授权人员处理</td>
+<td>研究新的业务能力</td>
+</tr>
+<tr>
+<td>业务价值不足</td>
+<td>结束或缩小研究范围</td>
+<td>避免不必要的建设</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>从研发管理角度看，产品团队由此可以获得一种新的需求证据。用户不再只是说明希望软件增加什么功能，还能够提供已经尝试过的处理方法、实际获得的结果以及无法完成的业务环节。这些材料使研发人员有机会重新判断真正需要建设的内容。例如，多个不同分析活动都因为缺少同一种业务对象的历史状态而受到限制，完善相应的数据能力可能比开发多个专用分析页面更加有效。</p>
+<h2 id="294-从一次性任务到可重复业务活动" tabindex="-1">29.4 从一次性任务到可重复业务活动<a class="heading-anchor" href="#294-从一次性任务到可重复业务活动" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>一个应用能够利用已有能力完成一项新的业务活动，并不意味着它已经具有一种成熟、可持续使用的产品功能。例如，业务人员利用 AI 完成了一次客户服务问题的综合分析，可能只是因为本次活动具有特定的客户范围、时间条件及信息基础。下一次遇到类似情况时，数据情况或业务目标也许已经发生变化，原来的分析方法未必能够直接使用。我们需要进一步区分一次任务的成功与某项业务能力的持续形成。</p>
+<h3 id="识别重复出现的业务目标" tabindex="-1">识别重复出现的业务目标<a class="heading-anchor" href="#识别重复出现的业务目标" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在实际使用过程中，用户可能逐渐发现自己反复需要了解一类业务情况。比如，客户经理每周都要研究近期尚未解决的重点服务问题，并根据实际影响安排跟进工作。最初的分析可能主要依靠 AI 与用户的即时讨论，但连续几次活动之后，用户会逐渐明确什么样的服务问题值得关注、哪些客户需要优先处理，以及怎样的分析结果才适合在团队会议中使用。这些认识使下一次工作能够从更加明确的业务目标和方法开始。</p>
+<p>不过，所谓重复的业务活动，并不一定意味着每次都采用完全相同的执行路径。某一周可能需要重点研究产品交付，另一周则需要了解投诉处理。即使用户希望每次获得结构相似的工作材料，AI 所需要获取的信息以及具体分析步骤也可能有所不同。在这种情况下，已经形成的处理原则及质量要求具有较高的复用价值，而完整的固定执行流程却未必已经成熟。</p>
+<figure class="fig"><img src="../../assets/img/15c1ff12-361e-56d4-943e-70c1c3a82855.svg" alt="一次业务活动与持续形成的业务方法" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-4</span><span class="fig-txt">一次业务活动与持续形成的业务方法</span></figcaption></figure>
+<p>可以先将实际活动中的认识、适用条件及有效方法保留下来，并在下一次工作时重新判断是否适用。例如，在客户经理已经明确需要同时考虑问题的影响程度和客户实际反馈之后，可以将这一要求作为后续分析的业务策略，而不必让他每次重新说明。下一轮活动仍然需要根据最新业务事实获得结论，但部分已经确认的方法可以得到继承，由此降低重复探索所需要的时间及沟通成本。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-4</span><span class="fig-txt">识别活动可复用程度的参考依据</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观察到的情况</th>
+<th>可能值得保留的内容</th>
+<th>尚需确认的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅完成一次特定任务</td>
+<td>本次业务结果及必要依据</td>
+<td>是否还会出现相似需求</td>
+</tr>
+<tr>
+<td>相似业务目标再次出现</td>
+<td>目标及适用情境</td>
+<td>目标是否具有稳定性</td>
+</tr>
+<tr>
+<td>用户反复确认同类要求</td>
+<td>处理原则及质量要求</td>
+<td>不同情境中的适用边界</td>
+</tr>
+<tr>
+<td>某些操作重复发生</td>
+<td>操作条件及验证方法</td>
+<td>是否值得进一步自动化</td>
+</tr>
+<tr>
+<td>业务效果能够持续评价</td>
+<td>评价依据及实际反馈</td>
+<td>方法能否持续产生价值</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>对于产品团队来说，需要关注重复活动中哪些内容已经相对稳定，哪些内容仍然需要结合当时的业务情况作出判断。如果每次工作都需要用户提供同样的材料、重复确认相同的低风险安排，或者要求 AI 多次进行同一种确定性计算，就可能存在进一步改善业务能力的机会。但如果重复的只是业务目标，而处理方法仍然高度依赖具体情境，那么保留动态组织方式可能比建设一个固定流程更加合适。</p>
+<p>随着这些认识逐渐形成，产品的业务支持能力就可能在不增加大量固定功能的情况下得到改善。用户不仅可以提出更多新的需求，也能够利用此前的有效经验，以更加成熟的方式开展已经反复出现的活动。如何将这些认识、方法及部分稳定操作进一步沉淀为不同形式的持久能力，是下一章需要深入研究的内容。本章还需要先明确，动态业务活动能够扩展到什么范围，以及遇到现有条件无法支持的需求时应如何处理。</p>
+<h2 id="295-动态业务能力的边界" tabindex="-1">29.5 动态业务能力的边界<a class="heading-anchor" href="#295-动态业务能力的边界" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在前面的研究中，我们将需求响应能力作为 AI Native 应用的重要设计目标，但并不是所有能够通过自然语言表达的业务目标，都能够在现有软件中得到可靠实现。AI 对问题的理解能力、应用能够提供的信息和操作、业务授权以及实际执行环境，都可能成为限制条件。如果产品不能清楚表达这些边界，用户容易将 AI 提出的一个处理方案理解为应用已经具备相应的执行能力，或者将一份看起来完整的分析结果误认为已经得到业务证据的支持。</p>
+<p>假设客户经理希望分析客户对某项服务的真实满意程度，而系统中只保存了投诉记录，没有覆盖正常服务过程及客户对处理结果的反馈。AI 可以研究投诉内容所反映的问题，也可以说明现有信息能够支持哪些判断，但不能仅凭投诉客户的表现推断全部客户的满意程度。即使应用具有稳定的查询和分析能力，数据所能支持的业务认识仍然存在明确限制。需要增加的可能是客户反馈信息及其采集机制，而不是更加复杂的分析逻辑。</p>
+<h3 id="在实际业务活动中识别能力缺口" tabindex="-1">在实际业务活动中识别能力缺口<a class="heading-anchor" href="#在实际业务活动中识别能力缺口" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>另一个情况是 AI 已经形成了合理的分析结果，却无法通过应用执行所建议的操作。例如，客户经理确认需要将某些服务事项转交其他部门，但应用仅支持创建本部门内部任务。这时，可以先保存分析结果及拟处理事项，在业务人员授权的范围内由相应人员完成后续安排，同时记录目前缺少跨部门任务协调的能力。不能为了使本次活动看起来完整，就通过其他含义的业务操作间接改变不应修改的状态。</p>
+<figure class="fig"><img src="../../assets/img/f439c745-4bbf-5e86-a1cf-7bfd36c29c09.svg" alt="动态业务需求的边界与不同处理方向" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-5</span><span class="fig-txt">动态业务需求的边界与不同处理方向</span></figcaption></figure>
+<p>业务权限及风险控制与一般的能力缺失还需要分别理解。用户可能拥有一个合法的分析目标，却没有权限访问某些相关信息；也可能具备查看信息的权限，但并没有执行后续操作的授权。对于这类情况，系统应当继续实施原有的业务控制，并在适当条件下由具备相应职责的人员参与处理。业务活动的动态性不能成为扩大访问范围或降低操作确认条件的理由，也不能将权限拒绝简单理解为需要研发团队取消的一项技术限制。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-5</span><span class="fig-txt">不同限制及其处理方向</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>限制类型</th>
+<th>活动中的表现</th>
+<th>合理的处理方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据及证据不足</td>
+<td>无法支持需要的判断</td>
+<td>补充证据或保留不确定性</td>
+</tr>
+<tr>
+<td>业务能力缺失</td>
+<td>无法完成合法的预期操作</td>
+<td>人工处理或建设必要能力</td>
+</tr>
+<tr>
+<td>权限及风险约束</td>
+<td>当前条件下不允许操作</td>
+<td>保持控制，按规定获得授权</td>
+</tr>
+<tr>
+<td>执行可靠性不足</td>
+<td>结果无法稳定取得或验证</td>
+<td>调整方法、验证或限制开放</td>
+</tr>
+<tr>
+<td>成本及体验限制</td>
+<td>可以完成但使用代价过高</td>
+<td>优化执行方式或评估固化</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>还有一些需求在技术上能够完成，却未必适合在日常工作中反复采用动态执行方式。例如，一项需要读取大量历史材料的分析可能消耗较多时间及模型资源，同时仍需要业务人员投入较多审核工作。如果这种活动只是偶尔发生，相关成本或许可以接受；如果每天需要多次开展，则有必要重新研究数据准备、确定性计算以及人工参与的方式。判断动态业务能力的价值，应当将获得实际结果所需的综合成本与替代方法一起考虑，而不是只比较开发一项功能需要多少代码。</p>
+<p>在产品初期，研发团队可以选择少量具有实际价值的探索场景，记录其中哪些需求已经能够可靠完成，哪些只能获得部分结果，哪些尚不具备开展条件。尤其需要区分已经得到实际执行证据的能力，与仅根据架构设计推测可能支持的需求。这样的记录使产品具有比较清晰的使用边界，也为后续研究需要增加哪些业务能力提供了依据。对边界的理解越具体，动态探索就越有可能成为可以持续开展的业务活动，而不是一次难以复现的演示。</p>
+<h2 id="296-重新理解产品的能力边界" tabindex="-1">29.6 重新理解产品的能力边界<a class="heading-anchor" href="#296-重新理解产品的能力边界" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>如果回到传统的产品规划工作，我们通常会通过功能列表描述当前版本已经具备的能力，并在后续版本计划中列出准备建设的功能。这种方式对于明确研发任务、确定交付范围及管理产品质量仍然很有价值。但是，当应用允许 AI 利用已有业务基础动态组织活动之后，仅仅知道产品具有哪些功能，可能还不足以帮助团队理解它已经能够支持哪些实际业务需求。</p>
+<p>例如，一个项目管理应用已经提供了项目认知、关键决策、任务状态及历史版本等信息。用户可以利用这些能力准备项目例会，也可能开展项目之间的经验比较，或者研究某项设计变化的潜在影响。这些活动所使用的基础能力存在相当程度的重叠，但业务目标并不相同。如果研发团队只统计已经开发了多少个管理页面，就不容易认识到这些基础能力在实际使用中所产生的额外价值，也难以判断哪些能力的改善可能同时帮助多个业务场景。</p>
+<h3 id="区分已经支持的活动与仍待探索的空间" tabindex="-1">区分已经支持的活动与仍待探索的空间<a class="heading-anchor" href="#区分已经支持的活动与仍待探索的空间" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了便于规划，可以在原有功能管理之外，建立一种面向实际业务活动的能力认识。对于已有的稳定功能，继续按照明确的业务条件进行验收；对于已经利用动态方式获得有效结果的活动，保留具体目标、适用条件、所使用的基础能力及评价证据；对于尚未实际开展的候选活动，则只记录需要验证的设想及相关限制。这样，产品能力的描述可以随着实际使用不断丰富，而不必将所有可能的需求都提前登记为已经支持的功能。</p>
+<figure class="fig"><img src="../../assets/img/0d8e4f94-ee72-5794-947f-dfe4d09124c5.svg" alt="产品能力的不同证据范围" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-6</span><span class="fig-txt">产品能力的不同证据范围</span></figcaption></figure>
+<p>这些范围并非互斥。例如，一个已经具有固定功能的业务，也可能允许 AI 根据不同目标动态调用该功能；一个曾经经过验证的动态业务活动，未来也可能因为业务规则发生变化而需要重新评价。产品需要保存的是在什么条件下能够获得怎样的业务结果，而不是给每项需求确定一种永久不变的分类。对于依赖特定模型、外部服务或者数据条件的能力，还应关注这些条件发生变化之后，原有结论是否继续有效。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-6</span><span class="fig-txt">面向业务活动的产品能力记录示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>活动</th>
+<th>当前支持方式</th>
+<th>需要进一步了解的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看项目当前状态</td>
+<td>已有固定界面</td>
+<td>信息是否满足日常查看需要</td>
+</tr>
+<tr>
+<td>准备项目例会材料</td>
+<td>AI 使用项目资料组织</td>
+<td>结果质量、审核投入及重复性</td>
+</tr>
+<tr>
+<td>比较跨项目设计经验</td>
+<td>动态分析的候选场景</td>
+<td>授权、认知质量及适用条件</td>
+</tr>
+<tr>
+<td>将共性方案同步至多个项目</td>
+<td>尚需明确操作能力</td>
+<td>确认责任、变更范围及冲突处理</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这一视角还会影响研发资源的分配。假设团队发现多个活动都需要可靠获取项目认知的历史版本，而现有接口只能够返回最新版本，那么增加适当的历史读取能力，可能同时改善会议材料准备、决策研究及跨项目比较等不同活动。相反，为每种活动分别开发一个专门的历史比较模块，可能会重复建设部分基础能力。研发团队可以先识别这些业务活动对底层能力的共同需求，再根据实际使用成本判断是否需要专用功能。</p>
+<p>评价产品能力的最终目的仍然是理解用户能够获得的实际业务价值。对于尚未验证的需求，不应因为 AI 具备一般性的分析能力就将其纳入正式产品承诺；对于已经通过实践证明可以可靠完成的业务，也不应因为缺少专用界面就忽略其价值。将实际业务结果作为认识产品能力的重要依据，可以使研发团队的建设安排更加接近产品真实使用中的需求，而不是仅依赖初期规划所形成的功能设想。</p>
+<h2 id="297-学习管理应用的动态能力扩展" tabindex="-1">29.7 学习管理应用的动态能力扩展<a class="heading-anchor" href="#297-学习管理应用的动态能力扩展" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>回到贯穿本书的学习管理应用。在第四篇的设计中，我们已经建立了学习任务草稿、正式发布版本、学生作答、评价及学习认知管理等基本能力。第五篇进一步研究了相应的质量治理及业务控制。假设这些候选能力已经按照前文的要求实现并通过必要验证，我们可以继续研究，当家长提出一个初期产品没有专门提供的需求时，应用怎样利用这些基础能力提供新的业务支持。以下仍然是设计推演，而不是对某个实际学生训练效果的报告。</p>
+<h3 id="从已有训练结果中发现新的研究需求" tabindex="-1">从已有训练结果中发现新的研究需求<a class="heading-anchor" href="#从已有训练结果中发现新的研究需求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长在连续几次英语阅读练习之后发现，孩子使用提示时能够比较准确地找到相关语句，但在独立答题时，仍然会选择一些与原文只有部分关系的选项。他希望了解的问题，不再只是孩子答错了多少题，而是此前逐步减少提示的训练方法是否真的帮助孩子形成了独立寻找证据的能力。初期产品并没有为这项需求设计专门的评价页面，但可以利用已有训练记录及学习认知开展进一步研究。</p>
+<p>AI 首先需要获取相应练习的实际发布内容、学生的答案、已记录的原文依据及提示状态，并了解此前训练所使用的策略。然后可以根据题目的评价条件，比较不同训练活动中学生选择依据的表现。对已经有明确记录的行为，可以进行适当的统计；对于答案正确但缺乏有效依据的情况，则需要结合题目语义作出评价。如果某些历史练习没有记录提示状态，就不能将其直接归入独立完成的训练样本。</p>
+<figure class="fig"><img src="../../assets/img/4fc4574d-a9ff-5035-9404-c76547f6740b.svg" alt="利用已有学习能力开展新的训练评价活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图29-7</span><span class="fig-txt">利用已有学习能力开展新的训练评价活动</span></figcaption></figure>
+<p>经过初步分析，家长可能发现之前几次练习之间的难度差异较大，还不足以判断提示减少与学习表现变化之间的关系。这时可以进一步与 AI 讨论是否需要安排一组具有可比性的训练，尽量保持文章及题目难度的评价条件相近，并明确记录学生是否在提示下完成作答。AI 可以设计相应草稿，通过前面已经建立的审核、确认及正式发布机制安排实际训练，后续再结合新增的作答证据进行分析，而不需要为这次研究重新建设一个独立的训练系统。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表29-7</span><span class="fig-txt">新学习需求与已有应用能力的关系</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需要开展的活动</th>
+<th>可以利用的已有能力</th>
+<th>需要特别确认的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>获取历史训练证据</td>
+<td>查询发布版本、答案及记录</td>
+<td>是否具有对应的原文和提示状态</td>
+</tr>
+<tr>
+<td>比较依据选择表现</td>
+<td>AI 语义分析及适用统计</td>
+<td>题型和评价条件是否可比较</td>
+</tr>
+<tr>
+<td>形成候选学习判断</td>
+<td>学习认知及策略管理</td>
+<td>区分事实、推断及待验证假设</td>
+</tr>
+<tr>
+<td>设计补充验证练习</td>
+<td>草稿创建与审核</td>
+<td>目标、难度及评价条件</td>
+</tr>
+<tr>
+<td>实施后续训练</td>
+<td>正式发布及学生作答</td>
+<td>授权、版本及实际完成情况</td>
+</tr>
+<tr>
+<td>评价训练结果</td>
+<td>查询新证据与候选认知更新</td>
+<td>是否足以支持新的判断</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在这里，家长提出了一项初期产品没有定义过的业务需求，并利用已有能力设计出一条可能满足这一需求的业务活动。它所产生的价值不是自动获得某个确定的学习结论，而是使原来难以持续开展的研究可以建立在实际学习记录之上，并进一步转化为具体的训练及验证安排。如果应用无法提供某些必要证据，相关限制也会通过这项活动暴露出来，为后续建设提供更加明确的依据。</p>
+<h3 id="根据实际学习活动认识新的产品需求" tabindex="-1">根据实际学习活动认识新的产品需求<a class="heading-anchor" href="#根据实际学习活动认识新的产品需求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果类似的训练评价在后续使用中反复出现，研发团队就可以研究其中哪些工作具有稳定的处理要求。例如，比较不同练习时经常需要区分提示条件、获取学生选择的证据，以及判断题目评价口径是否一致。团队可以先保存已经确认的评价方法，再根据实际使用成本考虑是否需要增加相应的信息整理能力。对于本来就需要由 AI 或教师结合语义进行判断的部分，则不一定要将其固化为固定的程序规则。</p>
+<p>这种演进方式可以使学习管理应用在保持学生原有使用体验的同时，逐渐扩大对家长和教师的业务支持范围。新的学习需求并不一定首先表现为一个需要研发的功能，而可能先成为一次基于已有应用的真实业务探索。只有经过持续使用，我们才能进一步认识哪些经验值得保留，哪些能力需要完善，以及哪些需求已经具备了形成稳定软件功能的条件。下一章将围绕这些不同的建设选择，研究认知、策略与功能如何根据实际业务需要逐步固化。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-6-evolution/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第六篇　AI Native 产品的持续演进</span>
+<span class="pager-kind">第六篇</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-6-evolution/chapter-30/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第三十章　认知、策略与功能的渐进式固化</span>
+<span class="pager-kind">第六篇 · 第 30 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#291-从功能覆盖到需求响应" data-toc-id="291-从功能覆盖到需求响应">29.1 从功能覆盖到需求响应</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#功能覆盖与能力覆盖的不同" data-toc-id="功能覆盖与能力覆盖的不同">功能覆盖与能力覆盖的不同</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#292-已有业务能力的动态组合" data-toc-id="292-已有业务能力的动态组合">29.2 已有业务能力的动态组合</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不同业务资产在动态活动中的作用" data-toc-id="不同业务资产在动态活动中的作用">不同业务资产在动态活动中的作用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#293-在业务活动中探索新的解决方法" data-toc-id="293-在业务活动中探索新的解决方法">29.3 在业务活动中探索新的解决方法</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让需求研究获得真实的业务结果" data-toc-id="让需求研究获得真实的业务结果">让需求研究获得真实的业务结果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#294-从一次性任务到可重复业务活动" data-toc-id="294-从一次性任务到可重复业务活动">29.4 从一次性任务到可重复业务活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#识别重复出现的业务目标" data-toc-id="识别重复出现的业务目标">识别重复出现的业务目标</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#295-动态业务能力的边界" data-toc-id="295-动态业务能力的边界">29.5 动态业务能力的边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在实际业务活动中识别能力缺口" data-toc-id="在实际业务活动中识别能力缺口">在实际业务活动中识别能力缺口</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#296-重新理解产品的能力边界" data-toc-id="296-重新理解产品的能力边界">29.6 重新理解产品的能力边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分已经支持的活动与仍待探索的空间" data-toc-id="区分已经支持的活动与仍待探索的空间">区分已经支持的活动与仍待探索的空间</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#297-学习管理应用的动态能力扩展" data-toc-id="297-学习管理应用的动态能力扩展">29.7 学习管理应用的动态能力扩展</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从已有训练结果中发现新的研究需求" data-toc-id="从已有训练结果中发现新的研究需求">从已有训练结果中发现新的研究需求</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际学习活动认识新的产品需求" data-toc-id="根据实际学习活动认识新的产品需求">根据实际学习活动认识新的产品需求</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

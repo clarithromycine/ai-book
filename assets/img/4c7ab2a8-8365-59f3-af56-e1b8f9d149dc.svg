@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740"><defs><marker id="a" markerWidth="7" markerHeight="7" refX="9" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#527b9b"/></marker><marker id="b" markerWidth="7" markerHeight="7" refX="1" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M10 0 L0 5 L10 10Z" fill="#527b9b"/></marker></defs><rect width="1100" height="740" fill="white"/>
+<text x="550" y="40" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold" fill="#29465d">早期设计假设：以 AI 行为规则限制私密目录访问</text>
+<rect x="35" y="72" width="255" height="83" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="162.5" y="110.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">AI 执行环境</text>
+<text x="162.5" y="137.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">可能拥有文件读取能力</text>
+<rect x="810" y="72" width="255" height="83" rx="8" fill="#f3f6f8" stroke="#7895ad" stroke-width="1.7"/>
+<text x="937.5" y="110.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">私密目录</text>
+<text x="937.5" y="137.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">明文文档</text>
+<path d="M290 114 H810" stroke="#a56e43" stroke-width="2" fill="none" stroke-dasharray="9 6"/>
+<text x="550" y="102" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="21" font-weight="bold" fill="#a56e43">规则要求不得读取</text>
+<text x="550" y="142" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="normal" fill="#29465d">若底层权限仍允许，规则本身不能阻断访问</text>
+<path d="M550 178 V222" stroke="#527b9b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="572" y="205" text-anchor="start" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="normal" fill="#29465d">重构安全假设</text>
+<text x="550" y="254" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="25" font-weight="bold" fill="#29465d">重构后：加密资产与独立访问边界</text>
+<rect x="35" y="286" width="455" height="350" rx="8" fill="#f6f9fc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="262" y="323" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">共享区与 AI 文档会话</text>
+<rect x="65" y="349" width="395" height="73" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="262.5" y="382.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">共享区文档工具</text>
+<text x="262.5" y="409.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">受授权的共享文档</text>
+<rect x="65" y="466" width="395" height="73" rx="8" fill="#f3f6f8" stroke="#7895ad" stroke-width="1.7"/>
+<text x="262.5" y="499.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">共享文档资产</text>
+<text x="262.5" y="526.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">本地 Markdown 与附件</text>
+<path d="M262 422 L262 466" fill="none" stroke="#527b9b" stroke-width="2"/>
+<path d="M262 422 L267.0 435.0 L257.0 435.0 Z" fill="#527b9b"/>
+<path d="M262 466 L257.0 453.0 L267.0 453.0 Z" fill="#527b9b"/>
+<rect x="610" y="286" width="455" height="350" rx="8" fill="#f6f9fc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="837" y="323" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">Private Vault 安全域</text>
+<rect x="640" y="349" width="395" height="73" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="837.5" y="382.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">用户解锁与私密编辑</text>
+<text x="837.5" y="409.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">独立渲染及访问接口</text>
+<rect x="640" y="466" width="395" height="73" rx="8" fill="#f3f6f8" stroke="#7895ad" stroke-width="1.7"/>
+<text x="837.5" y="499.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="bold" fill="#29465d">加密文档、附件与清单</text>
+<text x="837.5" y="526.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">密文持久化</text>
+<path d="M837 422 L837 466" fill="none" stroke="#527b9b" stroke-width="2"/>
+<path d="M837 422 L842.0 435.0 L832.0 435.0 Z" fill="#527b9b"/>
+<path d="M837 466 L832.0 453.0 L842.0 453.0 Z" fill="#527b9b"/>
+<text x="837" y="581" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="19" font-weight="bold" fill="#29465d">Chat-only 会话独立管理</text>
+<text x="837" y="608" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">不提供文档工具，不自动携带文档</text>
+<path d="M490 385 H530 M570 385 H610" stroke="#a56e43" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<path d="M539 374 L561 396 M561 374 L539 396" stroke="#a56e43" stroke-width="2" fill="none"/>
+<text x="550" y="348" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="bold" fill="#a56e43">隔离</text>
+<text x="262" y="585" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="normal" fill="#29465d">应用的 AI 能力面向共享区</text>
+<text x="550" y="681" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">统一工作台体验不代表统一权限</text>
+<text x="550" y="710" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">加密存储与运行期隔离相互补充；仍需结合实际威胁与测试评价安全性。</text>
+</svg>

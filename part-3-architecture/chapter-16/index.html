@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十六章　AI Session 与业务执行 · AI Native 应用开发框架</title>
+<meta name="description" content="在传统业务应用中，一项业务活动可能由多个操作组成，并持续较长的时间。用户可以在不同时间、不同设备上继续处理同一个业务对象，应用通过持久化的业务数据及状态，使这些活动能够得到有效衔接…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十六章　AI Session 与业务执行 · AI Native 应用开发框架">
+<meta property="og:description" content="在传统业务应用中，一项业务活动可能由多个操作组成，并持续较长的时间。用户可以在不同时间、不同设备上继续处理同一个业务对象，应用通过持久化的业务数据及状态，使这些活动能够得到有效衔接…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a><span class="crumb-sep">/</span><span>第 16 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十六章　AI Session 与业务执行</h1>
+        
+        <p class="doc-meta">约 8,734 字 · 阅读约 21 分钟 · 11 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#161-ai-session-的作用" data-toc-id="161-ai-session-的作用">16.1 AI Session 的作用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#ai-session-与连续交互" data-toc-id="ai-session-与连续交互">AI Session 与连续交互</a></li>
+<li><a class="toc-link toc-l3" href="#会话记录与模型上下文" data-toc-id="会话记录与模型上下文">会话记录与模型上下文</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#162-会话执行任务与业务活动" data-toc-id="162-会话执行任务与业务活动">16.2 会话、执行任务与业务活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分不同层次的活动" data-toc-id="区分不同层次的活动">区分不同层次的活动</a></li>
+<li><a class="toc-link toc-l3" href="#三者之间的关联" data-toc-id="三者之间的关联">三者之间的关联</a></li>
+<li><a class="toc-link toc-l3" href="#业务对象作为活动的连接点" data-toc-id="业务对象作为活动的连接点">业务对象作为活动的连接点</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#163-ai-执行任务的生命周期" data-toc-id="163-ai-执行任务的生命周期">16.3 AI 执行任务的生命周期</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#管理执行任务的不同状态" data-toc-id="管理执行任务的不同状态">管理执行任务的不同状态</a></li>
+<li><a class="toc-link toc-l3" href="#等待用户参与的执行任务" data-toc-id="等待用户参与的执行任务">等待用户参与的执行任务</a></li>
+<li><a class="toc-link toc-l3" href="#ai-执行结束与业务活动结束" data-toc-id="ai-执行结束与业务活动结束">AI 执行结束与业务活动结束</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#164-执行中断恢复与业务一致性" data-toc-id="164-执行中断恢复与业务一致性">16.4 执行中断、恢复与业务一致性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分执行记录与实际业务事实" data-toc-id="区分执行记录与实际业务事实">区分执行记录与实际业务事实</a></li>
+<li><a class="toc-link toc-l3" href="#执行过程的恢复" data-toc-id="执行过程的恢复">执行过程的恢复</a></li>
+<li><a class="toc-link toc-l3" href="#恢复时重新检查业务条件" data-toc-id="恢复时重新检查业务条件">恢复时重新检查业务条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#165-从会话连续性到业务连续性" data-toc-id="165-从会话连续性到业务连续性">16.5 从会话连续性到业务连续性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务连续性所需要的信息" data-toc-id="业务连续性所需要的信息">业务连续性所需要的信息</a></li>
+<li><a class="toc-link toc-l3" href="#两种连续性可以共同存在" data-toc-id="两种连续性可以共同存在">两种连续性可以共同存在</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#166-讨论与执行之间的协作" data-toc-id="166-讨论与执行之间的协作">16.6 讨论与执行之间的协作</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从讨论活动进入执行活动" data-toc-id="从讨论活动进入执行活动">从讨论活动进入执行活动</a></li>
+<li><a class="toc-link toc-l3" href="#执行结果对业务认知的反馈" data-toc-id="执行结果对业务认知的反馈">执行结果对业务认知的反馈</a></li>
+<li><a class="toc-link toc-l3" href="#根据业务需要组织交互与执行" data-toc-id="根据业务需要组织交互与执行">根据业务需要组织交互与执行</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#167-ai-活动与专业业务活动的关联管理" data-toc-id="167-ai-活动与专业业务活动的关联管理">16.7 AI 活动与专业业务活动的关联管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#保留必要的业务活动来源" data-toc-id="保留必要的业务活动来源">保留必要的业务活动来源</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际需求决定记录范围" data-toc-id="根据实际需求决定记录范围">根据实际需求决定记录范围</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#168-学习管理应用中的持续-ai-活动" data-toc-id="168-学习管理应用中的持续-ai-活动">16.8 学习管理应用中的持续 AI 活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一次任务设计开始" data-toc-id="从一次任务设计开始">从一次任务设计开始</a></li>
+<li><a class="toc-link toc-l3" href="#从作答证据形成新的认识" data-toc-id="从作答证据形成新的认识">从作答证据形成新的认识</a></li>
+<li><a class="toc-link toc-l3" href="#不同活动共同形成学习管理过程" data-toc-id="不同活动共同形成学习管理过程">不同活动共同形成学习管理过程</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在传统业务应用中，一项业务活动可能由多个操作组成，并持续较长的时间。用户可以在不同时间、不同设备上继续处理同一个业务对象，应用通过持久化的业务数据及状态，使这些活动能够得到有效衔接。</p>
+<p>当 AI 成为业务活动的参与者之后，系统除了需要维护专业业务状态，还需要管理 AI 自身的交互及执行过程。</p>
+<p>例如，AI 可能在一个会话中完成业务分析，在另一个会话中执行相关方案，也可能在执行过程中暂停，等待用户确认之后继续开展活动。不同的 AI 活动可能围绕同一个业务目标展开，也可能在同一个会话中分别处理多个业务问题。</p>
+<p>如果不能清晰地区分 AI 的交互过程、任务执行过程及专业业务活动，应用就可能对某个特定的会话或执行环境形成过度依赖。</p>
+<p>本章将从 AI Session 出发，研究 AI 交互及执行过程的组织方式，以及如何通过会话管理、业务状态管理与认知继承机制，使 AI 能够持续参与专业业务活动。</p>
+<h2 id="161-ai-session-的作用" tabindex="-1">16.1 AI Session 的作用<a class="heading-anchor" href="#161-ai-session-的作用" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>具有传统软件开发经验的读者，通常已经比较熟悉 Session（会话）的概念。</p>
+<p>在传统 Web 应用中，Session 经常用于维护用户与应用之间具有一定连续性的交互状态。例如，应用可以通过会话机制识别当前用户，并保存与其访问活动有关的信息。</p>
+<p>在 AI 应用中，会话所承担的职责有所不同。除了用户交互状态之外，系统还需要考虑此前的对话内容、已经获取的信息、模型调用结果及工具执行过程等内容，使 AI 能够继承相应的交互及执行背景。</p>
+<p>假设用户要求 AI 分析一份技术方案。在获得初步分析结果之后，用户又提出“详细讨论一下第二个问题”。为了理解新的需求，AI 需要知道此前分析的是哪一份技术方案，以及所提出的第二个问题具体是什么。</p>
+<p>这种连续性的交互体验，需要相应的会话机制予以支持。</p>
+<h3 id="ai-session-与连续交互" tabindex="-1">AI Session 与连续交互<a class="heading-anchor" href="#ai-session-与连续交互" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在本书中，AI Session 是指用于组织一组具有连续性关系的 AI 交互及相关执行信息的会话机制。</p>
+<p>一个 AI Session 可以包含多轮用户交互，并记录相应的模型输出、工具使用及其他执行信息。Harness 可以根据具体的实现方式，选择及组织这些信息，为后续 AI 活动提供所需要的运行时上下文。</p>
+<figure class="fig"><img src="../../assets/img/2b803648-3cae-4d8f-b3b1-46cfe6d43494.svg" alt="AI Session 对连续交互的支持" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-1</span><span class="fig-txt">AI Session 对连续交互的支持</span></figcaption></figure>
+<p>不同 AI 技术体系可能采用 Session、Thread、Conversation 等名称表达类似的概念，其具体职责及信息管理方式也可能存在差异。</p>
+<p>本书使用 AI Session 作为相对通用的概念，主要研究会话在 AI Native 应用中的作用，而不要求应用采用某一种特定的技术接口或数据结构。</p>
+<h3 id="会话记录与模型上下文" tabindex="-1">会话记录与模型上下文<a class="heading-anchor" href="#会话记录与模型上下文" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>系统保存了完整的会话记录，并不意味着模型在每一次调用时都能够使用其中的全部信息。</p>
+<p>随着会话不断进行，其中可能积累大量的交互内容及执行结果。受到模型上下文容量、运行成本及当前任务需要等因素的影响，Harness 可能只选择其中一部分信息，也可能通过摘要、检索等方式重新组织相关内容。</p>
+<p>因此，需要区分会话中已经保存的信息，以及模型在当前执行阶段实际获得的信息。</p>
+<figure class="fig"><img src="../../assets/img/8ab748a4-226b-428a-87e7-2e92cb9dd353.svg" alt="会话记录与当前模型上下文" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-2</span><span class="fig-txt">会话记录与当前模型上下文</span></figcaption></figure>
+<p>对于用户而言，一个会话可以呈现出相对连续的交互体验。但从技术角度来看，模型每次开展分析时所依赖的，仍然是当前执行过程中实际提供给它的信息。</p>
+<p>这一特点对于具有长期业务活动的应用十分重要。开发人员不能仅仅因为某项信息曾经出现在一个会话中，就认为 AI 在未来的任何时刻都能够准确继承这项信息。</p>
+<h2 id="162-会话执行任务与业务活动" tabindex="-1">16.2 会话、执行任务与业务活动<a class="heading-anchor" href="#162-会话执行任务与业务活动" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>用户与 AI 进行交互时，通常会通过某个会话提出需求。但在专业业务应用中，用户所提出的需求并不一定能够在一次交互中得到完整处理，相应的业务活动也不一定随着会话的结束而结束。</p>
+<p>例如，一位教师希望根据学生近期的学习情况，设计一份为期两周的训练计划。</p>
+<p>教师可能首先在 AI 会话中讨论训练目标，并让 AI 分析已有的学习记录。随后，教师要求 AI 设计训练任务，并将其中一部分保存为任务草稿。学生完成这些任务之后，教师还需要根据实际作答结果进一步评价训练效果。</p>
+<p>整个学习管理活动可能持续数周，并涉及多个相对独立的 AI 执行过程。</p>
+<h3 id="区分不同层次的活动" tabindex="-1">区分不同层次的活动<a class="heading-anchor" href="#区分不同层次的活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了更好地理解 AI 在业务应用中的执行关系，可以区分会话、AI 执行任务及专业业务活动三个层次。</p>
+<p>会话主要用于组织具有连续性关系的 AI 交互。AI 执行任务则围绕相对明确的任务目标，由相应的执行环境组织具体的分析及操作。专业业务活动具有自身的业务目标、业务对象及生命周期，可以由人、传统程序及 AI 共同参与。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表16-1</span><span class="fig-txt">会话、AI 执行任务与专业业务活动</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>主要管理内容</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Session</td>
+<td>连续交互及相关执行信息</td>
+<td>围绕学生近期学习情况进行讨论</td>
+</tr>
+<tr>
+<td>AI 执行任务</td>
+<td>特定目标及相应执行过程</td>
+<td>分析记录并创建三道数学练习</td>
+</tr>
+<tr>
+<td>专业业务活动</td>
+<td>业务目标、对象及业务状态</td>
+<td>持续两周的数学专项训练</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在具体的 Harness 中，AI 执行任务可能表现为一次 Turn、Run 或其他形式的执行单元。本书使用 AI 执行任务这一表达，主要用于描述相对完整的执行目标及过程，不要求它与某个产品的 Turn 或 Run 严格对应。</p>
+<p>一次用户交互可以触发一个或多个执行任务，一个执行任务也可能需要多次模型调用及人工参与。</p>
+<h3 id="三者之间的关联" tabindex="-1">三者之间的关联<a class="heading-anchor" href="#三者之间的关联" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在实际应用中，会话、执行任务及业务活动之间不一定存在一一对应关系。</p>
+<p>同一个 AI Session 可以用于讨论多个相关的业务活动。一个较复杂的业务活动，也可以由不同会话中的多个 AI 执行任务共同完成。</p>
+<p>例如，家长可以在一个会话中设计学习任务，教师可以在另一个会话中评价学生的完成情况。这两个会话不一定相互继承全部历史信息，却可以围绕相同的学习任务及训练目标开展活动。</p>
+<figure class="fig"><img src="../../assets/img/11f33220-907e-471e-b165-22c3b9e17e95.svg" alt="不同会话及 AI 执行任务共同参与业务活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-3</span><span class="fig-txt">不同会话及 AI 执行任务共同参与业务活动</span></figcaption></figure>
+<p>这种关系使我们能够更加灵活地理解 AI 的使用方式。</p>
+<p>业务活动需要持续存在多久，主要取决于实际业务目标及业务状态；会话需要保留多久，则取决于交互连续性及运行管理要求。两者不必采用相同的生命周期。</p>
+<h3 id="业务对象作为活动的连接点" tabindex="-1">业务对象作为活动的连接点<a class="heading-anchor" href="#业务对象作为活动的连接点" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了使不同会话及执行任务能够围绕同一业务活动开展工作，应用需要提供适当的业务对象及活动引用。</p>
+<p>例如，学习管理应用可以通过学生标识、训练计划标识、学习任务标识及相应的认知作用域，使不同执行环境能够准确找到当前需要处理的业务信息。</p>
+<p>会话记录可以帮助 AI 继承此前的讨论背景，但应用不应当仅仅通过某个会话标识来表达学生正在进行的学习活动。</p>
+<p>对于具有独立业务价值及生命周期的活动，可以根据实际需要建设相应的业务对象。对于相对简单的业务需求，使用已有业务对象及其关联信息也可能已经足够，并不一定需要为所有 AI 活动额外建设一套专业业务任务管理系统。</p>
+<h2 id="163-ai-执行任务的生命周期" tabindex="-1">16.3 AI 执行任务的生命周期<a class="heading-anchor" href="#163-ai-执行任务的生命周期" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>传统应用中的许多业务操作，可以通过一次同步请求完成。调用方发起请求，在获得处理结果之后继续开展后续活动。</p>
+<p>AI 执行任务则可能包含多次模型调用、业务能力使用及其他运行操作。实际执行过程可能持续数秒、数分钟，甚至需要在不同时间段内继续开展。</p>
+<p>例如，AI 在分析企业内部某项技术方案时，可能需要获取相关资料、比较不同设计、提出进一步的问题，并等待开发人员提供必要的信息。</p>
+<p>对于这样的执行任务，仅仅通过一次请求是否已经返回，很难完整表达其运行状态。</p>
+<h3 id="管理执行任务的不同状态" tabindex="-1">管理执行任务的不同状态<a class="heading-anchor" href="#管理执行任务的不同状态" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>开发人员可以根据实际需求，通过相应的执行机制管理任务的生命周期。</p>
+<p>一项 AI 任务在获得执行资源之后，可以进入运行状态。在执行过程中，如果需要用户提供信息或者确认某项操作，则可以进入等待状态。如果运行环境发生异常，也可能需要暂停任务、尝试恢复或者结束执行。</p>
+<figure class="fig"><img src="../../assets/img/2053f6fb-d1bf-4f64-9365-ff4121bd0546.svg" alt="AI 执行任务的候选状态模型" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-4</span><span class="fig-txt">AI 执行任务的候选状态模型</span></figcaption></figure>
+<p>上述状态用于帮助系统管理 AI 执行过程，并不要求所有 Harness 都实现完全相同的状态模型。对于只涉及短时间模型调用的任务，简单的运行及结束状态可能已经足够。</p>
+<p>对于具有持续执行能力的应用，则需要进一步明确任务在不同状态下可以进行哪些操作，以及相应的状态能否被可靠保存和恢复。</p>
+<h3 id="等待用户参与的执行任务" tabindex="-1">等待用户参与的执行任务<a class="heading-anchor" href="#等待用户参与的执行任务" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 在任务执行过程中可能需要用户参与。</p>
+<p>例如，在设备诊断过程中，AI 可以发现某项操作可能对生产服务产生影响，并请求管理人员进一步确认。对于这类活动，应用需要使用户了解具体需要确认的事项，以及当前任务处于怎样的运行状态。</p>
+<p>如果用户没有立即作出响应，系统是否能够在稍后继续执行，将取决于实际的 Harness 及任务管理机制。</p>
+<p>对于需要长时间等待的任务，应用可以考虑保存相应的执行信息，并在用户完成确认之后恢复执行，或者根据已经形成的业务状态发起新的执行任务。</p>
+<p>这里还需要区分用户对 AI 执行过程的确认，以及专业业务应用所要求的正式业务审批。前者可以通过 AI Client 与 Harness 之间的交互完成，后者仍然需要满足专业业务应用的授权及审批要求。</p>
+<h3 id="ai-执行结束与业务活动结束" tabindex="-1">AI 执行结束与业务活动结束<a class="heading-anchor" href="#ai-执行结束与业务活动结束" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当 AI 任务进入完成状态时，需要进一步了解实际完成的是怎样的工作。</p>
+<p>例如，AI 根据用户需求创建了一份合同草稿，并成功将其保存到业务应用中。对于当前 AI 执行任务而言，相应目标已经完成；对于合同管理活动而言，合同可能还需要经过审核、签署及其他业务处理过程。</p>
+<p>同样，AI 执行任务也可能由于缺少必要信息而结束，并返回一个需要人工继续研究的结果。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表16-2</span><span class="fig-txt">执行结束与业务结果之间的关系</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>AI 执行情况</th>
+<th>可能的业务结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务完成</td>
+<td>已形成分析报告或完成相应业务操作</td>
+</tr>
+<tr>
+<td>等待用户</td>
+<td>业务活动需要进一步提供信息或确认</td>
+</tr>
+<tr>
+<td>任务取消</td>
+<td>已完成的业务操作可能继续存在</td>
+</tr>
+<tr>
+<td>任务失败</td>
+<td>可能尚未产生业务结果，也可能已经完成部分操作</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>因此，应用需要通过真实业务状态及执行结果判断业务活动的进展，而不能仅仅根据 AI 执行任务是否已经结束，推断所有业务工作是否已经完成。</p>
+<p>对于具有外部影响的操作，任务取消也不应当被理解为已经完成的操作会自动撤销。业务操作是否可以撤销，以及如何进行相应的补偿，需要由专业应用根据实际业务规则进行处理。</p>
+<h2 id="164-执行中断恢复与业务一致性" tabindex="-1">16.4 执行中断、恢复与业务一致性<a class="heading-anchor" href="#164-执行中断恢复与业务一致性" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当 AI 能够在专业业务应用中执行实际操作之后，任务中断可能产生与普通 AI 对话不同的影响。</p>
+<p>例如，在一次学习任务设计活动中，AI 已经通过业务接口创建了一份任务草稿，但在获得应用返回的执行结果之前，网络连接发生了异常。</p>
+<p>此时，Harness 可能无法判断该操作是否已经成功完成。如果重新执行整个任务，AI 可能再次请求创建相同的任务，从而产生重复的业务对象。</p>
+<p>这种问题并非 AI 应用所独有。传统分布式系统中也存在类似的请求超时及重复执行问题。但在具有动态执行过程的 AI 应用中，开发人员还需要考虑 AI 将如何理解这些异常，并如何组织后续活动。</p>
+<h3 id="区分执行记录与实际业务事实" tabindex="-1">区分执行记录与实际业务事实<a class="heading-anchor" href="#区分执行记录与实际业务事实" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当执行过程中出现异常时，Harness 所记录的状态并不一定能够完整反映专业应用中的实际业务结果。</p>
+<p>例如，工具调用超时只能说明调用方未能在规定时间内获得明确结果，并不能直接说明专业应用没有执行相应操作。</p>
+<p>在这种情况下，系统需要通过适当的业务查询及状态检查机制，进一步确认实际的业务结果。</p>
+<figure class="fig"><img src="../../assets/img/7d602c10-31e4-4e45-92c5-9c9fcf7eb32a.svg" alt="业务操作结果不明确时的处理方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-5</span><span class="fig-txt">业务操作结果不明确时的处理方式</span></figcaption></figure>
+<p>对于能够可靠识别同一次业务请求的操作，应用可以通过幂等机制等方式，使重复提交不会产生不必要的重复业务结果。</p>
+<p>对于无法直接重复执行的操作，则可以根据业务对象及其状态，判断是否需要继续执行、补充处理或者请求人工确认。</p>
+<p>相关业务能力在设计时就需要考虑异常情况下的结果表达及恢复方式，而不能仅仅提供正常执行时的处理逻辑。</p>
+<h3 id="执行过程的恢复" tabindex="-1">执行过程的恢复<a class="heading-anchor" href="#执行过程的恢复" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于需要持续执行的任务，Harness 可以根据具体实现保存必要的执行信息，例如任务目标、相关业务对象、已经完成的操作及当前等待事项。</p>
+<p>当任务发生中断之后，执行环境可以利用这些信息重新组织后续活动。</p>
+<p>在实际工程中，可以根据需要采用两种恢复方式。一种是依靠 Harness 所提供的状态管理机制，继续此前的执行过程；另一种则是根据已经保存的业务结果及任务信息，发起新的 AI 执行任务，继续尚未完成的业务工作。</p>
+<figure class="fig"><img src="../../assets/img/ae226f65-6dbf-49ce-9f14-4336b0e10d86.svg" alt="执行过程恢复与业务活动继续" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-6</span><span class="fig-txt">执行过程恢复与业务活动继续</span></figcaption></figure>
+<p>前一种方式通常有助于继承较为完整的执行信息，但可能受到具体 Harness 的状态管理能力及运行环境的限制。</p>
+<p>后一种方式不要求完整恢复此前的模型调用过程。只要当前业务状态、业务目标及相关认知能够得到可靠继承，新的 AI 任务就有可能继续开展相应活动。</p>
+<h3 id="恢复时重新检查业务条件" tabindex="-1">恢复时重新检查业务条件<a class="heading-anchor" href="#恢复时重新检查业务条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当一个 AI 任务暂停较长时间之后，相关业务条件可能已经发生变化。</p>
+<p>例如，在 AI 等待用户确认一份学习任务草稿期间，教师可能已经通过专业应用修改了该任务。设备维护任务等待审批期间，设备的运行状态也可能发生变化。</p>
+<p>如果 AI 在恢复执行时直接沿用此前获得的业务信息，就可能基于已经失效的条件继续操作。</p>
+<p>因此，对于需要依赖当前业务状态的活动，系统应当根据实际情况重新获取相关信息，并检查原有执行方案是否仍然适用。</p>
+<p>对于具有重要业务影响的操作，如果原有审批所对应的操作内容或业务对象已经发生实质变化，也可能需要重新获得相应的确认。</p>
+<p>通过执行信息继承与实际业务状态检查的结合，应用可以在保留执行连续性的同时，避免因为盲目恢复而产生新的业务问题。</p>
+<h2 id="165-从会话连续性到业务连续性" tabindex="-1">16.5 从会话连续性到业务连续性<a class="heading-anchor" href="#165-从会话连续性到业务连续性" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在使用 AI 应用的过程中，用户经常希望一个新的会话能够继承此前已经形成的认识。例如，用户可能在一个会话中研究某项技术方案，在另一个会话中进行实际开发，并希望后续开发活动能够理解此前已经确定的设计原则及技术决策。</p>
+<p>一种比较直接的处理方式，是继续使用原有会话，或者将原有会话中的全部信息复制到新的会话中。</p>
+<p>对于相对简单的活动，这种方式具有较好的便利性。但随着业务活动持续进行，相关讨论、执行结果及阶段性认识可能不断增加，其中还可能包含已经被否定的方案、失效的业务信息及不再具有使用价值的过程记录。</p>
+<p>将这些信息全部作为后续活动的认知基础，并不一定是合适的处理方式。</p>
+<h3 id="业务连续性所需要的信息" tabindex="-1">业务连续性所需要的信息<a class="heading-anchor" href="#业务连续性所需要的信息" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个软件项目已经完成了数据库选型及基础架构设计。此后，开发人员需要利用新的 AI 执行环境继续开展具体开发。</p>
+<p>新的执行环境通常需要了解已经确定的技术方案、尚未解决的问题、当前实施进度及必须遵守的开发规范。</p>
+<p>至于此前讨论中曾经出现过哪些临时想法，以及 AI 曾经生成过多少个候选方案，并不一定需要全部继承。</p>
+<p>因此，业务连续性所需要的信息，可以根据实际业务价值进行选择和管理。</p>
+<figure class="fig"><img src="../../assets/img/2bb69ab4-a3e1-4cf7-a295-ba9f5828b19b.svg" alt="会话历史继承与业务认知继承" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-7</span><span class="fig-txt">会话历史继承与业务认知继承</span></figcaption></figure>
+<p>第二篇所研究的业务认知及认知资产，为这种信息继承提供了相应的基础。</p>
+<p>通过 Business Context，可以保存当前业务作用域中具有持续价值的认识；通过 Cognitive Asset，可以保存适合在后续业务活动中复用的经验、知识及业务策略；通过专业业务数据，则可以获得已经实际形成的业务结果。</p>
+<p>新的 AI Session 可以根据当前任务需要，重新获得这些信息，而不一定需要完整继承此前的所有交互过程。</p>
+<h3 id="两种连续性可以共同存在" tabindex="-1">两种连续性可以共同存在<a class="heading-anchor" href="#两种连续性可以共同存在" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>业务认知的独立管理，并不意味着会话历史失去了价值。</p>
+<p>对于正在进行的技术讨论，用户可能希望保留此前形成观点的完整过程；对于文档编辑等具有连续交互特征的活动，AI 也可能需要继承此前的修改要求及用户反馈。</p>
+<p>因此，会话连续性与业务连续性可以共同发挥作用。</p>
+<p>会话连续性主要支持交互及执行过程的继承，业务连续性则使不同时间、不同会话及不同执行环境中的参与者，能够围绕相同的业务对象及认知基础继续开展活动。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表16-3</span><span class="fig-txt">两种连续性的设计区别</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>会话连续性</th>
+<th>业务连续性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要目标</td>
+<td>继承此前的交互及执行背景</td>
+<td>继承具有持续价值的业务信息</td>
+</tr>
+<tr>
+<td>信息基础</td>
+<td>对话、工具结果及运行记录</td>
+<td>业务数据、业务认知及认知资产</td>
+</tr>
+<tr>
+<td>主要边界</td>
+<td>AI Session 及执行环境</td>
+<td>业务对象及认知作用域</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>根据交互及执行管理需要确定</td>
+<td>根据实际业务活动确定</td>
+</tr>
+<tr>
+<td>跨环境使用</td>
+<td>依赖相应的信息迁移或访问机制</td>
+<td>可以通过共同业务能力进行继承</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>对于具有长期业务价值的应用，需要根据实际情况同时支持这两种连续性，并明确哪些信息主要用于当前执行过程，哪些信息需要进入应用的持久化业务基础。</p>
+<p>这一设计使专业业务活动不必完全依赖某个特定 AI Session 的持续存在，也为应用更换 AI Client、Harness 或模型服务保留了必要的演进空间。</p>
+<h2 id="166-讨论与执行之间的协作" tabindex="-1">16.6 讨论与执行之间的协作<a class="heading-anchor" href="#166-讨论与执行之间的协作" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在许多专业业务活动中，人和 AI 之间的协作并不总是以立即执行某项操作为目的。</p>
+<p>例如，开发人员在准备调整系统架构之前，可能希望先与 AI 讨论不同技术方案的可行性。项目管理人员在制定实施计划之前，也可能需要研究不同的业务方向及其影响。</p>
+<p>这类活动通常具有较大的探索空间，用户可能在讨论过程中不断修正原有认识，甚至完全改变最初的业务目标。</p>
+<p>当相应的认识逐渐成熟之后，用户才可能希望 AI 根据已经形成的方案开展实际工作。</p>
+<h3 id="从讨论活动进入执行活动" tabindex="-1">从讨论活动进入执行活动<a class="heading-anchor" href="#从讨论活动进入执行活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在一个软件研发项目中，用户可以先通过 AI 交互研究数据库选型、数据模型及应用架构。在确定适当的技术方案之后，再让具备开发执行能力的 AI 环境进行代码实现及测试。</p>
+<p>讨论及执行可以发生在同一个 AI Session 中，也可以通过不同的 AI Client 及执行环境分别完成。</p>
+<p>对于采用不同执行环境的方式，需要使执行方能够获得已经确定的目标、方案、业务约束及相关资源。</p>
+<figure class="fig"><img src="../../assets/img/c728c3ff-9067-47de-b7f0-0b6956f42415.svg" alt="讨论活动与实际执行活动之间的衔接" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-8</span><span class="fig-txt">讨论活动与实际执行活动之间的衔接</span></figcaption></figure>
+<p>这里的关键，并不在于将讨论过程中产生的全部信息转交给执行环境，而在于使执行方能够准确理解已经形成的有效认识，以及当前需要完成的工作。</p>
+<p>对于尚未确定的技术问题，也需要保留适当的不确定性，避免执行方将讨论过程中出现的某个候选观点误认为已经确认的设计决策。</p>
+<h3 id="执行结果对业务认知的反馈" tabindex="-1">执行结果对业务认知的反馈<a class="heading-anchor" href="#执行结果对业务认知的反馈" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>讨论活动所形成的方案，在实际执行过程中可能会遇到新的问题。</p>
+<p>例如，AI 在实施数据库迁移方案时，可能发现某种原有数据结构无法直接适应新的设计。此时，执行方需要根据实际情况进行分析，在允许的范围内调整实现方式，或者将需要进一步决策的问题提供给相关业务参与者。</p>
+<p>这些执行结果也可能改变此前已经形成的技术认识。</p>
+<p>因此，讨论及执行之间可以形成持续的反馈关系。此前形成的认知指导具体执行，实际执行又为后续研究提供新的证据。</p>
+<figure class="fig"><img src="../../assets/img/e34d897d-76db-4fb1-a23c-1a4c7b2d5f77.svg" alt="认知形成与业务执行之间的反馈关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-9</span><span class="fig-txt">认知形成与业务执行之间的反馈关系</span></figcaption></figure>
+<p>对于具有长期价值的执行发现，可以根据第二篇所研究的认知管理机制，对原有 Business Context 及相关认知资产进行适当更新。</p>
+<p>执行结果中发现的事实、尚未验证的判断及新的候选方案，应当具有清晰的表达边界，使后续活动能够根据实际情况正确继承相应的信息。</p>
+<h3 id="根据业务需要组织交互与执行" tabindex="-1">根据业务需要组织交互与执行<a class="heading-anchor" href="#根据业务需要组织交互与执行" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>讨论与执行具有不同的活动特点，但不一定需要分别建设两个独立的技术体系。</p>
+<p>对于简单的业务需求，一个 AI 会话就可以同时支持讨论、方案调整及实际操作。</p>
+<p>对于需要长时间执行、复杂运行资源或者特殊权限控制的活动，也可以采用相对独立的执行环境，使讨论活动与实施活动分别利用适合自身需要的能力。</p>
+<p>例如，一个主要用于知识研究的 AI Client，可以通过相应的任务接口，将已经形成的工作目标交给具有程序执行环境的 Harness 处理，并在后续交互中获取实际结果。</p>
+<p>无论采用怎样的组织方式，都需要保证业务目标、已有认知及真实执行结果之间能够形成有效联系。这使人和 AI 可以在持续的探索与实践中，共同推进业务活动的发展。</p>
+<h2 id="167-ai-活动与专业业务活动的关联管理" tabindex="-1">16.7 AI 活动与专业业务活动的关联管理<a class="heading-anchor" href="#167-ai-活动与专业业务活动的关联管理" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>随着 AI 参与的业务活动不断增加，用户可能希望了解某项业务结果是如何形成的，以及此前有哪些 AI 活动与该结果存在联系。</p>
+<p>例如，在一个文档管理应用中，用户可能希望知道某份技术方案经过了哪些 AI 分析及修改。在学习管理应用中，教师也可能希望了解某项学习认知主要依据哪些训练结果，以及此前的 AI 分析提出过怎样的判断。</p>
+<p>这些需求使我们需要进一步研究 AI 执行信息与专业业务信息之间的关联方式。</p>
+<h3 id="保留必要的业务活动来源" tabindex="-1">保留必要的业务活动来源<a class="heading-anchor" href="#保留必要的业务活动来源" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于由 AI 参与形成的业务结果，应用可以根据实际需要保存相应的来源信息。</p>
+<p>例如，一份由 AI 创建的学习任务，可以关联创建该任务的业务参与者、相应的 AI 执行任务，以及设计时所使用的学习认知版本。</p>
+<p>如果该任务的内容随后由教师进行修改，应用还可以通过已有的业务版本及操作记录，保存相应的内容变化。</p>
+<figure class="fig"><img src="../../assets/img/bc1ca5fa-fac1-4623-9f12-bfe2586e80f0.svg" alt="业务对象与 AI 执行活动的关联" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-10</span><span class="fig-txt">业务对象与 AI 执行活动的关联</span></figcaption></figure>
+<p>这些关联信息可以帮助用户了解业务结果的形成背景，并在需要时进一步研究 AI 的执行过程。</p>
+<p>但应用并不一定需要保存全部模型输入、输出及工具调用内容，也不一定需要将所有会话历史复制到专业业务数据库中。</p>
+<p>开发人员可以根据实际业务需要、信息保留要求及安全边界，选择适当的关联信息及记录范围。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表16-4</span><span class="fig-txt">AI 活动的候选关联信息</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信息内容</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务对象标识及版本</td>
+<td>识别实际操作的对象及其变化</td>
+</tr>
+<tr>
+<td>AI Session 或执行任务引用</td>
+<td>在需要时定位相应执行活动</td>
+</tr>
+<tr>
+<td>执行主体及授权信息</td>
+<td>理解业务操作的来源及责任范围</td>
+</tr>
+<tr>
+<td>使用的认知及策略版本</td>
+<td>了解业务结果形成时的认知基础</td>
+</tr>
+<tr>
+<td>操作结果及证据引用</td>
+<td>支持实际业务结果的检查及评价</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>上述信息可以通过相应标识建立关联，也可以根据需要由专业应用直接保存部分内容。具体方式需要考虑原有执行环境是否能够长期提供相应记录，以及这些记录是否具备适当的访问权限。</p>
+<h3 id="根据实际需求决定记录范围" tabindex="-1">根据实际需求决定记录范围<a class="heading-anchor" href="#根据实际需求决定记录范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于个人应用中的简单信息查询，没有必要建立完整的业务来源记录体系。</p>
+<p>对于具有持续影响的认知更新、正式业务操作及重要技术决策，则可以根据业务价值保留更加明确的来源及结果信息。</p>
+<p>在需要开展审计或问题追溯的业务场景中，还需要考虑记录的完整性、访问权限、保留期限及跨系统关联等要求。</p>
+<p>需要注意的是，业务结果具有相应的 AI 执行来源，并不能直接证明其内容一定正确。用户仍然需要根据实际业务信息及相关证据，对相应结果进行评价。</p>
+<p>通过适当的关联管理，应用既可以保持业务数据及认知的独立性，也可以在需要时重新连接到相关 AI 活动，为后续分析、执行评价及业务治理提供基础。</p>
+<h2 id="168-学习管理应用中的持续-ai-活动" tabindex="-1">16.8 学习管理应用中的持续 AI 活动<a class="heading-anchor" href="#168-学习管理应用中的持续-ai-活动" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>通过前面各章的设计，学习管理应用已经具备学习任务管理、学习过程证据管理、学习认知及认知资产管理等候选业务能力。家长及教师可以通过不同的 AI Client 与执行环境，利用这些能力开展学习管理活动。</p>
+<p>接下来，可以进一步研究这些活动如何形成相对完整的业务连续性。</p>
+<h3 id="从一次任务设计开始" tabindex="-1">从一次任务设计开始<a class="heading-anchor" href="#从一次任务设计开始" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长发现学生在英语阅读训练中，虽然能够定位文章中的相关信息，但在选择答案时仍然经常出现错误。</p>
+<p>家长可以利用 AI 获取已有学习记录及学习认知，与 AI 讨论可能的原因，并根据相关信息形成下一阶段的训练要求。</p>
+<p>经过讨论之后，家长决定先观察学生对原文与选项之间语义关系的理解能力。AI 可以结合已有学习策略，设计几项具有针对性的阅读训练，并保存相应的学习任务草稿。</p>
+<p>这项活动可以在一个 AI Session 中完成，也可以由不同的 AI 执行任务分别完成分析、任务设计及业务保存。</p>
+<h3 id="从作答证据形成新的认识" tabindex="-1">从作答证据形成新的认识<a class="heading-anchor" href="#从作答证据形成新的认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>学生通过专业应用完成相关训练之后，应用可以保存实际答案、学生在原文中的标记及其他具有业务价值的过程证据。</p>
+<p>教师随后可以使用另一个 AI Client 对这些结果进行分析。</p>
+<p>由于学习任务及过程证据已经作为专业业务数据保存，教师不需要获得家长此前的全部 AI 会话历史，就可以根据相应业务对象了解实际训练情况。</p>
+<p>如果应用保存了训练目标、设计依据及相关学习认知，新的 AI 执行活动还可以进一步理解此次训练希望观察的问题。</p>
+<p>假设分析发现，学生在能够准确定位依据的情况下仍然误选了部分语义相近的选项。这可以作为进一步研究的线索，但尚不能排除词汇理解不足、题目难度差异及其他可能原因。</p>
+<p>教师可以与 AI 进一步讨论这些信息，形成新的候选学习认知，并设计后续用于验证相应判断的训练任务。</p>
+<figure class="fig"><img src="../../assets/img/7ddae856-e296-485a-a004-87b773c0fbb8.svg" alt="学习管理活动中的跨会话认知继承" loading="lazy" decoding="async"><figcaption><span class="fig-no">图16-11</span><span class="fig-txt">学习管理活动中的跨会话认知继承</span></figcaption></figure>
+<h3 id="不同活动共同形成学习管理过程" tabindex="-1">不同活动共同形成学习管理过程<a class="heading-anchor" href="#不同活动共同形成学习管理过程" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这一设计中，家长的讨论、AI 的任务设计、学生的作答及教师的评价，都是学习管理活动的组成部分。</p>
+<p>这些活动可以发生在不同时间及不同交互环境中，并具有不同的技术执行过程。</p>
+<p>通过业务对象、学习记录及持久化学习认知之间的联系，后续活动能够获得此前具有业务价值的信息，并在实际学习反馈的基础上继续发展。</p>
+<p>这种业务连续性不需要建立在一个始终运行的 AI Session 上，也不意味着 AI 必须持续承担全部学习管理工作。人可以在不同阶段独立参与相应活动，传统应用也可以继续承担稳定的业务操作及过程管理。</p>
+<p>对于开发人员而言，需要重点建设的是使不同业务参与者能够可靠继承业务信息及状态的机制，并根据实际需求利用适当的 AI 执行环境。</p>
+<p>由此，AI Session 可以成为应用组织业务活动的重要技术组成部分，而业务活动的生命周期则仍然由其自身的业务目标及实际状态决定。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-3-architecture/chapter-15/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十五章　AI 执行环境的部署架构</span>
+<span class="pager-kind">第三篇 · 第 15 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/chapter-17/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第十七章　AI Native 应用的统一参考架构</span>
+<span class="pager-kind">第三篇 · 第 17 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#161-ai-session-的作用" data-toc-id="161-ai-session-的作用">16.1 AI Session 的作用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#ai-session-与连续交互" data-toc-id="ai-session-与连续交互">AI Session 与连续交互</a></li>
+<li><a class="toc-link toc-l3" href="#会话记录与模型上下文" data-toc-id="会话记录与模型上下文">会话记录与模型上下文</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#162-会话执行任务与业务活动" data-toc-id="162-会话执行任务与业务活动">16.2 会话、执行任务与业务活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分不同层次的活动" data-toc-id="区分不同层次的活动">区分不同层次的活动</a></li>
+<li><a class="toc-link toc-l3" href="#三者之间的关联" data-toc-id="三者之间的关联">三者之间的关联</a></li>
+<li><a class="toc-link toc-l3" href="#业务对象作为活动的连接点" data-toc-id="业务对象作为活动的连接点">业务对象作为活动的连接点</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#163-ai-执行任务的生命周期" data-toc-id="163-ai-执行任务的生命周期">16.3 AI 执行任务的生命周期</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#管理执行任务的不同状态" data-toc-id="管理执行任务的不同状态">管理执行任务的不同状态</a></li>
+<li><a class="toc-link toc-l3" href="#等待用户参与的执行任务" data-toc-id="等待用户参与的执行任务">等待用户参与的执行任务</a></li>
+<li><a class="toc-link toc-l3" href="#ai-执行结束与业务活动结束" data-toc-id="ai-执行结束与业务活动结束">AI 执行结束与业务活动结束</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#164-执行中断恢复与业务一致性" data-toc-id="164-执行中断恢复与业务一致性">16.4 执行中断、恢复与业务一致性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分执行记录与实际业务事实" data-toc-id="区分执行记录与实际业务事实">区分执行记录与实际业务事实</a></li>
+<li><a class="toc-link toc-l3" href="#执行过程的恢复" data-toc-id="执行过程的恢复">执行过程的恢复</a></li>
+<li><a class="toc-link toc-l3" href="#恢复时重新检查业务条件" data-toc-id="恢复时重新检查业务条件">恢复时重新检查业务条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#165-从会话连续性到业务连续性" data-toc-id="165-从会话连续性到业务连续性">16.5 从会话连续性到业务连续性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务连续性所需要的信息" data-toc-id="业务连续性所需要的信息">业务连续性所需要的信息</a></li>
+<li><a class="toc-link toc-l3" href="#两种连续性可以共同存在" data-toc-id="两种连续性可以共同存在">两种连续性可以共同存在</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#166-讨论与执行之间的协作" data-toc-id="166-讨论与执行之间的协作">16.6 讨论与执行之间的协作</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从讨论活动进入执行活动" data-toc-id="从讨论活动进入执行活动">从讨论活动进入执行活动</a></li>
+<li><a class="toc-link toc-l3" href="#执行结果对业务认知的反馈" data-toc-id="执行结果对业务认知的反馈">执行结果对业务认知的反馈</a></li>
+<li><a class="toc-link toc-l3" href="#根据业务需要组织交互与执行" data-toc-id="根据业务需要组织交互与执行">根据业务需要组织交互与执行</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#167-ai-活动与专业业务活动的关联管理" data-toc-id="167-ai-活动与专业业务活动的关联管理">16.7 AI 活动与专业业务活动的关联管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#保留必要的业务活动来源" data-toc-id="保留必要的业务活动来源">保留必要的业务活动来源</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际需求决定记录范围" data-toc-id="根据实际需求决定记录范围">根据实际需求决定记录范围</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#168-学习管理应用中的持续-ai-活动" data-toc-id="168-学习管理应用中的持续-ai-活动">16.8 学习管理应用中的持续 AI 活动</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一次任务设计开始" data-toc-id="从一次任务设计开始">从一次任务设计开始</a></li>
+<li><a class="toc-link toc-l3" href="#从作答证据形成新的认识" data-toc-id="从作答证据形成新的认识">从作答证据形成新的认识</a></li>
+<li><a class="toc-link toc-l3" href="#不同活动共同形成学习管理过程" data-toc-id="不同活动共同形成学习管理过程">不同活动共同形成学习管理过程</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

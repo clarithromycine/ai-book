@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三十章　认知、策略与功能的渐进式固化 · AI Native 应用开发框架</title>
+<meta name="description" content="在上一章中，我们研究了应用如何利用已有的业务基础，在软件运行期间响应开发人员没有预先定义的需求。当一项新的业务活动通过这种方式得到完成时，用户首先获得的是自己所需要的业务结果。但对…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第三十章　认知、策略与功能的渐进式固化 · AI Native 应用开发框架">
+<meta property="og:description" content="在上一章中，我们研究了应用如何利用已有的业务基础，在软件运行期间响应开发人员没有预先定义的需求。当一项新的业务活动通过这种方式得到完成时，用户首先获得的是自己所需要的业务结果。但对…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a><span class="crumb-sep">/</span><span>第 30 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第三十章　认知、策略与功能的渐进式固化</h1>
+        
+        <p class="doc-meta">约 10,108 字 · 阅读约 24 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#301-从成功的业务活动中获得什么" data-toc-id="301-从成功的业务活动中获得什么">30.1 从成功的业务活动中获得什么</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#一项业务活动的多种成果" data-toc-id="一项业务活动的多种成果">一项业务活动的多种成果</a></li>
+<li><a class="toc-link toc-l3" href="#从保留成果到形成持续能力" data-toc-id="从保留成果到形成持续能力">从保留成果到形成持续能力</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#302-认知的渐进式固化" data-toc-id="302-认知的渐进式固化">30.2 认知的渐进式固化</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据实际证据逐渐提高认知的确定性" data-toc-id="根据实际证据逐渐提高认知的确定性">根据实际证据逐渐提高认知的确定性</a></li>
+<li><a class="toc-link toc-l3" href="#让认知成果获得适当的复用范围" data-toc-id="让认知成果获得适当的复用范围">让认知成果获得适当的复用范围</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#303-业务策略的渐进式固化" data-toc-id="303-业务策略的渐进式固化">30.3 业务策略的渐进式固化</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从分析经验形成可以复用的处理方法" data-toc-id="从分析经验形成可以复用的处理方法">从分析经验形成可以复用的处理方法</a></li>
+<li><a class="toc-link toc-l3" href="#评价固化的方法而不仅是执行的一致性" data-toc-id="评价固化的方法而不仅是执行的一致性">评价固化的方法，而不仅是执行的一致性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#304-从策略到可复用的执行能力" data-toc-id="304-从策略到可复用的执行能力">30.4 从策略到可复用的执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#参考实现也是一种可复用的生产资料" data-toc-id="参考实现也是一种可复用的生产资料">参考实现也是一种可复用的生产资料</a></li>
+<li><a class="toc-link toc-l3" href="#保持业务语义与具体实现之间的联系" data-toc-id="保持业务语义与具体实现之间的联系">保持业务语义与具体实现之间的联系</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#305-从动态业务活动到正式产品功能" data-toc-id="305-从动态业务活动到正式产品功能">30.5 从动态业务活动到正式产品功能</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际使用需要确定产品化的范围" data-toc-id="从实际使用需要确定产品化的范围">从实际使用需要确定产品化的范围</a></li>
+<li><a class="toc-link toc-l3" href="#比较产品化的收益与长期成本" data-toc-id="比较产品化的收益与长期成本">比较产品化的收益与长期成本</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#306-固化程度的选择与双向演进" data-toc-id="306-固化程度的选择与双向演进">30.6 固化程度的选择与双向演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将业务价值和工程投入放在同一决策中研究" data-toc-id="将业务价值和工程投入放在同一决策中研究">将业务价值和工程投入放在同一决策中研究</a></li>
+<li><a class="toc-link toc-l3" href="#为已有固化结果的重新演进保留条件" data-toc-id="为已有固化结果的重新演进保留条件">为已有固化结果的重新演进保留条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#307-学习管理应用的渐进式演进" data-toc-id="307-学习管理应用的渐进式演进">30.7 学习管理应用的渐进式演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从学习判断中提炼可以持续利用的认识" data-toc-id="从学习判断中提炼可以持续利用的认识">从学习判断中提炼可以持续利用的认识</a></li>
+<li><a class="toc-link toc-l3" href="#根据重复的学习活动完善应用能力" data-toc-id="根据重复的学习活动完善应用能力">根据重复的学习活动完善应用能力</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="301-从成功的业务活动中获得什么" tabindex="-1">30.1 从成功的业务活动中获得什么<a class="heading-anchor" href="#301-从成功的业务活动中获得什么" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一章中，我们研究了应用如何利用已有的业务基础，在软件运行期间响应开发人员没有预先定义的需求。当一项新的业务活动通过这种方式得到完成时，用户首先获得的是自己所需要的业务结果。但对于一个需要持续使用和建设的应用而言，这次活动的价值可能并没有随着任务结束而消失。业务人员在处理问题的过程中形成了新的认识，AI 尝试了不同的处理方法，原有软件能力的适用范围也得到了进一步验证。这些成果中的一部分，可以成为以后开展类似活动的基础。</p>
+<p>假设一家企业的客户经理希望分析一批长期没有再次采购的客户。应用并没有提供专门的客户流失分析功能，但已经积累了订单、服务记录和客户沟通信息，并能够在授权范围内提供相关资料。客户经理与 AI 经过讨论，发现距离上次采购的时间并不能充分说明客户是否正在流失，还需要了解不同客户的正常采购周期、尚未解决的服务问题以及近期沟通中反映出来的需求变化。通过对这些信息的综合研究，他们形成了一份需要进一步关注的客户清单。</p>
+<h3 id="一项业务活动的多种成果" tabindex="-1">一项业务活动的多种成果<a class="heading-anchor" href="#一项业务活动的多种成果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于客户经理来说，最直接的成果是这份清单及其分析依据。他可以根据实际情况决定下一步的客户服务安排。对于应用而言，这次工作还产生了关于特定客户的认识，以及关于如何开展此类分析的业务经验。如果能够将具有长期价值的部分保存下来，那么下一次开展类似工作时，就可以在已经形成的认识和方法之上继续研究，而不必重新讨论为什么不能仅凭上次采购时间判断客户的状态。</p>
+<figure class="fig"><img src="../../assets/img/7d45ed37-9002-500b-9076-af155014247c.svg" alt="从一次业务活动获得不同性质的持续价值" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-1</span><span class="fig-txt">从一次业务活动获得不同性质的持续价值</span></figcaption></figure>
+<p>不过，并不是所有在活动中出现的信息都具有同样的复用价值。一次查询的中间结果可能只对当前任务有效；对某位客户的判断则需要随着客户情况的变化持续维护。某些分析原则可以在更多客户分析活动中发挥作用，但也可能仅适用于具有周期性采购特点的业务。在保存这些成果之前，我们需要理解它们分别解决了什么问题、在什么范围内成立，以及未来是否还会被利用，而不是将整次活动的对话和执行过程统一整理为一份长期使用的工作方法。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-1</span><span class="fig-txt">一次客户分析活动可以形成的不同成果</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>活动成果</th>
+<th>未来的利用方式</th>
+<th>需要保留的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户清单及分析依据</td>
+<td>支持本次服务安排</td>
+<td>实际对象、数据时间与确认状态</td>
+</tr>
+<tr>
+<td>对特定客户的认识</td>
+<td>继承并更新客户认知</td>
+<td>事实依据、适用范围及不确定性</td>
+</tr>
+<tr>
+<td>客户状态的分析经验</td>
+<td>支持后续同类分析</td>
+<td>业务类型与有效判断依据</td>
+</tr>
+<tr>
+<td>信息整理及计算方法</td>
+<td>减少重复执行工作</td>
+<td>数据口径与验证条件</td>
+</tr>
+<tr>
+<td>对现有能力缺口的认识</td>
+<td>为产品建设提供依据</td>
+<td>实际需求、限制及影响</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="从保留成果到形成持续能力" tabindex="-1">从保留成果到形成持续能力<a class="heading-anchor" href="#从保留成果到形成持续能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果客户经理后来在不同时间多次开展此类分析，就可以进一步研究其中哪些判断方法具有稳定价值，哪些操作可以通过程序更加准确地完成，以及哪些工作仍然需要根据每个客户的具体情况进行理解。第一次活动得到的结果可以成为研究的起点，却不足以证明所采用的方法适用于全部客户。通过后续业务活动积累证据，我们才能对这些成果作出更加可靠的选择，并决定是否需要改变原有的应用设计。</p>
+<p>在本书中，我们将这种根据实践证据，把有持续价值的认识、方法和操作能力逐渐转化为可以继承、复用及验证的业务资产或软件能力的过程，称为渐进式固化。这里的固化强调的是减少不必要的重复探索，使已经获得的成果可以稳定地服务于后续活动，而不是让业务处理过程从此不再变化。认知、业务策略和软件功能都可以成为固化的对象，但它们所需要的证据、管理方式及演进成本并不相同。</p>
+<p>这种设计也使产品的建设过程具有新的起点。研发团队不必在每次获得一个新的业务需求时，就立即确定它应该对应怎样的软件功能，而可以先观察实际活动已经形成了哪些成果，再从中选择具有持续建设价值的部分。有些问题只需要完善现有认知，有些需要形成共同的业务策略，还有一些则需要补充软件的操作能力。将这些建设对象区分开来，是我们研究产品持续演进的基础。</p>
+<h2 id="302-认知的渐进式固化" tabindex="-1">30.2 认知的渐进式固化<a class="heading-anchor" href="#302-认知的渐进式固化" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第二篇中，我们已经建立了业务认知管理及认知资产管理的基本设计方法。现在需要进一步研究的是，当业务认知已经能够被持久化并在新的活动中得到利用时，怎样通过持续实践提高这些认识的可靠性及复用价值。一个应用保存了大量业务分析结论，并不意味着它已经积累了同样丰富的有效认知。真正能够支持未来活动的内容，还需要具备足够清楚的依据、适用条件和合理的不确定性表达。</p>
+<p>以基础设施运维为例，运维人员在调查一次服务异常时，可能发现某项资源指标的变化与故障出现的时间具有一定关联。这样的观察值得保留，但仅凭一次发生过程，并不能将其固化为确定的故障原因。如果能够保存当时的业务环境、相关指标及尚未排除的其他因素，那么在以后遇到类似情况时，AI 可以利用这项认识确定调查方向，并结合新的证据重新判断。这样保存认知的价值在于继承已经开展的研究，而不是提前结束后续研究。</p>
+<h3 id="根据实际证据逐渐提高认知的确定性" tabindex="-1">根据实际证据逐渐提高认知的确定性<a class="heading-anchor" href="#根据实际证据逐渐提高认知的确定性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在后续调查中，运维人员可能获得更为直接的证据，发现某种配置变化确实会在特定条件下导致资源消耗异常。原先的关联性判断由此得到补充，适用条件也更加明确。如果在其他环境中发现相似现象却具有不同原因，就需要进一步限定这项认识，避免以后看到类似指标变化时直接给出相同结论。认知的演进不只是将候选认识逐渐确认为有效知识，也包括缩小适用范围、保留反例以及否定原有判断。</p>
+<figure class="fig"><img src="../../assets/img/f8b0ef89-6e17-56e5-ad16-ec5fad107dff.svg" alt="随着证据积累而演进的认知内容" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-2</span><span class="fig-txt">随着证据积累而演进的认知内容</span></figcaption></figure>
+<p>对于这样的认识，应用可以根据业务需要记录其当前表达、形成依据、适用范围、尚待验证的内容及相关版本。当新的证据出现时，AI 可以在原有认识的基础上提出修改建议；对于影响后续重要业务判断的变化，还需要由具有相应职责的人员参与确认。原来的业务事实和历史记录仍然由适当的软件能力管理，认知资产不需要复制所有原始材料，但应尽可能保留能够定位关键证据的引用，以便后续重新研究相关结论。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-2</span><span class="fig-txt">不同证据条件下的认知维护方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>当前情况</th>
+<th>可以采取的处理方式</th>
+<th>后续利用要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次发现关联现象</td>
+<td>保存为待验证的认识</td>
+<td>用作调查线索，不作确定结论</td>
+</tr>
+<tr>
+<td>获得支持性证据</td>
+<td>补充依据与适用条件</td>
+<td>按实际证据强度利用</td>
+</tr>
+<tr>
+<td>发现适用范围之外的情况</td>
+<td>缩小范围或形成不同认识</td>
+<td>不机械推广到新环境</td>
+</tr>
+<tr>
+<td>原有判断被证据否定</td>
+<td>修正或停止使用原认识</td>
+<td>避免继续召回失效结论</td>
+</tr>
+<tr>
+<td>多种环境中获得相近经验</td>
+<td>研究具有独立价值的共性</td>
+<td>保留差异及重新评价条件</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="让认知成果获得适当的复用范围" tabindex="-1">让认知成果获得适当的复用范围<a class="heading-anchor" href="#让认知成果获得适当的复用范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>随着调查经验增加，团队可以从具体系统的 Context 中进一步提炼相对独立的专业认识。例如，某项特定服务的配置问题可能只需要在该系统的运维认知中维护，而根据实际负载、配置变化和时间关系逐步排查问题的方法，则有机会应用于其他服务。两者的价值并不取决于哪一种认识更加通用。对特定系统而言，具有明确业务对象的认识可能更加有用；对于新的系统调查活动，共同的分析经验则能够减少重新探索所需的时间。</p>
+<p>这种从局部经验到共同认知的转变，需要与实际业务范围的变化相匹配。不能因为多个系统都出现过响应变慢的现象，就假定它们具有相同原因，也不能因为一项认识已经被整理为共享认知资产，就自动赋予所有业务人员读取原始调查资料的权限。资产的复用范围、原始证据的访问权限以及认知的管理责任需要分别确定。只有当新的业务活动具备相关适用条件时，原有认识才可能发挥预期作用。</p>
+<p>认知固化的主要收益，是让未来的业务活动不必重复已经完成的有效研究。与软件功能相比，它通常允许以较低的初期工程成本保存相对复杂的认识，并且能够随着证据的变化持续修正。但认知资产本身也需要管理和评价，如果团队长期保存无法有效召回、缺少依据或已经失去适用价值的内容，反而可能增加 AI 理解当前业务的成本。因此，认知的固化不是追求资产数量，而是让实际获得的认识在后续活动中持续产生价值。</p>
+<h2 id="303-业务策略的渐进式固化" tabindex="-1">30.3 业务策略的渐进式固化<a class="heading-anchor" href="#303-业务策略的渐进式固化" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在积累了对业务问题的认识之后，业务人员往往还会形成有关如何处理问题的经验。例如，一个研发团队在进行多次版本交付之后，可能已经了解某类变更容易影响哪些业务能力，并逐渐形成了交付前需要重点检查的内容。这些要求与具体版本的实施状态不同，它们可以在未来的交付活动中反复发挥作用。团队可以通过业务策略保存这些经过研究的方法，使后续活动能够更加稳定地继承已经形成的工作要求。</p>
+<p>在业务策略的早期阶段，适合保留的可能并不是完整的操作步骤，而是需要达成的目标和重要判断条件。假设一个企业在形成经营分析报告时，需要特别区分销售额变化、客户采购行为变化和统计口径调整带来的影响。业务人员可以先明确这些分析要求，而具体查询哪些报表、如何组织材料，则允许 AI 根据当时能够取得的信息决定。这样的策略已经能够减少重复说明，却没有必要将所有分析活动限定在相同的执行顺序之中。</p>
+<h3 id="从分析经验形成可以复用的处理方法" tabindex="-1">从分析经验形成可以复用的处理方法<a class="heading-anchor" href="#从分析经验形成可以复用的处理方法" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果多次经营分析都需要区分同一地区在不同报告期间的统计范围，并且这种检查经常影响最终判断，就可以进一步把它整理为明确的分析要求。例如，在比较两个期间的销售情况之前，确认客户和产品的纳入范围、统计时间及退货处理口径是否一致；如果发现无法直接比较，就需要在结果中说明影响。对于比较范围已经由程序明确保障的报表，可以利用相应的系统证据，而不必要求 AI 每次重复完成相同的核对工作。</p>
+<figure class="fig"><img src="../../assets/img/a0d7daa8-8b88-55ea-a541-39d12a269905.svg" alt="业务策略中可逐渐明确的处理要求" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-3</span><span class="fig-txt">业务策略中可逐渐明确的处理要求</span></figcaption></figure>
+<p>这里所形成的是具有实际业务语义的处理方法，而不仅是一段需要在对话开始时提供给 AI 的文字。同一项策略可以通过认知资产召回，也可以通过特定任务的执行配置提供。对于已经相对稳定的一组操作指引、检查方法及必要资源，还可以按照实际执行环境组织为可复用的 Skill。不同的载体能够改善策略的获取和使用方式，但并不会因为采用了某一种实现形式，就使其中的业务判断自然获得更高的权威性或可靠性。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-3</span><span class="fig-txt">根据方法成熟程度选择策略的表达方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需要保留的内容</th>
+<th>适合的表达方式</th>
+<th>保留的灵活性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析目标和重要关注点</td>
+<td>原则性业务策略</td>
+<td>AI 组织具体分析路径</td>
+</tr>
+<tr>
+<td>稳定的业务判断条件</td>
+<td>具有适用范围的 Policy</td>
+<td>根据当前证据处理例外</td>
+</tr>
+<tr>
+<td>反复使用的操作及检查方法</td>
+<td>操作指引或 Skill</td>
+<td>在授权范围内适配环境</td>
+</tr>
+<tr>
+<td>可确定的检查条件</td>
+<td>配置规则或程序校验</td>
+<td>对适用条件作明确判断</td>
+</tr>
+<tr>
+<td>必须遵守的业务限制</td>
+<td>由系统实施的硬约束</td>
+<td>不允许执行者自行豁免</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="评价固化的方法而不仅是执行的一致性" tabindex="-1">评价固化的方法，而不仅是执行的一致性<a class="heading-anchor" href="#评价固化的方法而不仅是执行的一致性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一项策略在重复使用过程中，可能使不同人员和 AI 形成更加一致的分析过程，但一致性本身并不能证明这种方法能够得到更好的业务结果。假设某项经营分析策略要求每次都使用过去三个月的数据，而企业在某些月份存在明显的季节性采购特征，那么即使 AI 完全遵守了这项要求，得到的结论仍然可能存在问题。因此，在评价策略的固化程度时，既需要观察执行者是否理解和遵循策略，也需要研究策略所产生的实际效果是否符合业务目标。</p>
+<p>当团队发现原有策略已经不能满足实际需求时，可以先分析需要调整的是适用条件、判断依据还是具体的执行方法。对于仍然具有价值的原则，不必因为其中一项操作要求发生变化，就重新定义整套业务策略。如果某种检查已经由可靠的软件能力完成，也可以将策略中的具体操作改为获取并核对相应结果。通过这种方式，业务策略可以与软件能力共同演进，避免两者分别保存不一致的业务处理要求。</p>
+<p>需要特别注意的是，渐进式固化并不意味着业务约束必须先通过柔性策略进行长期试验。对于权限、交易限额、数据完整性等已经明确且必须执行的业务要求，系统在初次提供相关能力时就应该具备必要控制。可以通过实践逐渐完善其他业务方法，但不能将硬约束是否得到执行交给使用过程中的经验积累。业务策略的固化主要解决方法继承及持续改进的问题，其实现方式仍然需要服从前面建立的可靠性和安全治理原则。</p>
+<h2 id="304-从策略到可复用的执行能力" tabindex="-1">30.4 从策略到可复用的执行能力<a class="heading-anchor" href="#304-从策略到可复用的执行能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当某项业务策略已经可以指导 AI 相对有效地完成任务时，进一步建设软件能力的价值，可能来自实际执行过程中的某些重复工作，而不是策略本身需要变得更加详细。例如，在多次开展客户经营分析之后，团队可能发现，每次都需要从不同来源取得相同口径的订单数据，并进行一系列确定性的整理和计算。虽然 AI 可以根据现有能力组织这些操作，但如果查询及计算条件已经相对稳定，就可以进一步研究如何减少重复工作和不必要的执行偏差。</p>
+<p>假设一家企业需要对不同产品在不同地区的销售情况进行比较。分析人员首先确认统计范围，然后获取数据、统一产品标识、处理退货记录，并计算各地区的销售变化。在完成这些确定性处理之后，AI 才需要结合实际情况分析变化的原因，形成业务建议。如果能够提供一个可靠的数据整理能力，那么 AI 便不必在每次分析时重新编写相似的数据处理逻辑。这样形成的能力还可以服务于其他经营分析活动，而不必局限于原来的报告形式。</p>
+<h3 id="参考实现也是一种可复用的生产资料" tabindex="-1">参考实现也是一种可复用的生产资料<a class="heading-anchor" href="#参考实现也是一种可复用的生产资料" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在形成正式的数据处理能力之前，团队可能已经在某个分析环境中编写并验证过一份处理脚本。如果其他分析任务的数据来源或运行环境存在差异，这份脚本未必能够直接作为一个通用工具运行。但其中所体现的数据处理语义、关键计算方式及检查方法，仍然具有较高的复用价值。团队可以将参考脚本与必要说明共同保存，使后续 AI 不仅能够理解处理目标，还能够参考已经验证过的具体实现方式。</p>
+<figure class="fig"><img src="../../assets/img/252e3650-202c-58ed-877f-e3624302cf59.svg" alt="从参考实现到可直接复用的软件能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-4</span><span class="fig-txt">从参考实现到可直接复用的软件能力</span></figcaption></figure>
+<p>与第二十七章所讨论的工程组件复用相比，这里更加关注在什么条件下需要改变生产资料的利用方式。如果相关工作只在少数环境中偶尔发生，而且每次都需要较多适配，保留参考脚本及验证方法可能已经足够。如果实际复用表明输入、输出及执行依赖逐渐趋于稳定，并且重复适配造成了明显的时间或质量成本，就可以进一步考虑将相对成熟的部分封装为软件能力。这样既可以避免过早建设复杂的公共组件，也能够保留实际经验的长期价值。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-4</span><span class="fig-txt">执行能力的不同复用形态</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>复用形态</th>
+<th>使用方式</th>
+<th>适合的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考脚本及验证方法</td>
+<td>AI 或人员根据环境适配</td>
+<td>实现具有参考价值，环境差异较大</td>
+</tr>
+<tr>
+<td>可直接调用的工具</td>
+<td>按契约提供输入并获得结果</td>
+<td>操作语义和执行条件相对稳定</td>
+</tr>
+<tr>
+<td>可复用组件</td>
+<td>在不同应用中集成</td>
+<td>多个场景具有共同工程需求</td>
+</tr>
+<tr>
+<td>可配置的工作流</td>
+<td>按已有活动安排组织执行</td>
+<td>业务步骤及依赖关系相对明确</td>
+</tr>
+<tr>
+<td>人机协作的组合方式</td>
+<td>程序提供能力，AI 组织活动</td>
+<td>目标相近但处理路径仍有差异</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="保持业务语义与具体实现之间的联系" tabindex="-1">保持业务语义与具体实现之间的联系<a class="heading-anchor" href="#保持业务语义与具体实现之间的联系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了使固化的执行能力能够持续发挥价值，需要明确它与业务策略之间的关系。以前由 AI 完成的数据整理活动，如果已经转化为一个可调用工具，就应当说明输入数据的范围、处理方法、返回结果及可能出现的限制。对于需要依赖外部条件的处理，还应能够在条件不满足时返回相应信息。调用者可以据此判断结果是否适用于本次业务活动，而不是仅仅根据工具返回了成功状态就继续作出经营判断。</p>
+<p>在实际迁移过程中，可以利用已经保存的典型样本及必要的异常情况，对新的执行能力进行验证。对于确定性处理，需要检查相同业务条件下的数据结果是否符合预期；对于不同实现方式所产生的差异，则需要研究它们是否来自统计范围、业务规则或者执行错误。如果原先采用 AI 动态处理的方式还需要保留，也可以在适当的业务条件下使用它与新的程序能力进行比较。验证的目标是保护业务语义，而不是要求两种实现具有相同的内部步骤。</p>
+<p>固化之后的程序能力也可以继续服务于动态业务活动。AI 在面对新的业务目标时，可以直接使用这个经过验证的基础能力，并根据实际情况选择后续分析方法。这使程序建设并不必然缩小应用的灵活性。相反，将稳定、重复及能够确定验证的操作从每次探索中分离出来，可能使 AI 更加专注于当前仍然需要理解和判断的问题，也为未来更多业务活动提供可靠的基础。</p>
+<h2 id="305-从动态业务活动到正式产品功能" tabindex="-1">30.5 从动态业务活动到正式产品功能<a class="heading-anchor" href="#305-从动态业务活动到正式产品功能" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>一个能够在运行期间通过 AI 完成的业务活动，并不一定具有良好的日常使用体验。假设企业管理人员每天早上都需要查看几个地区的经营异常情况，并对需要关注的事项作出处理安排。如果每次都需要与 AI 重新说明观察范围，再等待其组织数据及生成结果，即使这种方式能够准确完成工作，也可能无法充分满足管理人员对及时性和操作效率的要求。在实际使用需求得到确认之后，研发团队就可以研究是否需要提供更加稳定的产品入口。</p>
+<p>这种产品功能不一定需要把原有业务活动的全部处理过程转化为程序。对于已经明确的日常统计，可以由软件按照适用规则提供；对于需要解释的经营异常，可以通过 AI 结合近期数据及业务背景开展分析；对于重要的处理建议，则可以保留由管理人员决定的环节。应用可以通过统一的业务界面组织这些信息及操作，使用户不必每次通过对话重新建立完整的工作过程，同时也能够在遇到特殊情况时继续进行更加深入的动态分析。</p>
+<h3 id="从实际使用需要确定产品化的范围" tabindex="-1">从实际使用需要确定产品化的范围<a class="heading-anchor" href="#从实际使用需要确定产品化的范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这样的设计过程中，研发团队已经拥有了传统产品初期规划时未必能够获得的材料。除了用户对功能的描述，还可以利用此前实际开展的业务活动，了解分析所需要的信息、已经形成的判断方法、常见的执行限制以及用户怎样使用最终结果。原来难以确定的需求可以通过实际产物和处理经验逐渐明确。但这些信息仍然需要经过产品设计及业务确认，不能简单地将某一次 AI 的执行记录直接转化为软件需求和固定界面。</p>
+<figure class="fig"><img src="../../assets/img/5592e7e0-ab08-5b6d-8253-4fb12968ef24.svg" alt="从动态活动形成稳定的产品使用入口" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-5</span><span class="fig-txt">从动态活动形成稳定的产品使用入口</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-5</span><span class="fig-txt">经营异常观察活动的产品化选择示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>已有活动</th>
+<th>可以考虑的产品化方式</th>
+<th>仍需保留的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定期获取经营统计</td>
+<td>提供稳定的数据视图</td>
+<td>核对数据范围及更新时间</td>
+</tr>
+<tr>
+<td>识别明确的指标偏差</td>
+<td>程序计算及提示</td>
+<td>允许调整适用的观察条件</td>
+</tr>
+<tr>
+<td>分析异常背后的原因</td>
+<td>按需组织 AI 分析</td>
+<td>根据新的业务证据改变路径</td>
+</tr>
+<tr>
+<td>研究处理建议</td>
+<td>提供分析与协作入口</td>
+<td>保留业务人员的判断责任</td>
+</tr>
+<tr>
+<td>安排后续处理事项</td>
+<td>复用任务及状态管理</td>
+<td>实施必要授权与确认</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="比较产品化的收益与长期成本" tabindex="-1">比较产品化的收益与长期成本<a class="heading-anchor" href="#比较产品化的收益与长期成本" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>建设正式产品功能需要付出设计、实现、测试、发布及持续维护的成本，同时也会改变原有业务人员的操作方式。对于使用频率较高、目标相对稳定且能够明显改善用户体验的活动，这些投入可能具有持续价值。对于偶尔发生、业务条件变化较多的活动，继续通过动态方式组织工作，可能更加符合实际需要。即使两种活动的业务价值都很高，也不意味着它们适合采用相同的产品化方式。</p>
+<p>例如，企业每月都需要编制一份包含管理层重点关注问题的综合报告，但每个月需要深入研究的问题却存在明显差异。研发团队可能只需要提供稳定的数据准备能力、报告草稿管理及审核入口，而不需要把所有分析内容固定在报表模板中。这样的产品设计能够降低准备报告的重复成本，又为业务人员保留充分的研究空间。它所固化的是已经成熟的共同工作基础，而不是试图提前定义未来每一次经营分析的具体结论。</p>
+<p>通过实际活动逐渐形成的产品功能，仍然需要遵守正常的软件研发和发布要求。业务能力接口、数据状态、版本兼容、权限控制及质量评价等设计，不能因为需求已经通过 AI 验证过就被省略。动态业务探索所提供的是更加直接的需求证据及部分可复用的实现材料，并不能取代正式产品的可靠性建设。对于影响现有工作方式的功能，还需要通过适当的试用及反馈，验证产品化之后是否真正改善了整体业务效果。</p>
+<h2 id="306-固化程度的选择与双向演进" tabindex="-1">30.6 固化程度的选择与双向演进<a class="heading-anchor" href="#306-固化程度的选择与双向演进" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>通过前面几节的研究，我们可以看到，同一个业务问题的解决方式可以存在于不同的固化程度之中。业务人员能够直接使用已经保存的认识，也可以在相对稳定的策略指导下由 AI 组织活动；其中具有确定处理条件的操作可以通过程序提供，而高频、成熟的业务需求还可以进一步形成正式功能。这些形态并不构成一条所有业务都必须经过的建设路线。一个应用往往需要在同一时期保留多种方式，以适应不同性质的业务活动。</p>
+<h3 id="将业务价值和工程投入放在同一决策中研究" tabindex="-1">将业务价值和工程投入放在同一决策中研究<a class="heading-anchor" href="#将业务价值和工程投入放在同一决策中研究" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于已经能够动态完成的业务活动，可以先了解继续使用这种方式的实际成本，包括模型调用、数据准备、人工确认、执行失败之后的恢复以及用户等待时间。如果考虑进一步固化，还需要评估新的实现所需的建设投入、维护成本、适用范围和迁移风险。两种方式应该在具有可比性的业务条件和质量要求下进行比较，否则，单独比较一次模型调用与一次程序运行的资源消耗，可能无法反映整个业务活动的实际成本。</p>
+<figure class="fig"><img src="../../assets/img/ef4cc6f2-59e3-5dea-a748-aac7bec24e38.svg" alt="根据实际条件选择固化对象与程度" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-6</span><span class="fig-txt">根据实际条件选择固化对象与程度</span></figcaption></figure>
+<p>例如，可以设想一项已经稳定开展的数据整理活动，每次采用动态方式需要约十二分钟的人员处理及确认时间，而采用经过验证的工具之后可能只需要三分钟。如果开发并完成必要验证需要三十个工时，那么仅从人员时间节省来看，需要累计开展约两百次活动才能抵消初期投入。这个数字只是用于说明比较方法的假设，并没有包含维护、模型成本、风险和实际使用规模的变化，也不能作为判断此类功能是否值得开发的通用标准。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-6</span><span class="fig-txt">选择固化程度时需要研究的条件</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>研究维度</th>
+<th>值得进一步固化的线索</th>
+<th>需要保留动态性的线索</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务方法的成熟度</td>
+<td>处理条件和验证标准清楚</td>
+<td>判断方法仍在研究</td>
+</tr>
+<tr>
+<td>使用频率与综合成本</td>
+<td>重复操作产生明显负担</td>
+<td>偶发活动的适配成本可接受</td>
+</tr>
+<tr>
+<td>业务环境的稳定性</td>
+<td>输入、目标与依赖相对稳定</td>
+<td>条件变化快且差异较大</td>
+</tr>
+<tr>
+<td>质量与风险</td>
+<td>可明确验证且收益显著</td>
+<td>需要语义判断或专业确认</td>
+</tr>
+<tr>
+<td>用户体验</td>
+<td>固定入口能减少操作负担</td>
+<td>对话探索能满足差异化需求</td>
+</tr>
+<tr>
+<td>持续维护与迁移</td>
+<td>实现可独立调整和验证</td>
+<td>固定规则会导致复杂维护</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>有些建设并不适合只用节省时间来评价。例如，一个稳定的程序检查能够防止严重的业务错误，即使相关操作发生频率不高，也可能具有重要价值。对于必须实施的硬约束，首先需要满足业务安全要求，再研究在这些要求之上怎样优化成本和体验。另一方面，一项动态分析能够为企业发现具有重大价值的经营机会，即使每次需要较高的模型及人工成本，也未必有必要为此建设一个固定的分析流程。固化选择需要回到实际业务目标及责任要求进行判断。</p>
+<h3 id="为已有固化结果的重新演进保留条件" tabindex="-1">为已有固化结果的重新演进保留条件<a class="heading-anchor" href="#为已有固化结果的重新演进保留条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当产品持续使用之后，某些已经形成的软件规则可能不再适合新的业务情况。例如，一个服务管理应用原来按照统一的时间间隔安排客户回访，后来发现不同服务类型及客户状态需要不同的安排。如果团队不断在原有程序中增加特殊判断，可能会使整个回访逻辑变得难以维护。此时，可以重新研究哪些规则应该通过业务配置表达，哪些安排适合由 AI 根据实际客户信息提出，并继续利用原有的任务管理及业务控制能力完成执行。</p>
+<p>这种调整不意味着需要放弃已经建设的全部程序能力。客户身份、服务记录、任务状态和必要的操作授权，仍然应该由可靠的软件基础管理。需要改变的是某些业务处理方法的表达及执行方式。为了支持这样的演进，可以将业务决策及其必要证据与任务执行分离，并对不同方式设置清楚的输入、输出及验证条件。在新方法得到验证之前，保留原有可用路径和必要的恢复手段，也有助于降低调整带来的业务影响。</p>
+<p>渐进式固化所追求的并不是尽可能增加程序在业务活动中承担的工作，也不是让 AI 始终保留最大程度的处理自由。一个具有持续演进能力的产品，需要能够在认知、策略、程序及人类判断之间，根据实际证据重新安排职责。这样的安排本身也需要具备可观察、可验证及适当的可逆性，以便在业务条件发生变化之后，重新研究原有的设计选择，而不必每次都从整个应用的重建开始。</p>
+<h2 id="307-学习管理应用的渐进式演进" tabindex="-1">30.7 学习管理应用的渐进式演进<a class="heading-anchor" href="#307-学习管理应用的渐进式演进" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>回到上一章的学习管理应用。家长希望研究逐步减少阅读提示的训练方法，是否能够帮助孩子提高独立寻找原文依据的能力。根据已有的练习记录，AI 可以开展初步分析，也可以通过已经建立的学习任务草稿、审核、发布及评价机制，安排具有适当可比性的后续训练。假设这些活动已经具备实际实施条件，我们就可以继续研究，这样的需求在多次开展之后，可能给学习管理应用带来哪些持久的认识及建设方向。以下仍然是对应用的设计推演。</p>
+<h3 id="从学习判断中提炼可以持续利用的认识" tabindex="-1">从学习判断中提炼可以持续利用的认识<a class="heading-anchor" href="#从学习判断中提炼可以持续利用的认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于具体学生而言，如果几次训练提供了比较清楚的原文依据选择、作答结果及提示状态，家长与 AI 就可以结合这些证据形成新的学习认识。例如，学生可能已经能够在有关键词提示的情况下定位相关内容，但在独立完成某类推理题时，仍然容易将只与问题部分相关的语句作为依据。这种判断需要说明所涉及的题型、观察范围及仍然存在的其他可能原因，并随着后续学习表现不断更新，不能仅根据一次训练就为学生设定长期不变的能力等级。</p>
+<p>在组织这些训练的过程中，家长也可能逐渐形成具有更广泛复用价值的评价方法。比较学生在不同提示条件下的表现时，需要使用相对一致的评价口径，区分没有获得提示的样本与提示状态没有记录的样本，并结合题目及文章的难度理解实际结果。这样形成的方法，可以根据其适用范围作为教学评价策略保存，而其中针对具体学生的训练节奏及能力判断，仍然需要根据个人学习认知及实际表现进行维护。</p>
+<figure class="fig"><img src="../../assets/img/dd04002d-1a07-56a1-ac96-56c35b0c62c3.svg" alt="学习活动中的认知、策略与能力共同演进" loading="lazy" decoding="async"><figcaption><span class="fig-no">图30-7</span><span class="fig-txt">学习活动中的认知、策略与能力共同演进</span></figcaption></figure>
+<h3 id="根据重复的学习活动完善应用能力" tabindex="-1">根据重复的学习活动完善应用能力<a class="heading-anchor" href="#根据重复的学习活动完善应用能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长和教师在后续多次评价中都需要按照提示状态查找相应的作答记录，并比较学生选取依据的表现。如果相关数据已经由软件可靠保存，那么可以先形成相应的查询及评价方法，由 AI 根据具体需求组织分析。当多次活动表明这类信息整理具有稳定的处理条件时，研发团队可以研究是否提供可直接使用的统计能力，例如按照已经明确记录的提示条件及评价分类，统计不同阶段的样本数量、结果及缺失情况。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表30-7</span><span class="fig-txt">学习评价活动中不同对象的固化选择</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实践中形成的成果</th>
+<th>可能的固化方式</th>
+<th>验证及演进依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对学生依据选择能力的认识</td>
+<td>更新学生及学科 Context</td>
+<td>后续作答证据与新的评价</td>
+</tr>
+<tr>
+<td>比较不同提示条件的方法</td>
+<td>可复用的评价 Policy</td>
+<td>样本适用性及评价实际效果</td>
+</tr>
+<tr>
+<td>整理训练记录的处理逻辑</td>
+<td>参考脚本或统计能力</td>
+<td>发布版本、分类与计数校验</td>
+</tr>
+<tr>
+<td>常用训练评价需求</td>
+<td>按需建设学习观察视图</td>
+<td>实际使用频率及家长反馈</td>
+</tr>
+<tr>
+<td>对训练策略的调整</td>
+<td>保留授权下的动态判断</td>
+<td>新训练的实际学习表现</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在这里，程序可以准确计算已有记录的数量及其分类结果，但不能只凭学生答对的题目数量，就认定学生已经具备独立寻找证据的能力。对于学生所选择的语句是否真正支持答案，或者不同练习之间是否具有足够的可比性，仍然需要根据题目语义及教学目标进行评价。如果某些分类本身来自 AI 或教师的判断，软件可以可靠保存及汇总这些判断，却不应把统计结果描述为对判断正确性的独立证明。新的学习分析能力需要继续保留这些证据之间的区别。</p>
+<p>随着相关需求变得更加成熟，如果家长经常需要了解不同阶段的训练进展，应用还可以在原有学习概览中增加适当的信息视图。对于已经具备明确统计条件的内容，可以直接提供趋势及样本范围；对于希望深入理解的变化，则可以让家长进入相应的 AI 分析活动。学生仍然通过熟悉的界面完成学习任务，教师和家长仍然需要根据实际训练效果决定下一步安排。产品的变化来自此前的业务探索，而不必改变已经适合日常使用的全部交互方式。</p>
+<p>这一设计过程说明，新的业务认识并不一定需要立即对应一项新的功能。对学生情况的理解、评价方法的改进以及信息整理能力的建设，都可能分别给应用带来价值。当实际学习需求或证据条件发生变化时，这些成果又可以根据需要得到调整。对于研发团队而言，更值得关注的问题是哪些建设能够改善实际学习活动，以及这些建设在新的使用条件下是否继续发挥作用。下一章将进一步研究如何通过持续观察发现这些问题，并将其转化为推动产品演进的依据。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-6-evolution/chapter-29/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第二十九章　从预定义功能到动态业务能力</span>
+<span class="pager-kind">第六篇 · 第 29 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-6-evolution/chapter-31/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第三十一章　从产品演进到人机共同成长</span>
+<span class="pager-kind">第六篇 · 第 31 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#301-从成功的业务活动中获得什么" data-toc-id="301-从成功的业务活动中获得什么">30.1 从成功的业务活动中获得什么</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#一项业务活动的多种成果" data-toc-id="一项业务活动的多种成果">一项业务活动的多种成果</a></li>
+<li><a class="toc-link toc-l3" href="#从保留成果到形成持续能力" data-toc-id="从保留成果到形成持续能力">从保留成果到形成持续能力</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#302-认知的渐进式固化" data-toc-id="302-认知的渐进式固化">30.2 认知的渐进式固化</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据实际证据逐渐提高认知的确定性" data-toc-id="根据实际证据逐渐提高认知的确定性">根据实际证据逐渐提高认知的确定性</a></li>
+<li><a class="toc-link toc-l3" href="#让认知成果获得适当的复用范围" data-toc-id="让认知成果获得适当的复用范围">让认知成果获得适当的复用范围</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#303-业务策略的渐进式固化" data-toc-id="303-业务策略的渐进式固化">30.3 业务策略的渐进式固化</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从分析经验形成可以复用的处理方法" data-toc-id="从分析经验形成可以复用的处理方法">从分析经验形成可以复用的处理方法</a></li>
+<li><a class="toc-link toc-l3" href="#评价固化的方法而不仅是执行的一致性" data-toc-id="评价固化的方法而不仅是执行的一致性">评价固化的方法，而不仅是执行的一致性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#304-从策略到可复用的执行能力" data-toc-id="304-从策略到可复用的执行能力">30.4 从策略到可复用的执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#参考实现也是一种可复用的生产资料" data-toc-id="参考实现也是一种可复用的生产资料">参考实现也是一种可复用的生产资料</a></li>
+<li><a class="toc-link toc-l3" href="#保持业务语义与具体实现之间的联系" data-toc-id="保持业务语义与具体实现之间的联系">保持业务语义与具体实现之间的联系</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#305-从动态业务活动到正式产品功能" data-toc-id="305-从动态业务活动到正式产品功能">30.5 从动态业务活动到正式产品功能</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际使用需要确定产品化的范围" data-toc-id="从实际使用需要确定产品化的范围">从实际使用需要确定产品化的范围</a></li>
+<li><a class="toc-link toc-l3" href="#比较产品化的收益与长期成本" data-toc-id="比较产品化的收益与长期成本">比较产品化的收益与长期成本</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#306-固化程度的选择与双向演进" data-toc-id="306-固化程度的选择与双向演进">30.6 固化程度的选择与双向演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将业务价值和工程投入放在同一决策中研究" data-toc-id="将业务价值和工程投入放在同一决策中研究">将业务价值和工程投入放在同一决策中研究</a></li>
+<li><a class="toc-link toc-l3" href="#为已有固化结果的重新演进保留条件" data-toc-id="为已有固化结果的重新演进保留条件">为已有固化结果的重新演进保留条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#307-学习管理应用的渐进式演进" data-toc-id="307-学习管理应用的渐进式演进">30.7 学习管理应用的渐进式演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从学习判断中提炼可以持续利用的认识" data-toc-id="从学习判断中提炼可以持续利用的认识">从学习判断中提炼可以持续利用的认识</a></li>
+<li><a class="toc-link toc-l3" href="#根据重复的学习活动完善应用能力" data-toc-id="根据重复的学习活动完善应用能力">根据重复的学习活动完善应用能力</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

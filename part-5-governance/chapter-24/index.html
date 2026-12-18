@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十四章　统一业务交互协议 · AI Native 应用开发框架</title>
+<meta name="description" content="在第二十一章中，我们研究了如何将业务活动转化为 AI 可以使用的业务能力，以及如何通过能力契约，使 AI 理解这些能力所对应的实际业务含义。一个设计合理的能力接口，应当使调用者能够…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十四章　统一业务交互协议 · AI Native 应用开发框架">
+<meta property="og:description" content="在第二十一章中，我们研究了如何将业务活动转化为 AI 可以使用的业务能力，以及如何通过能力契约，使 AI 理解这些能力所对应的实际业务含义。一个设计合理的能力接口，应当使调用者能够…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a><span class="crumb-sep">/</span><span>第 24 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十四章　统一业务交互协议</h1>
+        
+        <p class="doc-meta">约 9,040 字 · 阅读约 22 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#241-从能力接口走向业务协作协议" data-toc-id="241-从能力接口走向业务协作协议">24.1 从能力接口走向业务协作协议</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#单个接口可用之后出现的问题" data-toc-id="单个接口可用之后出现的问题">单个接口可用之后出现的问题</a></li>
+<li><a class="toc-link toc-l3" href="#建立共同的业务交互语义" data-toc-id="建立共同的业务交互语义">建立共同的业务交互语义</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#242-协议策略与程序约束之间的关系" data-toc-id="242-协议策略与程序约束之间的关系">24.2 协议、策略与程序约束之间的关系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将共同的协作方式与具体的业务方法分离" data-toc-id="将共同的协作方式与具体的业务方法分离">将共同的协作方式与具体的业务方法分离</a></li>
+<li><a class="toc-link toc-l3" href="#在不确定的业务活动中维持确定的边界" data-toc-id="在不确定的业务活动中维持确定的边界">在不确定的业务活动中维持确定的边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#243-建立业务活动的起始条件" data-toc-id="243-建立业务活动的起始条件">24.3 建立业务活动的起始条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#以业务活动为单位建立起始认识" data-toc-id="以业务活动为单位建立起始认识">以业务活动为单位建立起始认识</a></li>
+<li><a class="toc-link toc-l3" href="#使起始条件可以被恢复和检查" data-toc-id="使起始条件可以被恢复和检查">使起始条件可以被恢复和检查</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#244-用可理解的状态和结果组织连续执行" data-toc-id="244-用可理解的状态和结果组织连续执行">24.4 用可理解的状态和结果组织连续执行</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分调用结果与业务结果" data-toc-id="区分调用结果与业务结果">区分调用结果与业务结果</a></li>
+<li><a class="toc-link toc-l3" href="#让结果能够支持后续业务活动" data-toc-id="让结果能够支持后续业务活动">让结果能够支持后续业务活动</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#245-将人类确认及异常处理纳入交互协议" data-toc-id="245-将人类确认及异常处理纳入交互协议">24.5 将人类确认及异常处理纳入交互协议</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#确认应该针对可以辨认的实际操作" data-toc-id="确认应该针对可以辨认的实际操作">确认应该针对可以辨认的实际操作</a></li>
+<li><a class="toc-link toc-l3" href="#不同的异常需要不同的处理方式" data-toc-id="不同的异常需要不同的处理方式">不同的异常需要不同的处理方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#246-从应用内约定走向可演进的协议体系" data-toc-id="246-从应用内约定走向可演进的协议体系">24.6 从应用内约定走向可演进的协议体系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在现有技术协议之上表达业务约定" data-toc-id="在现有技术协议之上表达业务约定">在现有技术协议之上表达业务约定</a></li>
+<li><a class="toc-link toc-l3" href="#以实际兼容性管理协议演进" data-toc-id="以实际兼容性管理协议演进">以实际兼容性管理协议演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#247-学习管理应用中的业务交互协议设计" data-toc-id="247-学习管理应用中的业务交互协议设计">24.7 学习管理应用中的业务交互协议设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#使同一项学习活动能够跨入口继续" data-toc-id="使同一项学习活动能够跨入口继续">使同一项学习活动能够跨入口继续</a></li>
+<li><a class="toc-link toc-l3" href="#形成可以实施和验证的最小协议" data-toc-id="形成可以实施和验证的最小协议">形成可以实施和验证的最小协议</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="241-从能力接口走向业务协作协议" tabindex="-1">24.1 从能力接口走向业务协作协议<a class="heading-anchor" href="#241-从能力接口走向业务协作协议" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第二十一章中，我们研究了如何将业务活动转化为 AI 可以使用的业务能力，以及如何通过能力契约，使 AI 理解这些能力所对应的实际业务含义。一个设计合理的能力接口，应当使调用者能够理解操作的对象、适用条件及可能产生的结果。不过，当多个专业应用开始参与同一项业务活动，或者同一个应用需要支持不同 AI 客户端时，研发团队还会面临一些超出单个能力设计范围的问题。这些问题来自业务参与者之间的协作关系，需要在更广泛的范围内建立相应的工程约定。</p>
+<h3 id="单个接口可用之后出现的问题" tabindex="-1">单个接口可用之后出现的问题<a class="heading-anchor" href="#单个接口可用之后出现的问题" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设企业已经建立客户管理、订单管理和售后服务三个专业应用，并分别向 AI 提供了必要的业务能力。客户经理希望了解某个客户近期的业务风险，并在有必要时安排一次跟进活动。AI 可以查询客户资料、订单状态及服务记录，根据不同信息形成初步判断，再通过客户管理应用创建跟进任务。这里涉及的每一个接口都可能已经通过各自的功能测试，但它们能否共同支持这项业务活动，还取决于一系列此前未必明确的条件。</p>
+<p>例如，客户管理应用返回的客户编号，在订单系统中可能对应另一种标识；服务系统所提供的记录可能只覆盖当前客户经理有权访问的部分业务；订单状态中的“完成”可能表示已发货，而客户经理所关心的却是客户已经验收。即使 AI 能够正确理解各个工具的名称和参数，也不能仅凭这些信息断定不同系统中的对象完全相同、数据范围完整，或者各个业务状态具有相同的含义。通过自然语言临时解释这些差异可以完成一次工作，但反复开展类似活动时，解释和判断本身将成为一项额外成本。</p>
+<p>进一步考虑任务的实际执行。当客户经理确认需要创建跟进任务时，AI 可能已经切换到另一个会话，最初获取的客户资料也可能发生变化。任务创建完成之后，如果网络连接中断，AI 需要知道如何确认结果，而不能仅凭没有收到响应就再次创建任务。这些要求并不是客户风险分析方法的一部分，也不应由每个业务工具自行发明一套互不相同的处理机制。它们反映的是不同业务参与者在连续活动中共同面对的协作问题。</p>
+<figure class="fig"><img src="../../assets/img/f941226a-31e7-5cff-beb6-77065737ad4f.svg" alt="单项能力契约与跨能力业务协作协议" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-1</span><span class="fig-txt">单项能力契约与跨能力业务协作协议</span></figcaption></figure>
+<h3 id="建立共同的业务交互语义" tabindex="-1">建立共同的业务交互语义<a class="heading-anchor" href="#建立共同的业务交互语义" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>本书将统一业务交互协议（Unified Business Interaction Protocol）理解为：为支持人、AI 与专业业务应用之间的可靠协作，对业务身份、对象、能力使用、执行状态、结果证据及异常处理等共同交互语义所建立的一组可复用约定。这是本书提出的工程设计概念，并非指某一个已经存在的行业通信标准。所谓统一，主要是使参与者对关键交互的含义形成一致认识，而不要求各个应用使用完全相同的业务模型、数据结构或网络协议。</p>
+<p>能力契约和业务交互协议分别承担不同的职责。前者说明某项能力能够完成什么工作，例如创建客户跟进任务需要哪些信息；后者则使调用者知道，在已经确定业务身份和目标的情况下，怎样理解对象引用、怎样确认操作结果，以及在条件发生变化时怎样继续工作。同一个业务能力可以通过不同技术接口提供，只要能够保持相应的业务语义，调用者就可以采用一致的协作方法。因此，协议所追求的稳定性主要来自业务语义，而不是某种固定的接口形式。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-1</span><span class="fig-txt">不同层次的交互约定</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>约定层次</th>
+<th>主要解决的问题</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通信机制</td>
+<td>消息怎样在参与者之间传递</td>
+<td>请求、响应、连接</td>
+</tr>
+<tr>
+<td>能力接口</td>
+<td>怎样发现和调用具体能力</td>
+<td>查询订单、创建任务</td>
+</tr>
+<tr>
+<td>业务能力契约</td>
+<td>具体操作具有什么业务含义</td>
+<td>创建条件、对象与结果</td>
+</tr>
+<tr>
+<td>业务交互协议</td>
+<td>怎样在连续活动中可靠协作</td>
+<td>身份、版本、确认、恢复</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这几个层次可以在同一套软件接口中得到实现，并不意味着需要为每个层次建设独立服务。在初期产品中，团队甚至可以先建立少量共同约定，通过已有业务接口直接表达；当多个应用逐渐出现相似的协作需求时，再研究是否有必要将这些约定抽象为独立的协议及可复用组件。协议设计的出发点仍然是实际业务活动，而非预先建立一个覆盖所有业务的通用框架。</p>
+<h2 id="242-协议策略与程序约束之间的关系" tabindex="-1">24.2 协议、策略与程序约束之间的关系<a class="heading-anchor" href="#242-协议策略与程序约束之间的关系" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在讨论业务交互协议之前，我们已经拥有了几种表达业务要求的方式。Business Policy 可以描述如何开展某项业务活动，业务能力契约可以说明具体操作的前置条件，专业应用也可以通过程序保证某些条件始终成立。引入协议之后，如果不明确这些机制之间的关系，很容易把所有业务规范都写进一个通用 Prompt，或者试图通过一套固定接口将业务活动的各个环节全部约束起来。这两种方式都可能使应用失去原本希望获得的灵活性。</p>
+<h3 id="将共同的协作方式与具体的业务方法分离" tabindex="-1">将共同的协作方式与具体的业务方法分离<a class="heading-anchor" href="#将共同的协作方式与具体的业务方法分离" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>以企业售后服务为例，团队可能希望 AI 优先处理已经影响客户正常生产的问题，并根据服务历史判断是否需要升级处理。这属于服务业务的方法与策略，会随着产品特性、服务对象和实际经验发生变化。客户经理可以与 AI 共同研究策略是否合适，并根据实际服务结果进行调整。但当 AI 决定创建一项升级处理任务时，怎样提交客户标识、怎样取得任务编号、怎样确认任务已被接受，就属于业务交互协议需要支持的问题。</p>
+<p>如果将具体的服务优先级判断全部固化到协议中，业务策略变化就可能迫使其他应用同时调整接口。反过来，如果将对象识别、版本检查、任务创建结果确认等共同机制分别写入每一份服务策略，策略本身将变得复杂，而且不同 AI 在执行时可能采用不一致的解释。把共同协作方式与具体业务方法分开，可以使前者保持相对稳定，并允许后者根据实际业务不断演进。</p>
+<p>在设计上还需要区分协议中的指导性约定与必须由程序保障的条件。例如，协议可以要求 AI 在提交修改之前理解当前对象的状态，必要时先获取最新信息；但当某个修改要求基于指定版本时，应用必须能够在接受修改的实际时刻检查版本。如果仅仅在协议文本中要求 AI 不覆盖别人的修改，却允许服务器无条件接受旧版本请求，那么即使大多数调用者能够遵守约定，仍然无法保障业务数据的一致性。</p>
+<figure class="fig"><img src="../../assets/img/a5f70956-5daa-5aee-a107-6cff5c6a83c5.svg" alt="业务目标、策略、协议与程序约束的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-2</span><span class="fig-txt">业务目标、策略、协议与程序约束的关系</span></figcaption></figure>
+<h3 id="在不确定的业务活动中维持确定的边界" tabindex="-1">在不确定的业务活动中维持确定的边界<a class="heading-anchor" href="#在不确定的业务活动中维持确定的边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 在分析客户风险时，可能先查询订单，也可能先了解售后问题，还可能通过询问客户经理补充缺失信息。只要这些路径能够获得必要证据并满足相关业务要求，就不必为它们规定唯一的执行顺序。然而，当客户经理已经确认某个跟进方案之后，实际创建的任务必须对应正确的客户和已经获得确认的内容。动态组织活动的能力，与业务操作具有稳定含义的要求，可以同时得到满足。</p>
+<p>因此，协议需要规定的是协作成立所必需的语义条件，而不一定是实现业务目标的完整工作流程。对于尚不确定的业务方法，可以通过自然语言策略提供指导，并允许 AI 根据实际情况选择适当路径；对于已经稳定且可以判定的边界，则可以通过结构化接口和程序控制提供可靠保障。第26章将进一步研究事前规范与事后审核的协作方式，其基础正是这样的职责划分：协议和规则提供可靠的协作条件，策略指导 AI 行动，质量审核评价实际结果。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-2</span><span class="fig-txt">不同性质的要求及其实现位置</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要求</th>
+<th>性质</th>
+<th>适合的承载方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优先分析影响客户生产的问题</td>
+<td>业务方法</td>
+<td>Business Policy</td>
+</tr>
+<tr>
+<td>使用可识别的对象引用</td>
+<td>共同交互语义</td>
+<td>业务交互协议</td>
+</tr>
+<tr>
+<td>修改必须以有效版本为前提</td>
+<td>硬约束</td>
+<td>服务端条件检查</td>
+</tr>
+<tr>
+<td>评价建议是否符合客户实际情况</td>
+<td>质量判断</td>
+<td>事后审核及人工判断</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>协议设计并不需要消除所有不确定性。某些活动应当允许调用者根据新的业务认识改变计划，某些事项则需要在业务状态变化之后重新获得确认。能够明确哪些部分允许变化、哪些条件必须保持成立，本身就是一种重要的工程能力。接下来将从实际业务活动的几个关键环节出发，研究这些共同约定应该如何形成。</p>
+<h2 id="243-建立业务活动的起始条件" tabindex="-1">24.3 建立业务活动的起始条件<a class="heading-anchor" href="#243-建立业务活动的起始条件" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在传统软件中，用户打开某个业务页面之后，应用通常已经掌握了用户身份、当前业务对象及可用操作。用户从客户列表进入客户详情，页面自然具有明确的客户标识。当 AI 通过一个通用交互入口参与业务时，这些信息却未必同时存在。用户可能只提出一句“继续分析昨天那个客户”，也可能要求在另外一个会话中修改已经形成的业务方案。如果应用不能帮助 AI 恢复开展活动所需要的基本条件，就会使后续的能力调用建立在不确定的对象和信息之上。</p>
+<h3 id="以业务活动为单位建立起始认识" tabindex="-1">以业务活动为单位建立起始认识<a class="heading-anchor" href="#以业务活动为单位建立起始认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>可以将业务活动开始或恢复时，对当前身份、对象、目标、相关认知和能力条件进行必要确认的过程称为业务启动（Business Bootstrap）。这里的启动并不等同于建立一个新的 AI Session，也不要求每次对话都调用一个固定名称的工具。当使用者只是在咨询通用知识时，可能不需要获取任何专业应用信息；当 AI 即将读取某个学生的训练记录或改变业务状态时，才需要建立能够支持这项活动的起始条件。</p>
+<p>业务启动首先要确定正在代表谁开展工作，并区分实际使用者、业务对象及可用授权。例如，家长同时管理两个学生时，家长身份并不能直接确定本次训练的对象。AI 还需要明确本次活动针对哪个学生及学科，当前所使用的任务或认知版本是否与目标相符。对于已经存在的业务状态，可以优先利用应用传递的 Interaction Context，但当页面选择发生变化时，不能让已经开始的任务在未得到明确指示的情况下自动改变业务对象。</p>
+<p>除了确认对象和身份，还需要为当前业务活动准备适用的认知与策略。这里并不意味着无条件加载所有业务资产，而是根据实际任务判断需要获取哪些信息。对于英语阅读练习的设计，AI 可能需要近期阅读表现及相应训练策略；对于查询任务是否已经发布，则通常只需要可信的任务状态及版本。协议可以提供发现和获取这些信息的共同方式，让 AI 根据当前目标决定获取范围。</p>
+<figure class="fig"><img src="../../assets/img/36690b27-07d3-5ee4-a1a8-448a6f4d6ffb.svg" alt="业务活动的起始条件与按需获取" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-3</span><span class="fig-txt">业务活动的起始条件与按需获取</span></figcaption></figure>
+<h3 id="使起始条件可以被恢复和检查" tabindex="-1">使起始条件可以被恢复和检查<a class="heading-anchor" href="#使起始条件可以被恢复和检查" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在初期实现中，可以通过一个简洁的活动描述保存已经确定的必要信息，例如活动标识、业务对象引用、当前目标、使用的策略引用及已经确认的条件。这个描述可以由专业应用、执行环境或双方协作管理，具体归属应由业务需求决定。它并不需要复制完整的 Session 内容，也不一定是长期保存的业务认知。对于跨会话或需要等待人类确认的业务活动，它主要承担恢复实际工作条件的职责。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-3</span><span class="fig-txt">业务启动与恢复时的候选检查内容</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>需要确认的内容</th>
+<th>变化之后的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身份与授权</td>
+<td>当前代表谁、可以做什么</td>
+<td>重新验证授权</td>
+</tr>
+<tr>
+<td>业务对象</td>
+<td>学生、客户、任务等稳定引用</td>
+<td>不自动改变已确定对象</td>
+</tr>
+<tr>
+<td>业务目标</td>
+<td>本次活动希望获得的结果</td>
+<td>评估是否需要新活动</td>
+</tr>
+<tr>
+<td>认知与策略</td>
+<td>适用范围及必要版本</td>
+<td>按需重新获取</td>
+</tr>
+<tr>
+<td>业务状态</td>
+<td>对象状态、已确认及待完成工作</td>
+<td>核实变化并调整计划</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里还需要避免将启动理解为只在任务最初发生的一次操作。业务活动可能持续很长时间，中间发生会话切换、外部系统状态变化或人工干预。当活动重新开始时，之前已经取得的信息未必仍然有效。研发团队可以根据业务风险设计重新确认的条件，例如在提交修改之前检查对象版本，在恢复待审批活动之前重新验证授权，在长期任务恢复时检查原来的目标是否仍然适用。</p>
+<p>通过这样的约定，AI 可以在不同运行环境中恢复开展工作的基本认识，而不需要假定某个会话永远保存所有历史信息。专业应用仍然掌握业务状态与权限的权威信息，AI 则负责理解活动目标并利用相关能力。业务启动为双方建立了必要的协作基础，但并不替代执行过程中应当实施的检查。</p>
+<h2 id="244-用可理解的状态和结果组织连续执行" tabindex="-1">24.4 用可理解的状态和结果组织连续执行<a class="heading-anchor" href="#244-用可理解的状态和结果组织连续执行" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>建立活动起始条件之后，AI 可以根据当前业务目标使用一个或多个业务能力。然而，在持续活动中，能力调用本身只能提供部分信息。某个请求已经被接受，并不意味着实际业务已经完成；某项处理已经结束，也不意味着其结果一定符合用户的要求。如果专业应用只返回一个笼统的成功或失败消息，AI 就很难区分这些情况，也无法确定下一步应当等待、修正参数、请求人工判断还是继续开展新的工作。</p>
+<h3 id="区分调用结果与业务结果" tabindex="-1">区分调用结果与业务结果<a class="heading-anchor" href="#区分调用结果与业务结果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>例如，客户经理要求将一份跟进方案提交给服务团队。应用可能先接收方案并创建一条待处理记录，随后由服务人员完成确认。如果创建记录的接口返回成功，AI 就可以告诉客户经理方案已提交，但不能据此宣称服务人员已经完成处理。类似的区别在传统应用中通常通过页面状态和业务流程体现；面向 AI 的接口同样需要提供足够的状态信息，使 AI 能够根据已经发生的事实组织后续活动。</p>
+<p>业务交互协议可以约定一组相对稳定的结果语义，而将具体业务状态留给专业应用表达。例如，成功完成、已接受但尚未完成、需要确认、条件不满足、无权执行以及结果暂时未知等，分别对应不同的处理方向。这些分类不是要求所有系统采用同一套状态枚举，而是希望调用者能够识别对后续活动具有重要影响的区别。实际接口可以结合 HTTP 状态、结构化结果、任务查询接口或其他技术方式实现这些约定。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-4</span><span class="fig-txt">候选交互结果及后续处理语义</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>交互结果</th>
+<th>可以确认的事实</th>
+<th>AI 可以考虑的后续活动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已完成</td>
+<td>应用确认目标操作完成</td>
+<td>使用结果或验证业务目标</td>
+</tr>
+<tr>
+<td>已接受</td>
+<td>已建立处理记录，尚待完成</td>
+<td>查询状态或等待有效事件</td>
+</tr>
+<tr>
+<td>需要确认</td>
+<td>操作未越过确认边界</td>
+<td>向有权人员展示具体请求</td>
+</tr>
+<tr>
+<td>条件不满足</td>
+<td>当前请求未被接受</td>
+<td>重读相关状态并调整请求</td>
+</tr>
+<tr>
+<td>无权执行</td>
+<td>当前权限不足</td>
+<td>停止相关操作，按授权流程处理</td>
+</tr>
+<tr>
+<td>结果未知</td>
+<td>缺少足以确认的结果</td>
+<td>查询权威状态，不盲目重试</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在提供结构化结果时，需要区分服务端能够确认的事实与供 AI 参考的说明。比如，任务编号、实际保存版本和完成时间可以由程序生成；对业务效果的评价则可能需要进一步分析。应用返回的建议性文字也不能扩大原有权限或改变业务约束。这样的区分使 AI 可以灵活解释结果，却不会因为文字表达变化而改变对真实业务状态的认识。</p>
+<figure class="fig"><img src="../../assets/img/e9cb81a9-bb6a-530a-86d9-1cd17d4570a1.svg" alt="工具请求、业务处理与结果确认的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-4</span><span class="fig-txt">工具请求、业务处理与结果确认的关系</span></figcaption></figure>
+<h3 id="让结果能够支持后续业务活动" tabindex="-1">让结果能够支持后续业务活动<a class="heading-anchor" href="#让结果能够支持后续业务活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当一项操作完成之后，业务结果应当尽可能包含后续活动所需的稳定引用。以学习任务的创建为例，AI 除了获得草稿内容之外，还需要取得实际保存的任务标识及版本，才能在家长确认之后发布对应草稿。如果创建操作只返回一段描述性文字，后续会话可能需要根据名称重新搜索任务，甚至无法确定是否找到了同一份内容。稳定引用可以使不同参与者对实际业务对象建立共同认识。</p>
+<p>对于长期运行的处理任务，还可以利用由专业应用产生的状态变化事件，帮助其他应用及时了解业务进展。不过，事件通知不应被当作新的业务事实来源。接收方需要能够关联事件与实际对象，并在必要时重新获取权威状态；如果连接断开或事件重复到达，应用应当仍有办法恢复正确认识。事件机制的选择属于具体实现，而结果含义与恢复方法则是值得统一的业务约定。</p>
+<p>这些设计使 AI 能够根据实际状态继续工作，而不是依据自己先前的计划推测业务已经进行到哪一步。协议并不需要规定每种结果之后的唯一行为，但必须使不同结果能够被明确区分。第25章将进一步研究，专业应用怎样通过事务、版本管理及异常恢复机制，为这些结果语义提供可靠的工程基础。</p>
+<h2 id="245-将人类确认及异常处理纳入交互协议" tabindex="-1">24.5 将人类确认及异常处理纳入交互协议<a class="heading-anchor" href="#245-将人类确认及异常处理纳入交互协议" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>人类在业务活动中承担的职责并不局限于最初提出需求。在连续活动中，可能需要对新发现的问题作出价值判断，对具有一定风险的操作进行授权，或者在原有条件发生变化时重新决定是否继续。对于通用 AI 客户端与专业应用的集成，如何使这些确认要求能够在不同环境中得到一致理解，是业务交互协议需要研究的另一个问题。</p>
+<h3 id="确认应该针对可以辨认的实际操作" tabindex="-1">确认应该针对可以辨认的实际操作<a class="heading-anchor" href="#确认应该针对可以辨认的实际操作" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果 AI 在准备发布学习任务时询问家长“是否同意继续”，家长很难判断这句话所对应的内容及操作范围。一个更合理的确认请求应当说明准备发布哪份草稿、目标学生是谁、将产生什么业务变化，以及哪些内容需要家长查看。对于存在版本变化的对象，确认还需要关联已经展示的具体版本，使确认结果不会被无意间用于另一份已经改变的内容。用户界面可以用不同方式呈现这些信息，但业务上的确认对象应该保持清楚。</p>
+<p>在有必要由程序执行审批的场景中，专业应用可以维护待确认操作的标识、内容摘要、版本、有效期及处理状态。AI 将相关信息展示给用户，并将获得的确认通过适当接口交还给业务系统；服务端依据实际授权及对象状态决定是否接受操作。确认不应被简单等同于聊天中的一句同意，也不能仅凭 AI 在后续工具参数中声明已经获得确认，就自动通过原本需要可靠授权的操作。</p>
+<figure class="fig"><img src="../../assets/img/4ca1ba34-8f61-56ad-9855-9a75718b93cd.svg" alt="确认请求与实际业务操作之间的关联" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-5</span><span class="fig-txt">确认请求与实际业务操作之间的关联</span></figcaption></figure>
+<h3 id="不同的异常需要不同的处理方式" tabindex="-1">不同的异常需要不同的处理方式<a class="heading-anchor" href="#不同的异常需要不同的处理方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当某个工具调用无法顺利完成时，原因可能是输入信息不足、业务条件发生变化、当前权限不允许执行，或者运行环境暂时无法取得响应。前两种情况通常可以通过重新理解实际业务或获取新信息来处理；权限不足需要尊重授权边界，而不能将其解释为选择另一条未获授权路径的理由；结果未知则要求先检查已有操作是否生效。协议中对这些区别的表达越明确，AI 就越有机会采用合理的恢复方式。</p>
+<p>考虑一个需要等待较长时间的审批活动。AI 可以在请求已经可靠保存之后结束当前执行任务，用户随后通过专业应用处理确认。如果新的 AI 会话需要继续，它可以根据实际审批状态恢复业务活动，而不是试图恢复先前的全部推理过程。如果对象已经被修改或者审批已撤销，则需要依据新的条件重新决定如何处理。这种方式使等待和恢复成为业务协作的一部分，而非某个特定 AI 客户端独有的交互功能。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-5</span><span class="fig-txt">异常与确认的处理边界</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>协议应提供的信息</th>
+<th>处理原则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺少必要信息</td>
+<td>缺失内容及相关对象</td>
+<td>补充后重新判断</td>
+</tr>
+<tr>
+<td>对象版本变化</td>
+<td>当前状态及版本冲突</td>
+<td>重新比较，不静默覆盖</td>
+</tr>
+<tr>
+<td>需要人工确认</td>
+<td>操作范围、版本及确认状态</td>
+<td>等待有权人员处理</td>
+</tr>
+<tr>
+<td>授权不足</td>
+<td>不允许的能力或范围</td>
+<td>不尝试绕开权限</td>
+</tr>
+<tr>
+<td>响应中断</td>
+<td>可查询的操作引用或状态</td>
+<td>先核实实际结果</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在这些机制中，AI 可以对异常进行解释，并帮助人类理解后续选择，但业务状态和授权判定不能由 AI 的解释代替。对于频繁出现且有稳定处理方法的异常，团队可以通过业务策略或复用程序减少人工介入；对于仍然涉及价值判断或可能产生重大影响的情况，则应保留可靠的人类处理条件。协议所提供的是一种能够支持两种方式的协作基础。</p>
+<h2 id="246-从应用内约定走向可演进的协议体系" tabindex="-1">24.6 从应用内约定走向可演进的协议体系<a class="heading-anchor" href="#246-从应用内约定走向可演进的协议体系" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在单个应用的初期实现中，研发团队可能只需要在少量工具中建立对象引用、结果状态及异常处理约定。随着业务能力增加，这些约定可能被多个接口反复使用，并逐渐形成跨应用的共同需求。此时需要研究怎样维护共同语义、怎样使不同实现保持兼容，以及如何在不改变专业应用职责的前提下，减少接入新的 AI 执行环境所产生的重复工作。</p>
+<h3 id="在现有技术协议之上表达业务约定" tabindex="-1">在现有技术协议之上表达业务约定<a class="heading-anchor" href="#在现有技术协议之上表达业务约定" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>第三篇已经介绍过 MCP 等面向 AI 的接口机制。它们可以帮助 AI 客户端发现能力并与服务进行交互，但并不会自动定义某个企业的客户身份、任务发布状态或审批规则。研发团队仍然需要通过工具描述、结构化参数和结果、资源引用及专业应用自身的实现来表达相应业务语义。建立统一业务交互协议时，应当首先利用已有标准提供的能力，不必再为已经能够解决的通信及调用问题设计新的技术机制。</p>
+<p>同样的业务约定也可以通过现有的 HTTP API 或其他接口实现。例如，修改资源时可以采用条件请求表达对当前版本的要求，HTTP Semantics（RFC 9110）中已经定义了 If-Match 等机制，用于使请求在指定条件下生效。不过，业务对象的版本是否变化、哪些操作属于同一个业务意图，以及冲突后是否可以自动合并，仍然需要根据具体业务设计。技术协议所提供的机制与业务协作的语义是可以结合的，却不应该被视为完全等价。</p>
+<figure class="fig"><img src="../../assets/img/e6ff03d2-ea52-5966-b856-2e70a69156c4.svg" alt="稳定业务语义与不同接口实现的适配关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-6</span><span class="fig-txt">稳定业务语义与不同接口实现的适配关系</span></figcaption></figure>
+<h3 id="以实际兼容性管理协议演进" tabindex="-1">以实际兼容性管理协议演进<a class="heading-anchor" href="#以实际兼容性管理协议演进" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当某项业务能力的输入或结果发生变化时，研发团队需要判断变化是否影响已有调用者的理解和使用。新增可选的信息通常比改变既有状态的含义更容易兼容。如果原来表示业务完成的结果被改成仅表示请求已接受，即使接口字段的结构完全没有变化，也可能使旧的 AI 客户端错误地宣称任务已经完成。因此，协议版本管理不能只比较数据结构，还需要维护业务语义及其适用条件。</p>
+<p>一种适合初期的做法，是建立少量代表性契约测试，验证不同应用和调用环境是否能够对关键结果产生一致理解。测试应当同时覆盖正常路径及异常路径，例如在指定版本不再有效时拒绝修改、在操作已接受但未完成时返回可查询引用，以及在需要确认时不提前产生正式业务效果。对于 AI 的理解与选择能力，还需要通过实际业务任务验证其是否能够使用这些信息，这部分属于后续 AI 质量管理的研究内容。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-6</span><span class="fig-txt">协议演进中的候选兼容性检查</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>变化类型</th>
+<th>需要关注的风险</th>
+<th>建议检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增可选字段</td>
+<td>旧调用者是否可忽略</td>
+<td>旧请求与结果解析测试</td>
+</tr>
+<tr>
+<td>改变对象引用</td>
+<td>历史活动无法恢复</td>
+<td>对象映射及迁移验证</td>
+</tr>
+<tr>
+<td>改变状态含义</td>
+<td>错误判断业务已完成</td>
+<td>业务语义及异常路径测试</td>
+</tr>
+<tr>
+<td>增加审批条件</td>
+<td>旧路径绕过确认或无法使用</td>
+<td>服务端授权及交互验证</td>
+</tr>
+<tr>
+<td>更换技术接口</td>
+<td>业务语义在适配中丢失</td>
+<td>代表性跨环境活动测试</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>协议的统一范围需要随着实际复用经验逐渐扩大。某个行业或应用特有的概念，可以通过其自身的能力契约表达；跨应用都需要的对象引用、确认和结果恢复方式，则值得考虑建立共同约定。对于尚未观察到真实需求的扩展，不需要预先设计复杂的抽象层。第27章将研究怎样进一步将经过验证的共同机制沉淀为标准化的可复用组件。</p>
+<p>相关技术参考：Model Context Protocol 官方规范（https://modelcontextprotocol.io/specification/）；RFC 9110，HTTP Semantics，第9.2.2节及第13.1.1节（https://www.rfc-editor.org/rfc/rfc9110.html）。具体接口版本及适用性应在实施时核实。</p>
+<h2 id="247-学习管理应用中的业务交互协议设计" tabindex="-1">24.7 学习管理应用中的业务交互协议设计<a class="heading-anchor" href="#247-学习管理应用中的业务交互协议设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在前面的学习管理应用设计中，我们已经建立了训练任务、学生作答、结果评价及学习认知等业务能力。初期产品可以通过专业应用与外部 AI 客户端共同开展学习活动。随着家长和教师从不同入口使用这些能力，以及某些活动需要跨越多个会话继续开展，原来分散在各项能力描述中的协作要求，可以进一步整理为适用于该应用的共同业务交互协议。</p>
+<h3 id="使同一项学习活动能够跨入口继续" tabindex="-1">使同一项学习活动能够跨入口继续<a class="heading-anchor" href="#使同一项学习活动能够跨入口继续" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长希望为学生安排一次阅读练习，进一步研究学生在寻找推断依据方面的困难。AI 首先确认当前学生、学科及训练目标，并获取必要的学习认知和训练策略。在设计练习之后，AI 使用任务创建能力保存草稿，并取得实际任务标识与版本。家长可以在专业应用中查看这一草稿，而不必返回原来的 AI 会话才能继续工作。这里的关键，是各个交互入口所面对的是同一个实际业务对象，并且能够理解它当前所处的状态。</p>
+<p>如果教师在家长确认之前修改了练习内容，应用需要使家长知道原来查看的版本已经发生变化。对于必须重新确认的内容，可以拒绝依据旧版本发布，并提供当前草稿的可访问引用。AI 则可以帮助家长比较变化、解释其对训练目标的影响，再由有权人员决定是否确认。这项设计不会限制教师通过传统界面编辑任务，也不要求 AI 承担全部审批职责，而是让不同入口能够共享相同的业务状态及确认语义。</p>
+<p>学生完成练习之后，另一个 AI 会话可以依据实际任务和作答记录进行评价。即使家长最初用于设计练习的会话已经不存在，新的活动仍然可以获得相应的训练条件、发布版本、学生答案及必要证据。对于需要更新学习认知的情况，AI 可以在取得当前认知之后形成候选认识，并通过适当接口提交。这一过程不需要复制原来会话的全部信息，只需要可靠继承与实际学习活动有关的业务事实和认识。</p>
+<figure class="fig"><img src="../../assets/img/b0d29f44-1fc4-588d-bf68-6938f5b42485.svg" alt="学习活动中的共同交互语义与跨入口协作" loading="lazy" decoding="async"><figcaption><span class="fig-no">图24-7</span><span class="fig-txt">学习活动中的共同交互语义与跨入口协作</span></figcaption></figure>
+<h3 id="形成可以实施和验证的最小协议" tabindex="-1">形成可以实施和验证的最小协议<a class="heading-anchor" href="#形成可以实施和验证的最小协议" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在初期产品中，可以优先建立与现有能力直接相关的几项约定：明确学生及学科的对象引用，表达训练任务的草稿和发布状态，区分实际作答记录与评价内容，使需要确认的操作能够关联具体版本，并允许调用者查询已经接受的操作结果。这些要求可以在现有业务接口中逐项实现，不需要额外开发一个通用协议服务器。只有实际使用表明多个应用存在共同机制时，才需要进一步研究它们的抽象及复用形式。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表24-7</span><span class="fig-txt">学习管理应用的候选协议验收场景</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>活动</th>
+<th>验收重点</th>
+<th>候选证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务设计与保存</td>
+<td>目标学生明确、草稿可引用</td>
+<td>实际草稿编号及版本</td>
+</tr>
+<tr>
+<td>家长确认</td>
+<td>确认对象与展示版本一致</td>
+<td>确认记录及发布状态</td>
+</tr>
+<tr>
+<td>跨会话继续</td>
+<td>能取得当前权威业务状态</td>
+<td>新会话查询及操作结果</td>
+</tr>
+<tr>
+<td>教师并行修改</td>
+<td>旧版本请求得到明确处理</td>
+<td>冲突结果及新版本</td>
+</tr>
+<tr>
+<td>作答与评价</td>
+<td>评价关联实际发布内容</td>
+<td>作答及证据引用</td>
+</tr>
+<tr>
+<td>响应中断后恢复</td>
+<td>不重复产生非预期业务效果</td>
+<td>操作记录及最终状态</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些场景描述的是候选设计与验收条件，而不是已经实施的功能。实际团队需要根据产品的当前能力选择最有价值的场景进行验证，并在多个入口或运行环境之间检查语义是否一致。如果某项约定无法通过现有接口实现，应当定位具体的能力缺口，而不必因此推翻此前形成的整体架构。这样的协议建设可以与实际产品一起逐步演进。</p>
+<p>通过本章的研究，我们建立了人、AI 与专业应用进行连续协作所需要的共同语义。但这些语义要具有实际价值，还必须能够得到可靠的工程实现。应用如何保证对象版本、状态和权限的正确性，如何处理并发操作、执行中断以及外部数据所带来的安全问题，将是下一章需要进一步研究的内容。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-5-governance/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第五篇　工程规范与质量治理</span>
+<span class="pager-kind">第五篇</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-5-governance/chapter-25/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十五章　数据一致性与安全治理</span>
+<span class="pager-kind">第五篇 · 第 25 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#241-从能力接口走向业务协作协议" data-toc-id="241-从能力接口走向业务协作协议">24.1 从能力接口走向业务协作协议</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#单个接口可用之后出现的问题" data-toc-id="单个接口可用之后出现的问题">单个接口可用之后出现的问题</a></li>
+<li><a class="toc-link toc-l3" href="#建立共同的业务交互语义" data-toc-id="建立共同的业务交互语义">建立共同的业务交互语义</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#242-协议策略与程序约束之间的关系" data-toc-id="242-协议策略与程序约束之间的关系">24.2 协议、策略与程序约束之间的关系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将共同的协作方式与具体的业务方法分离" data-toc-id="将共同的协作方式与具体的业务方法分离">将共同的协作方式与具体的业务方法分离</a></li>
+<li><a class="toc-link toc-l3" href="#在不确定的业务活动中维持确定的边界" data-toc-id="在不确定的业务活动中维持确定的边界">在不确定的业务活动中维持确定的边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#243-建立业务活动的起始条件" data-toc-id="243-建立业务活动的起始条件">24.3 建立业务活动的起始条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#以业务活动为单位建立起始认识" data-toc-id="以业务活动为单位建立起始认识">以业务活动为单位建立起始认识</a></li>
+<li><a class="toc-link toc-l3" href="#使起始条件可以被恢复和检查" data-toc-id="使起始条件可以被恢复和检查">使起始条件可以被恢复和检查</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#244-用可理解的状态和结果组织连续执行" data-toc-id="244-用可理解的状态和结果组织连续执行">24.4 用可理解的状态和结果组织连续执行</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分调用结果与业务结果" data-toc-id="区分调用结果与业务结果">区分调用结果与业务结果</a></li>
+<li><a class="toc-link toc-l3" href="#让结果能够支持后续业务活动" data-toc-id="让结果能够支持后续业务活动">让结果能够支持后续业务活动</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#245-将人类确认及异常处理纳入交互协议" data-toc-id="245-将人类确认及异常处理纳入交互协议">24.5 将人类确认及异常处理纳入交互协议</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#确认应该针对可以辨认的实际操作" data-toc-id="确认应该针对可以辨认的实际操作">确认应该针对可以辨认的实际操作</a></li>
+<li><a class="toc-link toc-l3" href="#不同的异常需要不同的处理方式" data-toc-id="不同的异常需要不同的处理方式">不同的异常需要不同的处理方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#246-从应用内约定走向可演进的协议体系" data-toc-id="246-从应用内约定走向可演进的协议体系">24.6 从应用内约定走向可演进的协议体系</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在现有技术协议之上表达业务约定" data-toc-id="在现有技术协议之上表达业务约定">在现有技术协议之上表达业务约定</a></li>
+<li><a class="toc-link toc-l3" href="#以实际兼容性管理协议演进" data-toc-id="以实际兼容性管理协议演进">以实际兼容性管理协议演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#247-学习管理应用中的业务交互协议设计" data-toc-id="247-学习管理应用中的业务交互协议设计">24.7 学习管理应用中的业务交互协议设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#使同一项学习活动能够跨入口继续" data-toc-id="使同一项学习活动能够跨入口继续">使同一项学习活动能够跨入口继续</a></li>
+<li><a class="toc-link toc-l3" href="#形成可以实施和验证的最小协议" data-toc-id="形成可以实施和验证的最小协议">形成可以实施和验证的最小协议</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

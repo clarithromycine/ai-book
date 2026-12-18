@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#527b9b"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10Z" fill="#527b9b"/></marker></defs>
+<rect width="1100" height="550" fill="#fff"/>
+<rect x="40" y="25" width="470" height="95" rx="8" fill="#f2f5f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="275.0" y="67.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">TimeBank 专业应用</text>
+<text x="275.0" y="95.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">家长 Web / iOS · 孩子 iPad</text>
+<rect x="590" y="25" width="470" height="95" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="825.0" y="67.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">外部 ChatGPT</text>
+<text x="825.0" y="95.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">家长与 AI 共同开展学习研究</text>
+<rect x="590" y="157" width="470" height="74" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="825.0" y="189.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">通用 AI Harness</text>
+<text x="825.0" y="217.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">交互、推理与任务组织</text>
+<path d="M825 120 V157" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="590" y="270" width="470" height="70" rx="8" fill="#e8f0f7" stroke="#7895ad" stroke-width="1.7"/>
+<text x="825.0" y="300.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">MCP 业务能力接口</text>
+<text x="825.0" y="328.0" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">受授权查询与操作</text>
+<path d="M825 231 V270" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="377" width="1020" height="135" rx="8" fill="#eef4f8" stroke="#7895ad" stroke-width="1.7"/>
+<text x="550" y="405" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">TimeBank 业务服务（共享业务事实与状态）</text>
+<rect x="60" y="425" width="230" height="67" rx="8" fill="#f9fbfc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="175.0" y="453.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">家庭任务</text>
+<text x="175.0" y="481.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">审核、奖励</text>
+<rect x="310" y="425" width="230" height="67" rx="8" fill="#f9fbfc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="425.0" y="453.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">分钟账本</text>
+<text x="425.0" y="481.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">兑换、授权</text>
+<rect x="560" y="425" width="230" height="67" rx="8" fill="#f9fbfc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="675.0" y="453.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">Assessment</text>
+<text x="675.0" y="481.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">题目、草稿</text>
+<rect x="810" y="425" width="230" height="67" rx="8" fill="#f9fbfc" stroke="#7895ad" stroke-width="1.7"/>
+<text x="925.0" y="453.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="23" font-weight="bold" fill="#29465d">Attempt 与评价</text>
+<text x="925.0" y="481.5" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="17" font-weight="normal" fill="#29465d">答卷、反馈</text>
+<path d="M275 120 V377" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="289" y="251" text-anchor="start" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="normal" fill="#29465d">原有业务接口</text>
+<path d="M825 340 V377" fill="none" stroke="#527b9b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="550" y="537" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="18" font-weight="normal" fill="#29465d">逻辑集成示意：AI 交互环境与专业业务服务相对独立。</text>
+</svg>

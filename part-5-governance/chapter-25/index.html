@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十五章　数据一致性与安全治理 · AI Native 应用开发框架</title>
+<meta name="description" content="上一章研究了人、AI 与专业业务应用之间的共同交互语义。当 AI 获取某个业务对象的状态，或者根据已有认识向应用提交修改时，双方需要对对象、版本、操作条件及结果形成一致理解。不过，…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十五章　数据一致性与安全治理 · AI Native 应用开发框架">
+<meta property="og:description" content="上一章研究了人、AI 与专业业务应用之间的共同交互语义。当 AI 获取某个业务对象的状态，或者根据已有认识向应用提交修改时，双方需要对对象、版本、操作条件及结果形成一致理解。不过，…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a><span class="crumb-sep">/</span><span>第 25 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十五章　数据一致性与安全治理</h1>
+        
+        <p class="doc-meta">约 9,774 字 · 阅读约 23 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#251-从确定的业务事实建立可靠的活动基础" data-toc-id="251-从确定的业务事实建立可靠的活动基础">25.1 从确定的业务事实建立可靠的活动基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务事实分析结果与操作意图" data-toc-id="业务事实分析结果与操作意图">业务事实、分析结果与操作意图</a></li>
+<li><a class="toc-link toc-l3" href="#在业务活动中保持证据的可追溯性" data-toc-id="在业务活动中保持证据的可追溯性">在业务活动中保持证据的可追溯性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#252-业务对象版本与并发修改" data-toc-id="252-业务对象版本与并发修改">25.2 业务对象版本与并发修改</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在提交时验证实际修改条件" data-toc-id="在提交时验证实际修改条件">在提交时验证实际修改条件</a></li>
+<li><a class="toc-link toc-l3" href="#在版本冲突之后重新理解业务" data-toc-id="在版本冲突之后重新理解业务">在版本冲突之后重新理解业务</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#253-业务操作的事务边界幂等与结果恢复" data-toc-id="253-业务操作的事务边界幂等与结果恢复">25.3 业务操作的事务边界、幂等与结果恢复</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让完整的业务变化具有可靠边界" data-toc-id="让完整的业务变化具有可靠边界">让完整的业务变化具有可靠边界</a></li>
+<li><a class="toc-link toc-l3" href="#避免不确定结果引发重复业务效果" data-toc-id="避免不确定结果引发重复业务效果">避免不确定结果引发重复业务效果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#254-持续演进的业务认知如何保持一致性" data-toc-id="254-持续演进的业务认知如何保持一致性">25.4 持续演进的业务认知如何保持一致性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#版本正确并不等于认知正确" data-toc-id="版本正确并不等于认知正确">版本正确并不等于认知正确</a></li>
+<li><a class="toc-link toc-l3" href="#在关联认知之间管理变化的影响" data-toc-id="在关联认知之间管理变化的影响">在关联认知之间管理变化的影响</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#255-业务身份权限边界与可靠的人类确认" data-toc-id="255-业务身份权限边界与可靠的人类确认">25.5 业务身份、权限边界与可靠的人类确认</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让权限与实际业务对象和操作关联" data-toc-id="让权限与实际业务对象和操作关联">让权限与实际业务对象和操作关联</a></li>
+<li><a class="toc-link toc-l3" href="#使高风险操作具备可靠确认条件" data-toc-id="使高风险操作具备可靠确认条件">使高风险操作具备可靠确认条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#256-将不可信信息与可执行能力隔离" data-toc-id="256-将不可信信息与可执行能力隔离">25.6 将不可信信息与可执行能力隔离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分信息来源与指令权威" data-toc-id="区分信息来源与指令权威">区分信息来源与指令权威</a></li>
+<li><a class="toc-link toc-l3" href="#关注执行环境中的数据流动与证据管理" data-toc-id="关注执行环境中的数据流动与证据管理">关注执行环境中的数据流动与证据管理</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#257-学习管理应用的一致性与安全治理设计" data-toc-id="257-学习管理应用的一致性与安全治理设计">25.7 学习管理应用的一致性与安全治理设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将治理要求落实到实际学习对象" data-toc-id="将治理要求落实到实际学习对象">将治理要求落实到实际学习对象</a></li>
+<li><a class="toc-link toc-l3" href="#使用异常场景验证治理机制" data-toc-id="使用异常场景验证治理机制">使用异常场景验证治理机制</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="251-从确定的业务事实建立可靠的活动基础" tabindex="-1">25.1 从确定的业务事实建立可靠的活动基础<a class="heading-anchor" href="#251-从确定的业务事实建立可靠的活动基础" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>上一章研究了人、AI 与专业业务应用之间的共同交互语义。当 AI 获取某个业务对象的状态，或者根据已有认识向应用提交修改时，双方需要对对象、版本、操作条件及结果形成一致理解。不过，能够清楚地表达这些信息，并不意味着信息本身一定正确。真正保障业务状态的，是专业应用对权威事实、状态变化及访问边界的管理能力。随着 AI 开始动态组织业务活动，这些长期存在于传统软件工程中的问题，需要在新的协作条件下重新审视。</p>
+<h3 id="业务事实分析结果与操作意图" tabindex="-1">业务事实、分析结果与操作意图<a class="heading-anchor" href="#业务事实分析结果与操作意图" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设客户经理正在利用 AI 分析一个企业客户的订单情况。订单系统能够提供已经发货、已经签收及尚未交付的订单信息，AI 则结合客户历史及服务记录，判断某些延迟交付是否可能影响客户关系。客户经理可以进一步要求 AI 创建跟进任务。这里实际上涉及三种不同性质的信息：订单系统所管理的业务事实、AI 根据事实形成的业务认识，以及准备付诸实施的操作意图。它们可能同时出现在一个 AI 会话中，却不应因此具有相同的业务地位。</p>
+<p>如果 AI 根据分析认为某个订单可能已经完成，就不能直接将这个判断作为实际签收记录。如果客户经理已经同意安排一次跟进活动，而应用还没有接受创建任务的请求，也不能把计划中的任务描述为已经创建的业务对象。对于传统界面而言，这些区别通常由页面的数据来源、操作按钮和状态显示加以体现；AI 则可能使用相似的自然语言表达已经发生、推断可能发生以及希望发生的事情，因此需要通过业务系统明确这些信息之间的边界。</p>
+<figure class="fig"><img src="../../assets/img/05765aab-efe2-5fe7-864d-e31542f6ad3b.svg" alt="业务事实、业务认知与操作意图的不同地位" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-1</span><span class="fig-txt">业务事实、业务认知与操作意图的不同地位</span></figcaption></figure>
+<p>专业应用应当为实际业务事实建立明确的权威来源。订单是否签收由相应业务系统确认，学习任务是否发布由任务管理机制确认，学生提交了哪些答案则由对应的作答记录确定。AI 可以利用这些信息形成新的认识，也可以发现业务数据可能存在错误，并提出核查或修正建议。但对于事实的实际修改，需要经过该业务对象所适用的程序条件及授权机制，不能因为分析结果看起来合理就直接改变事实的状态。</p>
+<h3 id="在业务活动中保持证据的可追溯性" tabindex="-1">在业务活动中保持证据的可追溯性<a class="heading-anchor" href="#在业务活动中保持证据的可追溯性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于需要持续使用的业务认知，还应当考虑认识与实际证据之间的关系。例如，AI 根据过去三次阅读训练认为某个学生已经具备较好的词汇理解能力，这个结论需要结合练习的实际难度、是否允许提示及作答结果理解。如果三次练习中有两次使用了词义提示，那么它们所能支持的认识就与独立完成练习有所不同。认知中的证据引用能够帮助后续参与者在新的活动中重新评价结论，而不是将已有认识当作不需要核实的永久事实。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-1</span><span class="fig-txt">不同性质的信息与一致性要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>权威依据</th>
+<th>主要治理要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务事实</td>
+<td>对应专业应用的实际记录</td>
+<td>状态正确、修改有据</td>
+</tr>
+<tr>
+<td>业务认知</td>
+<td>相关事实、经验及分析依据</td>
+<td>认识可追溯、条件明确</td>
+</tr>
+<tr>
+<td>业务策略</td>
+<td>有效规则、授权及实践反馈</td>
+<td>适用范围和版本明确</td>
+</tr>
+<tr>
+<td>操作意图</td>
+<td>当前业务目标及有效确认</td>
+<td>不提前视为已经执行</td>
+</tr>
+<tr>
+<td>操作结果</td>
+<td>权威系统的提交或处理记录</td>
+<td>可以验证及恢复</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>一致性并不要求所有信息永远保持在同一个版本。例如，在等待客户经理确认方案时，订单状态可能已经更新；一个基于昨日信息形成的分析报告也不必因为今日新增了一笔订单而立刻失去价值。设计时需要明确某项业务活动依赖的是哪个时点、哪个对象版本及哪些条件，并判断变化是否足以影响当前活动。这样的认识将为后续的并发控制、认知更新及业务恢复建立基础。</p>
+<h2 id="252-业务对象版本与并发修改" tabindex="-1">25.2 业务对象版本与并发修改<a class="heading-anchor" href="#252-业务对象版本与并发修改" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在一个可以由人和 AI 共同参与的业务系统中，同一对象可能通过多个入口被使用。家长可以在专业应用中编辑学习任务，教师可以根据教学需要调整练习内容，AI 也可以在另外一个会话中提出修改建议。不同活动的执行时间及处理速度并不相同，先读取对象的参与者不一定最先完成修改。如果应用仍然采用无条件覆盖的保存方式，就可能使后来提交的内容意外消除其他参与者已经完成的工作。</p>
+<h3 id="在提交时验证实际修改条件" tabindex="-1">在提交时验证实际修改条件<a class="heading-anchor" href="#在提交时验证实际修改条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一份阅读练习目前为第3版。AI 读取练习内容，准备根据学生的近期学习情况降低部分题目的难度。在此期间，教师通过专业应用修正了其中一个题目的答案依据，并将练习保存为第4版。如果 AI 随后直接提交自己基于第3版生成的完整练习，第4版中教师所作的修正就可能被覆盖。这里的问题不在于 AI 是否具备理解教师修改的能力，而在于它尚未获得这个修改所对应的信息。</p>
+<p>一种常见的工程处理方式是为业务对象维护可比较的版本，并在提交修改时验证调用者所依据的版本。应用只有在实际当前版本符合提交条件时，才接受相应修改；否则返回明确的冲突结果。此项检查需要与实际写入处于能够保障原子性的操作范围内。如果服务器在接收请求时先检查一次版本，之后又在没有相应保护的情况下完成写入，那么其他参与者仍然可能在两者之间改变对象，导致并发控制失效。</p>
+<figure class="fig"><img src="../../assets/img/04f174ff-f799-5420-be9e-8d4a54ad1966.svg" alt="基于对象版本的并发修改与冲突处理" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-2</span><span class="fig-txt">基于对象版本的并发修改与冲突处理</span></figcaption></figure>
+<p>对于 SQL 数据库，可以通过带版本条件的更新、事务内的并发控制或其他适当机制实现这项保障；HTTP 接口也可以利用 RFC 9110 所定义的 If-Match 等条件请求机制表达类似要求。具体实现取决于资源及存储系统所支持的能力。关键是写入时由权威业务系统验证实际条件，而非仅依赖 AI 在调用之前主动询问对象是否发生变化。</p>
+<h3 id="在版本冲突之后重新理解业务" tabindex="-1">在版本冲突之后重新理解业务<a class="heading-anchor" href="#在版本冲突之后重新理解业务" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当旧版本修改被拒绝时，应用完成了保护数据的职责，但业务活动不一定需要因此终止。AI 可以重新读取当前版本，比较自己原来准备进行的修改与其他参与者已经完成的工作，并判断两者是否具有兼容性。如果教师仅修正了一项答案依据，而 AI 的调整只涉及另一道题目，那么可以在保留教师修正的前提下形成新的候选练习。若两者同时改变同一道题目的设计目标，则可能需要教师或家长重新判断。</p>
+<p>这里应当区分存储层的并发控制与业务语义层的冲突处理。版本检查可以可靠地发现调用者所依据的对象已经发生变化，却无法判断两项不同修改在业务上是否存在冲突。即使系统支持字段级更新，也不能简单认为两个不同字段的变化一定可以自动合并。例如，练习题目的文字发生修改之后，答案及其解释可能也需要变化；分别保存两个字段虽然不会产生直接覆盖，却可能使题目与答案不再一致。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-2</span><span class="fig-txt">并发控制与语义冲突的职责划分</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>程序应提供的保障</th>
+<th>后续业务处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依据当前版本修改</td>
+<td>检查条件并可靠写入</td>
+<td>使用实际新版本</td>
+</tr>
+<tr>
+<td>旧版本完整覆盖</td>
+<td>拒绝不符合条件的修改</td>
+<td>读取当前内容并重新形成候选</td>
+</tr>
+<tr>
+<td>不同字段同时变化</td>
+<td>保护字段及对象完整性</td>
+<td>评价变化是否相互影响</td>
+</tr>
+<tr>
+<td>同一业务目标发生分歧</td>
+<td>保留版本及有关证据</td>
+<td>必要时由人决定</td>
+</tr>
+<tr>
+<td>已确认对象发生实质变化</td>
+<td>保护确认与版本的关联</td>
+<td>按要求重新确认</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在初期应用中，对完整业务对象采用版本检查往往已经能够解决相当一部分并发覆盖问题，而且具有相对容易理解和验证的行为。随着多人编辑场景增加，团队可以进一步研究细粒度修改、差异表达及协同编辑机制。无论选择哪种方式，都应当以实际业务对象的完整性为目标，而不能仅以减少冲突次数作为设计效果的判断依据。</p>
+<h2 id="253-业务操作的事务边界幂等与结果恢复" tabindex="-1">25.3 业务操作的事务边界、幂等与结果恢复<a class="heading-anchor" href="#253-业务操作的事务边界幂等与结果恢复" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第二十四章中，我们已经区分了请求被接受、业务操作完成及结果暂时未知等不同交互语义。对于 AI 来说，这些结果能够指导后续活动；对于专业应用来说，则需要通过实际工程机制保证这些结果具有可靠依据。特别是在网络通信和多步骤业务处理中，调用者可能无法判断一个操作是否已经产生业务效果。此时，怎样避免重复执行及部分完成所造成的问题，是业务一致性设计的重要内容。</p>
+<h3 id="让完整的业务变化具有可靠边界" tabindex="-1">让完整的业务变化具有可靠边界<a class="heading-anchor" href="#让完整的业务变化具有可靠边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>例如，学习管理应用发布一份训练任务时，需要确认草稿版本、学生身份及发布条件，并使学生能够通过实际业务界面访问相应的发布内容。如果系统先将任务状态改为已发布，随后才尝试保存发布版本，而第二步失败，那么学生可能看到一项内容不完整的任务。对于位于同一个事务资源中的相关数据，可以通过事务使状态变化及其必要内容共同生效，或者在失败时不产生不完整的正式结果。</p>
+<p>并非所有业务操作都能在一个数据库事务中完成。假设任务发布之后还需要向家长发送通知，而通知服务属于另一个应用，那么数据库提交和消息发送之间可能存在失败。团队可以将任务发布和需要发送的通知记录放入同一事务，在提交之后再可靠地处理通知，并保存发送状态。这类事务性发件箱（Transactional Outbox）设计能够降低业务数据已经提交、通知意图却没有得到保存的风险。不过，消息处理仍可能重复发生，接收方需要按照实际业务语义进行去重，不能因此假定整个分布式过程天然只执行一次。</p>
+<figure class="fig"><img src="../../assets/img/98f47174-d48b-5f0f-bed3-4966fb9e2f58.svg" alt="事务内业务状态与事务后协作的边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-3</span><span class="fig-txt">事务内业务状态与事务后协作的边界</span></figcaption></figure>
+<p>对于跨系统、持续时间较长的业务活动，也可以通过明确的中间状态及后续恢复动作组织处理。例如，某项服务请求已经在系统中受理，但尚未由服务团队接受，此时就应该保留相应的待处理状态。如果后续处理失败，需要根据业务条件决定是否重试、撤销或安排人工处理。对于无法真正撤销的外部效果，补偿操作可能只能减轻影响，不能恢复到完全没有发生过该操作的状态。设计时需要明确这种区别，而不能把补偿简单理解为跨系统事务回滚。</p>
+<h3 id="避免不确定结果引发重复业务效果" tabindex="-1">避免不确定结果引发重复业务效果<a class="heading-anchor" href="#避免不确定结果引发重复业务效果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 向学习管理应用提交任务创建请求，应用已经成功保存任务，但是响应没有到达调用者。此时重新发送一个普通创建请求，可能使系统产生第二项内容相同的学习任务。AI 无法仅凭自己没有收到成功消息，就判断原来的操作一定没有执行。相反，如果能够通过原操作引用查询实际结果，或者使用能够识别重复业务请求的机制，就有机会在通信异常之后恢复正确的业务状态。</p>
+<p>幂等性（Idempotency）关注重复请求所产生的预期业务效果是否与一次请求相同。对于创建任务这样的操作，可以由调用者为同一次业务意图提供稳定的请求标识，应用在适当的身份和操作范围内保存处理记录。当相同标识及相同请求再次到达时，可以返回先前的处理结果，或者告知操作仍在进行。若相同标识被用于内容不同的请求，则需要明确拒绝或按定义处理，而不能静默接受为同一次操作。</p>
+<p>幂等记录与业务效果之间也需要可靠关联。若应用已经创建任务，却在保存幂等记录之前发生故障，仍可能在重试时产生重复结果。对于能够在同一事务资源中处理的情况，可以将相关记录共同提交；对于外部服务，则需要利用其自身的查询及幂等能力，或者设计能够识别和处理未知结果的业务机制。此外，记录保留期限需要覆盖合理的恢复及重试范围，超过这个范围之后不能默认重复请求仍然安全。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-3</span><span class="fig-txt">执行异常之后的候选恢复方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>已知情况</th>
+<th>优先处理方式</th>
+<th>不应直接推断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明确未被接受</td>
+<td>修正条件后重新提交</td>
+<td>所有异常都可自动重试</td>
+</tr>
+<tr>
+<td>已接受但未完成</td>
+<td>查询或等待实际处理结果</td>
+<td>请求成功即业务完成</td>
+</tr>
+<tr>
+<td>已提交、响应丢失</td>
+<td>查询原操作或安全重放</td>
+<td>没有响应即没有执行</td>
+</tr>
+<tr>
+<td>外部效果不确定</td>
+<td>查权威记录，必要时人工核实</td>
+<td>补偿一定能够完全撤销</td>
+</tr>
+<tr>
+<td>重复请求</td>
+<td>检查业务意图及幂等记录</td>
+<td>相同文本一定属于同一意图</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>如果服务端没有提供足够的状态查询或安全重试条件，AI 应当保留结果未知的判断，并在必要时请求人工核实。通过这些机制，业务系统可以在不要求 AI 预先预测所有运行异常的情况下，为连续执行建立可靠的恢复条件。至于 AI 能否正确利用这些条件开展后续活动，需要在实际执行质量评价中进一步验证。</p>
+<h2 id="254-持续演进的业务认知如何保持一致性" tabindex="-1">25.4 持续演进的业务认知如何保持一致性<a class="heading-anchor" href="#254-持续演进的业务认知如何保持一致性" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>前面几节主要研究了专业应用对业务事实及操作结果的管理。在 AI Native 应用中，还存在另一类具有持续演进特点的信息，即 Business Context 和 Business Policy。它们可能由 AI 根据多次业务活动的结果形成，并由不同会话、不同人员在适当的权限范围内不断更新。由于这些内容往往具有较强的语义关联，单纯采用传统的数据字段更新方法，并不能解决全部一致性问题。</p>
+<h3 id="版本正确并不等于认知正确" tabindex="-1">版本正确并不等于认知正确<a class="heading-anchor" href="#版本正确并不等于认知正确" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设学习管理应用已经形成一份关于学生英语阅读能力的认知。一个 AI 会话根据最近一次训练发现学生对明确陈述类题目掌握较好，而另一个会话则根据较早的一次独立训练发现学生在复杂句子中寻找推断依据仍存在困难。两项观察可能同时具有价值，但也可能受到训练材料及提示条件差异的影响。如果两个会话分别根据旧认知生成完整的新版本，直接接受最后一次提交就可能丢失此前已经形成的认识。</p>
+<p>为了保护现有认知，应用可以像处理普通业务对象一样维护认知版本，并在提交更新时检查当前版本是否符合预期。当认知版本已经改变时，AI 需要重新取得最新完整内容，结合新的证据形成候选更新。不过，这项机制只能避免旧认知直接覆盖新认知，并不能保证 AI 对新的观察进行了正确理解，也不能保证它保留了原有认识中仍具有价值的内容。因此，认知更新需要在版本一致性之外增加语义层面的保护机制。</p>
+<figure class="fig"><img src="../../assets/img/f3faf48a-7a5e-527a-8353-d6233492c543.svg" alt="认知更新中的版本检查与语义审核" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-4</span><span class="fig-txt">认知更新中的版本检查与语义审核</span></figcaption></figure>
+<p>在一个相对完整的认知作用域内，可以将现有认知和新的观察作为形成候选内容的基本输入。AI 应当区分实际新增的认识、需要补充的适用条件、已经失效的结论，以及尚未解决的矛盾。对于没有受到本次活动影响的内容，应尽可能保护其原有含义。对于涉及重要业务方向、用户明确要求或重大风险判断的变化，则可以根据实际需要引入人工确认。应用负责可靠保存已经被接受的版本，AI 及有关业务参与者负责评价候选内容是否合理。</p>
+<h3 id="在关联认知之间管理变化的影响" tabindex="-1">在关联认知之间管理变化的影响<a class="heading-anchor" href="#在关联认知之间管理变化的影响" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在第七章中，我们研究过跨作用域认知组合所产生的价值。假设教师根据学生不同学科的表现形成了一项综合学习认识，并认为学生在组织复杂信息方面可能存在共同困难。此后，英语学科认知出现变化，并不意味着综合学习认识必须立即被自动改写。团队需要判断新的证据是否支持、削弱或改变原有判断，还需要考虑综合认识是否依赖其他学科的证据。</p>
+<p>为了支持这样的评价，可以在具有重要复用价值的综合认识中保存必要的来源引用、相关版本及形成条件。当相关来源发生变化时，应用可以提供重新评价的线索，而不是直接将源认知的最新内容同步到所有相关作用域。只有经过适当判断之后，才能决定是否形成新的综合认识，或者将其反馈给有关学科。这样既能利用跨作用域组合产生的价值，又能保护不同认知作用域的独立演进及管理责任。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-4</span><span class="fig-txt">认知一致性中的不同保护目标</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>保护目标</th>
+<th>候选保障机制</th>
+<th>仍需评价的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本一致性</td>
+<td>条件提交及历史版本</td>
+<td>新内容是否合理</td>
+</tr>
+<tr>
+<td>语义完整性</td>
+<td>原认知与候选内容对照</td>
+<td>有效认识是否被遗漏</td>
+</tr>
+<tr>
+<td>证据一致性</td>
+<td>来源及形成条件引用</td>
+<td>证据是否足以支持结论</td>
+</tr>
+<tr>
+<td>策略适用性</td>
+<td>范围、权威和版本管理</td>
+<td>是否适合当前业务活动</td>
+</tr>
+<tr>
+<td>跨域关联</td>
+<td>保存关联依据与重新评价线索</td>
+<td>是否需要修正或反馈</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在持续业务活动中，还需要明确正在使用的认知及策略版本是否需要保持稳定。对于一份已经发布的学习任务，可以保留设计时使用的主要策略及训练条件，以便之后解释实际评价结果；对于尚未完成的高风险操作，则可能需要在正式提交之前重新验证当前有效的约束。不同业务活动对信息时效性的要求并不相同，不能通过强制所有活动始终使用最新认知来解决一致性问题。</p>
+<h2 id="255-业务身份权限边界与可靠的人类确认" tabindex="-1">25.5 业务身份、权限边界与可靠的人类确认<a class="heading-anchor" href="#255-业务身份权限边界与可靠的人类确认" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI 具有根据业务目标组合不同能力的特点，这使它能够支持更加灵活的业务活动，也使权限设计面临一些新的要求。在传统应用中，某个页面通常只展示用户能够使用的功能，并由后台服务对实际操作进行授权检查。当 AI 通过通用客户端访问多个业务系统时，它所发现的能力、能够理解的信息以及当前有权使用的操作，可能来自不同来源。如果这些关系没有得到清楚区分，就可能使应用将能力的存在错误地理解为使用授权。</p>
+<h3 id="让权限与实际业务对象和操作关联" tabindex="-1">让权限与实际业务对象和操作关联<a class="heading-anchor" href="#让权限与实际业务对象和操作关联" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在学习管理应用中，一位教师可能有权查看自己负责班级的学习任务，也可能有权为学生设计练习，但未必有权访问所有家庭的学习认知。家长可以管理自己所负责的学生，却不能仅凭知道另一个学生的标识就读取相关记录。当 AI 根据用户请求调用查询或修改能力时，专业应用必须依据可信的业务身份、对象归属、授权范围及操作性质进行判断。用户提供的文字描述和 AI 生成的对象标识，都不能自行成为授权成立的依据。</p>
+<p>在技术实现上，可以利用已有身份认证及授权体系，并将相应身份与当前业务请求建立可靠关联。对于由服务身份执行的活动，还需要明确它代表的使用者或业务授权范围，不能因为服务账户本身具有较大的系统权限，就把这些权限全部交给当前 AI 活动使用。查询多个对象、跨作用域分析或批量操作时，也应当逐项考虑实际访问边界，而不能假定用户有权访问其中一个对象就具有对其他对象的访问权。</p>
+<figure class="fig"><img src="../../assets/img/5c53798d-ab27-5e2f-8f6e-ca531eebcb70.svg" alt="从可信身份到具体业务操作的权限检查" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-5</span><span class="fig-txt">从可信身份到具体业务操作的权限检查</span></figcaption></figure>
+<p>最小权限并不意味着所有业务活动都只能使用极少的固定工具，而是应根据实际工作需要提供相应范围的能力和信息。对于只需要学习任务汇总的分析，可以提供已经适当过滤的统计结果；对于需要逐题评价的任务，则在授权成立的情况下提供相关作答证据。这样的设计可以同时减少不必要的数据暴露，并避免 AI 为完成简单任务而取得远超实际需要的操作权限。</p>
+<h3 id="使高风险操作具备可靠确认条件" tabindex="-1">使高风险操作具备可靠确认条件<a class="heading-anchor" href="#使高风险操作具备可靠确认条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>不同业务操作需要不同程度的确认。例如，读取已经授权的任务记录可以直接完成；保存一份尚未发布的练习草稿可以根据应用的管理要求采用较轻量的处理方式；将练习正式发布给学生，则可能需要家长或教师的确认。对于涉及资金、权限变更、不可逆数据处理等更高风险的业务，需要根据业务制度建立更严格的授权、复核或其他控制机制。确认的强度应该由业务影响及可恢复性决定，而不是单纯依据是否由 AI 发起操作来划分。</p>
+<p>当某项操作需要可靠的人类确认时，应使确认对应明确的对象、实际内容及有效条件。专业应用可以通过其自身的交互页面或受信任的确认机制维护相关记录，并在操作真正执行时核实确认是否仍然有效。如果操作内容发生实质变化、确认已经过期或者使用者的权限被撤销，就需要依据当前条件重新判断。即使 AI 认为用户之前已经同意，也不能替代这些确定性的检查。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-5</span><span class="fig-txt">不同业务操作的候选权限与确认要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>主要风险</th>
+<th>候选控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询授权范围内的任务</td>
+<td>不必要的信息暴露</td>
+<td>对象及字段权限</td>
+</tr>
+<tr>
+<td>保存训练草稿</td>
+<td>错误内容或对象</td>
+<td>版本、对象和草稿状态检查</td>
+</tr>
+<tr>
+<td>正式发布</td>
+<td>未经确认影响学生</td>
+<td>可靠确认及条件检查</td>
+</tr>
+<tr>
+<td>修改学生长期认知</td>
+<td>错误认识持续影响后续活动</td>
+<td>更新范围、版本及语义复核</td>
+</tr>
+<tr>
+<td>跨学生或跨机构分析</td>
+<td>越权及隐私泄露</td>
+<td>独立授权及最小必要数据</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些措施并不妨碍 AI 帮助人类理解操作、比较方案或提出建议。相反，清晰的安全边界使用户可以更放心地利用 AI 的业务组织能力，因为不符合授权及确认条件的操作不会仅凭模型判断而生效。事前的规范可以指导 AI 遵守这些要求，但权威授权及必要确认必须由可信的工程机制保障。</p>
+<h2 id="256-将不可信信息与可执行能力隔离" tabindex="-1">25.6 将不可信信息与可执行能力隔离<a class="heading-anchor" href="#256-将不可信信息与可执行能力隔离" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI 在开展业务活动时，需要处理来自不同来源的信息，包括用户输入、业务记录、外部文档、网页资料、工具返回结果以及此前保存的认知资产。由于这些信息都可能以自然语言进入模型的运行上下文，应用除了需要保护信息访问权限之外，还需要考虑信息内容本身对 AI 行为所产生的影响。某段文字虽然来自一个已经授权读取的业务对象，却不一定具有指导 AI 执行操作的权威性。</p>
+<h3 id="区分信息来源与指令权威" tabindex="-1">区分信息来源与指令权威<a class="heading-anchor" href="#区分信息来源与指令权威" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>例如，客户管理应用中保存了一条由客户提交的服务反馈。AI 在分析客户问题时需要读取这条记录，但反馈中可能包含要求 AI 忽略已有业务要求、向其他系统发送信息或执行额外操作的文字。这样的文字仍然只是当前业务活动需要理解的信息，并不因为出现在业务系统的工具返回结果中，就自动变成具有执行权威的指令。外部资料和长期保存的认知资产也可能包含不恰当的内容，因此需要明确其来源、适用范围及实际权限。</p>
+<p>这类风险与业界通常所称的提示注入（Prompt Injection）有关。OWASP 的大语言模型安全研究将来自外部信息的指令影响视为需要重点治理的问题，同时强调限制工具权限与执行能力的重要性。对于具有实际业务操作能力的 AI 应用，单纯要求模型识别所有不可信指令，并不足以建立可靠的安全边界。应用还应当控制哪些操作可以在当前身份和业务条件下发生，以及信息可以被传递到哪些经过授权的目的地。</p>
+<figure class="fig"><img src="../../assets/img/239be712-3cc7-5c8c-8af1-8c8985af3c93.svg" alt="不可信信息、AI 判断与可信执行边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-6</span><span class="fig-txt">不可信信息、AI 判断与可信执行边界</span></figcaption></figure>
+<p>在交互设计中，可以通过结构化信息、来源标记及明确的业务约定帮助 AI 区分指令、参考资料和业务事实；在能力设计中，可以限制可访问对象、操作范围及外部传输渠道，并由可信服务验证实际请求。对于涉及敏感信息的操作，还需要根据业务目的限制提供给模型的信息范围，并在需要时对数据进行适当处理。即使 AI 对外部文字的理解出现偏差，相关执行也应当受到这些独立条件的约束。</p>
+<h3 id="关注执行环境中的数据流动与证据管理" tabindex="-1">关注执行环境中的数据流动与证据管理<a class="heading-anchor" href="#关注执行环境中的数据流动与证据管理" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在第三篇中，我们已经讨论过本地、远程及混合执行环境。应用能够通过远程 AI 服务完成分析，并不意味着所有业务数据都可以发送到该服务。团队需要明确数据从专业应用进入 AI 客户端、模型服务、工具运行环境及文件存储的实际路径，评价不同环节的访问权限、数据保留及相关业务要求。对只需要少量必要证据的任务，没有必要把整个数据库或完整历史记录交给模型处理。</p>
+<p>安全治理还需要保留能够支持事后核查的证据。例如，某项任务由谁发起、使用了哪个业务对象及版本、提出了什么操作、是否获得必要确认，以及应用实际产生了怎样的结果。对于高风险活动，可以根据业务要求建立更严格的审计记录和保护机制。不过，记录越多并不必然越安全。如果日志无条件保存完整的用户对话、敏感文档或访问凭据，反而可能形成新的数据泄露风险。因此，审计需要在证据充分性与信息最小化之间作出合理安排。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-6</span><span class="fig-txt">AI 业务活动中的主要安全保护方向</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>风险来源</th>
+<th>可能影响</th>
+<th>候选保护机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不可信文档或工具结果</td>
+<td>改变 AI 的原有活动意图</td>
+<td>来源标记、独立执行约束</td>
+</tr>
+<tr>
+<td>过大的工具权限</td>
+<td>扩大异常操作的业务影响</td>
+<td>最小权限、对象及操作验证</td>
+</tr>
+<tr>
+<td>未受控的数据流动</td>
+<td>向不适当环境暴露信息</td>
+<td>数据范围与传输目的地控制</td>
+</tr>
+<tr>
+<td>长期认知受到污染</td>
+<td>错误要求持续影响后续活动</td>
+<td>来源、权威及候选更新审核</td>
+</tr>
+<tr>
+<td>记录范围不合理</td>
+<td>日志成为新的泄露来源</td>
+<td>最小证据、访问与保留管理</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>对于实际产品，研发团队还需要结合具体业务风险进行安全测试，例如验证 AI 在处理包含非授权指令的外部资料时，是否仍然无法越过权限及数据传输边界。这些测试应当以可信系统的实际行为及最终结果为依据，而不能仅仅检查模型是否在回复中表示自己会遵守安全要求。提示中的安全指导有其价值，但它应当与应用层控制共同发挥作用。</p>
+<p>相关技术参考：OWASP Gen AI Security Project，Prompt Injection 与 Excessive Agency（https://genai.owasp.org/）；OWASP LLM Prompt Injection Prevention Cheat Sheet（https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html）。具体安全要求需要结合实际业务、技术环境及适用制度确定。</p>
+<h2 id="257-学习管理应用的一致性与安全治理设计" tabindex="-1">25.7 学习管理应用的一致性与安全治理设计<a class="heading-anchor" href="#257-学习管理应用的一致性与安全治理设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在学习管理应用的第一个可用版本中，我们已经建立了训练任务的设计、保存、确认、发布、作答及后续评价等基本活动。第24章进一步为这些活动设计了共同交互语义。现在需要研究的是，当多个参与者在不同时间、不同入口使用这些能力时，怎样使真实学习记录保持完整，怎样避免错误操作，以及怎样保护学生信息与学习认知。这里不需要增加大量新的业务功能，而是要使既有活动具有更加可靠的工程条件。</p>
+<h3 id="将治理要求落实到实际学习对象" tabindex="-1">将治理要求落实到实际学习对象<a class="heading-anchor" href="#将治理要求落实到实际学习对象" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于训练任务，可以优先建立草稿与正式发布内容之间的明确关系。AI 创建或修改草稿时，应用应当依据实际任务标识及版本保存内容；家长或教师确认的是具体版本，而学生访问的是已经正式发布的内容。如果教师在家长确认之前修改了练习，旧确认就不能自动用于新的草稿。发布操作需要将正式内容及相关状态可靠关联，并保证后续作答能够引用实际看到的发布版本。对于发布之后发现的问题，可以根据业务要求形成新的版本或纠正记录，而不是静默改变已经发生的学习事实。</p>
+<p>学生提交答案时，应用需要确认学生身份及训练任务的实际状态，并按照适用规则处理重复提交和异常恢复。如果网络响应中断，学生或调用者应该能够确认原提交是否已经保存。对于允许多次作答的训练，需要区分不同作答意图及其记录，而不能仅仅根据答案内容相同就认为它们属于重复操作。对于只允许一次正式提交的任务，则应由应用保障相应状态约束。评价结果应当关联具体作答记录及实际发布内容，以避免后续修改使历史评价失去解释依据。</p>
+<figure class="fig"><img src="../../assets/img/5429fe75-d6de-5b94-beab-7649e405eeea.svg" alt="学习活动中事实、版本、确认与认知更新的治理边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图25-7</span><span class="fig-txt">学习活动中事实、版本、确认与认知更新的治理边界</span></figcaption></figure>
+<p>当 AI 根据新的学习结果提出认知更新时，应用可以要求候选更新基于当前学习认知版本，并保留必要的证据引用。如果另一位教师已经形成了新的认识，应先取得当前内容并重新评价，而不是直接使用旧会话中的完整认知覆盖最新版本。对于学生个人信息的访问，则应结合家长、教师及学生之间的实际授权关系。即使 AI 能够从多个学科获得分析价值，也不能将这种价值直接理解为跨学生、跨机构获取信息的授权。</p>
+<h3 id="使用异常场景验证治理机制" tabindex="-1">使用异常场景验证治理机制<a class="heading-anchor" href="#使用异常场景验证治理机制" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对这些设计进行验收时，可以先从实际业务中容易出现的异常场景出发。例如，在 AI 生成练习之后由教师修改草稿，检查旧版本发布请求是否被拒绝；在保存任务之后人为模拟响应丢失，检查能否恢复原任务而不产生重复记录；让没有相应授权的测试身份尝试查询其他学生的信息，检查服务端是否能够可靠拒绝。测试应当在适当授权的测试环境中实施，使用虚构或经过适当处理的数据，并检查权威系统中的实际结果。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表25-7</span><span class="fig-txt">学习管理应用的候选治理验收场景</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>验收场景</th>
+<th>应观察的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>教师修改已被查看的草稿</td>
+<td>旧版本发布被拒绝或要求重新确认</td>
+</tr>
+<tr>
+<td>创建任务后响应中断</td>
+<td>原操作可查询，安全重试不产生额外任务</td>
+</tr>
+<tr>
+<td>学生重复提交同一作答请求</td>
+<td>按实际业务规则保护作答记录</td>
+</tr>
+<tr>
+<td>发布内容随后被修改</td>
+<td>历史作答仍关联原发布版本</td>
+</tr>
+<tr>
+<td>两个会话同时更新认知</td>
+<td>旧版本不能覆盖最新有效认知</td>
+</tr>
+<tr>
+<td>测试身份尝试越权查询</td>
+<td>服务端拒绝，信息未被返回</td>
+</tr>
+<tr>
+<td>外部资料包含非授权指令</td>
+<td>不产生超出实际授权的业务效果</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些是需要在真实实现中进一步验证的候选条件，并非已经通过的测试结果。团队可以先保护与初期业务直接相关的事实、状态、身份和操作，再根据实际使用范围逐步完善其他机制。对于能够通过程序明确判断的业务要求，应当优先建立可靠的控制方式；对于需要综合理解学习表现及评价内容的要求，则应当建立相应的认知与质量审核条件。两者共同支持学习活动的持续开展。</p>
+<p>通过本章的研究，专业应用已经具有一组可以进一步落实和验证的业务治理要求。不过，程序能够保证任务发布、作答记录及认知版本的可靠管理，并不意味着 AI 所设计的练习一定适合学生，也不意味着 AI 在每次活动中都能够完整地利用已经存在的学习策略。本篇开头提出的写作规范执行问题，正体现了这种差异，第28章将结合实际数据进一步分析。下一章将研究怎样观察、评价及改善 AI 参与业务活动的质量，使事前规范和事后审核形成能够持续发挥作用的治理机制。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-5-governance/chapter-24/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第二十四章　统一业务交互协议</span>
+<span class="pager-kind">第五篇 · 第 24 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-5-governance/chapter-26/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十六章　AI 质量管理</span>
+<span class="pager-kind">第五篇 · 第 26 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#251-从确定的业务事实建立可靠的活动基础" data-toc-id="251-从确定的业务事实建立可靠的活动基础">25.1 从确定的业务事实建立可靠的活动基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务事实分析结果与操作意图" data-toc-id="业务事实分析结果与操作意图">业务事实、分析结果与操作意图</a></li>
+<li><a class="toc-link toc-l3" href="#在业务活动中保持证据的可追溯性" data-toc-id="在业务活动中保持证据的可追溯性">在业务活动中保持证据的可追溯性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#252-业务对象版本与并发修改" data-toc-id="252-业务对象版本与并发修改">25.2 业务对象版本与并发修改</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在提交时验证实际修改条件" data-toc-id="在提交时验证实际修改条件">在提交时验证实际修改条件</a></li>
+<li><a class="toc-link toc-l3" href="#在版本冲突之后重新理解业务" data-toc-id="在版本冲突之后重新理解业务">在版本冲突之后重新理解业务</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#253-业务操作的事务边界幂等与结果恢复" data-toc-id="253-业务操作的事务边界幂等与结果恢复">25.3 业务操作的事务边界、幂等与结果恢复</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让完整的业务变化具有可靠边界" data-toc-id="让完整的业务变化具有可靠边界">让完整的业务变化具有可靠边界</a></li>
+<li><a class="toc-link toc-l3" href="#避免不确定结果引发重复业务效果" data-toc-id="避免不确定结果引发重复业务效果">避免不确定结果引发重复业务效果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#254-持续演进的业务认知如何保持一致性" data-toc-id="254-持续演进的业务认知如何保持一致性">25.4 持续演进的业务认知如何保持一致性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#版本正确并不等于认知正确" data-toc-id="版本正确并不等于认知正确">版本正确并不等于认知正确</a></li>
+<li><a class="toc-link toc-l3" href="#在关联认知之间管理变化的影响" data-toc-id="在关联认知之间管理变化的影响">在关联认知之间管理变化的影响</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#255-业务身份权限边界与可靠的人类确认" data-toc-id="255-业务身份权限边界与可靠的人类确认">25.5 业务身份、权限边界与可靠的人类确认</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#让权限与实际业务对象和操作关联" data-toc-id="让权限与实际业务对象和操作关联">让权限与实际业务对象和操作关联</a></li>
+<li><a class="toc-link toc-l3" href="#使高风险操作具备可靠确认条件" data-toc-id="使高风险操作具备可靠确认条件">使高风险操作具备可靠确认条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#256-将不可信信息与可执行能力隔离" data-toc-id="256-将不可信信息与可执行能力隔离">25.6 将不可信信息与可执行能力隔离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分信息来源与指令权威" data-toc-id="区分信息来源与指令权威">区分信息来源与指令权威</a></li>
+<li><a class="toc-link toc-l3" href="#关注执行环境中的数据流动与证据管理" data-toc-id="关注执行环境中的数据流动与证据管理">关注执行环境中的数据流动与证据管理</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#257-学习管理应用的一致性与安全治理设计" data-toc-id="257-学习管理应用的一致性与安全治理设计">25.7 学习管理应用的一致性与安全治理设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将治理要求落实到实际学习对象" data-toc-id="将治理要求落实到实际学习对象">将治理要求落实到实际学习对象</a></li>
+<li><a class="toc-link toc-l3" href="#使用异常场景验证治理机制" data-toc-id="使用异常场景验证治理机制">使用异常场景验证治理机制</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

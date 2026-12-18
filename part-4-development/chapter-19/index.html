@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十九章　架构决策 · AI Native 应用开发框架</title>
+<meta name="description" content="需求探索能够帮助研发人员认识用户希望完成的业务活动，并初步识别软件需要提供的能力。然而，同一组业务需求可以通过多种技术架构得到满足，而不同的选择可能给研发成本、使用体验、安全边界及…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十九章　架构决策 · AI Native 应用开发框架">
+<meta property="og:description" content="需求探索能够帮助研发人员认识用户希望完成的业务活动，并初步识别软件需要提供的能力。然而，同一组业务需求可以通过多种技术架构得到满足，而不同的选择可能给研发成本、使用体验、安全边界及…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a><span class="crumb-sep">/</span><span>第 19 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十九章　架构决策</h1>
+        
+        <p class="doc-meta">约 10,127 字 · 阅读约 24 分钟 · 6 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#191-从参考架构走向实际应用设计" data-toc-id="191-从参考架构走向实际应用设计">19.1 从参考架构走向实际应用设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#先确定责任再选择组件" data-toc-id="先确定责任再选择组件">先确定责任，再选择组件</a></li>
+<li><a class="toc-link toc-l3" href="#通过业务场景检验架构的完整性" data-toc-id="通过业务场景检验架构的完整性">通过业务场景检验架构的完整性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#192-确定应用的业务边界" data-toc-id="192-确定应用的业务边界">19.2 确定应用的业务边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务对象的责任识别边界" data-toc-id="从业务对象的责任识别边界">从业务对象的责任识别边界</a></li>
+<li><a class="toc-link toc-l3" href="#跨应用协作中的操作责任" data-toc-id="跨应用协作中的操作责任">跨应用协作中的操作责任</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#193-决定哪些能力需要自主建设" data-toc-id="193-决定哪些能力需要自主建设">19.3 决定哪些能力需要自主建设</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将建设决策与实际需求建立联系" data-toc-id="将建设决策与实际需求建立联系">将建设决策与实际需求建立联系</a></li>
+<li><a class="toc-link toc-l3" href="#允许不同职责具有不同的获得方式" data-toc-id="允许不同职责具有不同的获得方式">允许不同职责具有不同的获得方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#194-根据业务活动确定-ai-集成形态" data-toc-id="194-根据业务活动确定-ai-集成形态">19.4 根据业务活动确定 AI 集成形态</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据资源和任务特点选择执行位置" data-toc-id="根据资源和任务特点选择执行位置">根据资源和任务特点选择执行位置</a></li>
+<li><a class="toc-link toc-l3" href="#将任务完成能力与工具访问能力分开评价" data-toc-id="将任务完成能力与工具访问能力分开评价">将任务完成能力与工具访问能力分开评价</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#195-为架构演进保留合理的空间" data-toc-id="195-为架构演进保留合理的空间">19.5 为架构演进保留合理的空间</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从可逆性可观测性及演进性评价架构选择" data-toc-id="从可逆性可观测性及演进性评价架构选择">从可逆性、可观测性及演进性评价架构选择</a></li>
+<li><a class="toc-link toc-l3" href="#以实际变化决定架构建设时机" data-toc-id="以实际变化决定架构建设时机">以实际变化决定架构建设时机</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#196-学习管理应用的架构设计" data-toc-id="196-学习管理应用的架构设计">19.6 学习管理应用的架构设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#首先建立能够独立运行的学习业务基础" data-toc-id="首先建立能够独立运行的学习业务基础">首先建立能够独立运行的学习业务基础</a></li>
+<li><a class="toc-link toc-l3" href="#通过一项完整业务活动检验设计" data-toc-id="通过一项完整业务活动检验设计">通过一项完整业务活动检验设计</a></li>
+<li><a class="toc-link toc-l3" href="#记录初始选择的验证条件" data-toc-id="记录初始选择的验证条件">记录初始选择的验证条件</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>需求探索能够帮助研发人员认识用户希望完成的业务活动，并初步识别软件需要提供的能力。然而，同一组业务需求可以通过多种技术架构得到满足，而不同的选择可能给研发成本、使用体验、安全边界及未来演进带来相当大的影响。架构设计的重要职责，就是在这些候选方式之间建立合理的判断依据。对于 AI Native 应用，我们不仅需要研究软件内部如何组织，还需要考虑如何利用已有的 AI 模型、执行环境及其他软件所提供的能力。</p>
+<p>第十七章建立的统一参考架构，为研究这些问题提供了共同的视角。本章将在此基础上，从实际需求出发，讨论如何确定业务责任、划分建设范围、选择 AI 集成方式，并分析不同架构选择所带来的成本及风险。我们希望得到的不是一套能够直接应用于所有项目的技术选型，而是一种能够帮助研发人员理解自己为什么采用某种架构，以及在什么条件下需要重新作出选择的设计方法。</p>
+<h2 id="191-从参考架构走向实际应用设计" tabindex="-1">19.1 从参考架构走向实际应用设计<a class="heading-anchor" href="#191-从参考架构走向实际应用设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>统一参考架构描述了 AI Native 应用中若干具有不同职责的组成部分。对于已经明确业务需求的项目，研发人员可以利用它检查实际建设方案是否考虑了必要的业务能力、信息管理、AI 执行及用户交互等问题。但在将这些逻辑职责转化为软件结构时，首先需要避免一个常见的误解：架构图中的每一个组成部分，并不一定对应一个需要单独开发、运行和维护的软件组件。逻辑职责的划分，主要用于帮助我们认识设计问题及其相互关系。</p>
+<p>假设我们正在建设一个供少量家庭使用的学习管理应用，业务需求主要包括管理学习任务、保存答题记录，以及让家长借助 AI 开展学习分析。在这种条件下，研发人员可以通过一个业务程序管理学习数据、学习认知及训练策略，并提供专业学习界面和相应的业务接口。家长使用已经具备工具调用能力的外部 AI 产品开展学习管理活动，应用本身就不一定需要独立实现模型调用和任务组织机制。这种相对简单的架构，同样可以承担统一参考架构中所描述的各项职责。</p>
+<figure class="fig"><img src="../../assets/img/fc8338df-041d-4109-abbb-090a47926f3c.svg" alt="从逻辑参考架构映射到应用实现" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-1</span><span class="fig-txt">从逻辑参考架构映射到应用实现</span></figcaption></figure>
+<h3 id="先确定责任再选择组件" tabindex="-1">先确定责任，再选择组件<a class="heading-anchor" href="#先确定责任再选择组件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>研发团队可以从第十八章得到的业务活动清单出发，选择一项具有代表性的工作，研究它在候选架构中如何得到完成。例如，家长希望根据学生近期表现安排一次新的数学练习，我们首先需要明确谁负责保存真实的学习记录，AI 如何获得必要的信息，训练策略从哪里获取，以及讨论结果如何变成实际学习任务。对于这些活动中的每一项职责，还应当明确目前由哪个系统承担，是否需要新增软件能力，以及怎样确认它已经得到可靠执行。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-1</span><span class="fig-txt">参考架构的候选实现决策</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>逻辑组成</th>
+<th>需要研究的设计问题</th>
+<th>学习管理案例的候选选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application Foundation</td>
+<td>哪些业务事实及操作必须可靠管理</td>
+<td>学习任务及答题管理服务</td>
+</tr>
+<tr>
+<td>Business Context</td>
+<td>哪些认识需要跨业务活动继承</td>
+<td>按学生和学科管理学习认知</td>
+</tr>
+<tr>
+<td>Business Policy</td>
+<td>哪些策略需要表达、更新及执行</td>
+<td>可复用训练要求与确定性约束</td>
+</tr>
+<tr>
+<td>Business Capability Interface</td>
+<td>AI 如何取得信息并完成业务操作</td>
+<td>面向学习业务的能力接口</td>
+</tr>
+<tr>
+<td>AI Model</td>
+<td>哪些理解、推理及生成能力是必要的</td>
+<td>根据实际训练任务评价已有模型</td>
+</tr>
+<tr>
+<td>AI Harness</td>
+<td>如何支持任务组织及工具调用</td>
+<td>优先评估成熟的外部执行环境</td>
+</tr>
+<tr>
+<td>User Interaction</td>
+<td>各类用户怎样开展实际工作</td>
+<td>专业答题界面与家长 AI 交互</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>完成逻辑职责分析后，才有必要进一步研究软件组件的组织方式。一个具体程序可以承担多个职责，同一项逻辑职责也可能由多个已有服务共同完成。例如，训练策略可以保存在业务应用内部，认知管理也可以由同一个数据库提供支持，但它们在业务语义及修改权限上仍然存在差异。只有当管理规模、访问方式或安全要求出现明显变化时，才需要进一步研究是否应该建立独立组件。这样可以使软件结构与实际需要保持联系，避免为了表达架构中的概念而引入额外的部署及集成成本。</p>
+<h3 id="通过业务场景检验架构的完整性" tabindex="-1">通过业务场景检验架构的完整性<a class="heading-anchor" href="#通过业务场景检验架构的完整性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>架构的合理性不能仅通过检查每项职责是否已经分配给某个组件来判断。研发人员还需要沿着典型业务活动，研究各项能力之间能否形成完整的协作关系。例如，当 AI 根据学习资料生成一份练习并建议发布时，业务系统是否能够建立草稿、向家长展示实际内容、在确认之后发布正确的版本，并让学生获得这一任务？如果外部 AI 环境只支持生成文本，却没有可靠的业务操作能力，那么即使架构图中已经出现了 AI Harness 和学习管理服务，实际业务活动仍然存在能力缺口。</p>
+<p>同样需要考虑非正常情况。假如 AI 生成的参考答案存在错误，或者发布任务时外部连接发生中断，谁负责判断实际状态，是否允许重新执行，以及用户通过什么方式了解结果，都需要在设计阶段得到适当考虑。架构图可以帮助研发人员理解组件之间的主要关系，而对具体业务场景的推演，则能够揭示接口、状态及责任关系中尚未解决的问题。对于涉及权限及重要业务结果的场景，这些问题不能只依靠未来运行期间 AI 的自主判断来解决。</p>
+<p>对于已经拥有成熟业务系统的企业，设计过程还应当从现有能力开始。研发团队可以先建立一份当前架构与参考架构之间的职责对照，识别哪些能力已经具备、哪些需要适配、哪些确实需要新建。一个传统应用即使没有使用 Business Context 等术语，也可能已经拥有保存业务判断及工作经验的机制。了解这些机制的实际行为，比按照新概念重新划分软件更加重要。在此基础上，团队可以形成能够支持真实业务活动的候选架构，再通过后续实验逐步验证其中尚不确定的部分。</p>
+<h2 id="192-确定应用的业务边界" tabindex="-1">19.2 确定应用的业务边界<a class="heading-anchor" href="#192-确定应用的业务边界" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI 可以在获得授权的情况下组织多个应用的能力，这使业务活动的范围不再必然受某一个软件的功能边界限制。以企业客户服务活动为例，客户信息可能由 CRM 管理，订单及履约状态由经营系统管理，服务工单则由专门的售后应用负责。过去，建设综合服务分析功能可能需要将这些数据集中起来，再预先设计查询及处理流程；现在，AI 可以根据具体客户的问题，按需利用多个系统提供的信息，从而形成更具灵活性的业务处理方式。</p>
+<p>但不同应用之间的协作范围扩大，并不意味着各自的业务责任也应该随之扩大。无论 AI 如何组织客户分析，订单是否已经支付、服务问题是否已经解决，以及某项承诺是否经过授权，都需要由具有相应业务责任的软件或人员确认。如果多个系统都能够独立修改同一项业务事实，而没有明确的一致性机制，系统之间就可能出现相互矛盾的记录。因此，业务边界的设计应当首先研究事实和操作由谁负责，而不是仅仅按照用户需要开展的完整工作划分应用范围。</p>
+<figure class="fig"><img src="../../assets/img/130d10fc-a9be-4323-a1c7-b0af9f9dae61.svg" alt="跨应用业务活动与独立业务边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-2</span><span class="fig-txt">跨应用业务活动与独立业务边界</span></figcaption></figure>
+<h3 id="从业务对象的责任识别边界" tabindex="-1">从业务对象的责任识别边界<a class="heading-anchor" href="#从业务对象的责任识别边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设需要建设一个面向客户服务人员的分析应用。研发团队可以先列出它需要使用的主要业务对象，研究这些对象由哪个系统创建、哪些系统可以读取、什么操作能够改变其状态，以及状态发生变化时应该以哪个系统的记录为准。如果企业已经具有可靠的客户档案管理能力，新应用就可以通过客户标识及授权接口获得所需信息，而没有必要再次建设完整的客户档案管理功能。对于需要长期保存的分析结果，则应明确它究竟是业务认知、服务计划还是已经执行的业务事实。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-2</span><span class="fig-txt">应用业务边界的分析维度</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分析维度</th>
+<th>需要明确的内容</th>
+<th>跨系统客户服务示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务对象</td>
+<td>应用需要管理或引用哪些对象</td>
+<td>客户、订单、工单及跟进任务</td>
+</tr>
+<tr>
+<td>数据责任</td>
+<td>哪些事实由哪个系统确认</td>
+<td>订单系统确认订单状态</td>
+</tr>
+<tr>
+<td>业务操作</td>
+<td>哪个系统负责实施状态变更</td>
+<td>服务系统创建及完成跟进任务</td>
+</tr>
+<tr>
+<td>外部能力</td>
+<td>如何获得其他应用的能力</td>
+<td>授权查询订单及客户资料</td>
+</tr>
+<tr>
+<td>安全边界</td>
+<td>谁可以访问和操作相应对象</td>
+<td>按实际用户、对象和用途授权</td>
+</tr>
+<tr>
+<td>认知责任</td>
+<td>新形成的判断在哪里管理</td>
+<td>客户服务认知的责任范围</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在具体设计时，研发人员还需要考虑不同系统中的业务对象是否具有可靠的对应关系。两个系统可能采用不同的客户标识，也可能因为组织调整而对客户归属具有不同定义。如果 AI 根据客户名称直接关联订单及工单，就可能将不同客户的信息错误地组合起来。对此，可以利用经过确认的业务标识映射或由相关系统提供可靠的关联能力；对于尚未建立明确关联的对象，则应当允许系统返回候选项，并在获得确认之后继续处理。自然语言理解可以帮助发现可能的联系，却不能代替关键业务对象之间的确定性关联。</p>
+<h3 id="跨应用协作中的操作责任" tabindex="-1">跨应用协作中的操作责任<a class="heading-anchor" href="#跨应用协作中的操作责任" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当一项业务活动涉及多个系统的状态变更时，应用边界还会影响异常处理方式。假设 AI 在客户服务系统中创建跟进任务之后，需要在另一个系统中记录相关服务安排，而第二项操作由于连接异常未能确认结果。如果两个系统没有共同事务机制，就不能假定第一项操作会随第二项操作失败而自动撤销。研发团队需要明确已经完成的操作、尚未完成或状态未知的部分，以及后续是否需要查询、补偿或人工处理。AI 可以参与组织这些活动，但业务操作的实际状态仍然需要从相应系统中获得。</p>
+<p>对于来自多个应用的认知，管理边界也需要单独设计。综合客户沟通、订单及服务记录形成的客户风险判断，可以保存在负责客户服务活动的认知范围内，并保留相关证据引用。如果其中某项认识对订单管理具有价值，可以在满足权限及确认条件后进行反馈，而不必将整个分析结果分别写回每个系统。这样既保留了跨应用认知形成的价值，又避免业务认知因为重复保存而产生不同版本及责任不清的问题。</p>
+<p>实际设计的结果，可以表现为一份简洁的业务责任及依赖关系说明，明确本应用拥有的业务对象、外部信息来源、可实施的操作、认知管理范围及主要安全边界。它比单纯列出需要连接哪些系统更有价值，因为后者只能说明技术连接关系，而无法解释发生数据冲突、操作失败或权限变化时应该由谁处理。只有在这些业务责任得到合理划分之后，我们才有可能进一步判断哪些软件能力需要自主建设，哪些可以通过现有系统可靠地获得。</p>
+<h2 id="193-决定哪些能力需要自主建设" tabindex="-1">19.3 决定哪些能力需要自主建设<a class="heading-anchor" href="#193-决定哪些能力需要自主建设" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI Native 应用的建设通常涉及业务基础、认知管理、模型服务、任务执行及交互等不同方面。对于一个具体项目而言，这些能力不一定都需要由研发团队自己提供。尤其是模型服务及一般性的 AI 执行能力，已经有多种可以利用的技术资源。研发人员需要结合业务需求研究怎样获得这些能力，并评价不同选择所带来的长期影响。自主建设能够提供更大的控制空间，但同时意味着承担相应的开发、维护、质量和安全责任。</p>
+<p>在学习管理应用的案例中，学习任务、作答记录及评价结果构成了应用的业务基础。如果研发团队对这些信息的管理缺乏足够控制，就很难保证学习活动的连续性及实际结果的可靠性，因此需要确保这些职责具有明确的承担者。至于自然语言交互、模型调用以及一般性的工具执行机制，则可以先评价已有 AI 环境是否能够满足业务活动的需要。对于一个规模较小的初始项目，这种选择有机会将更多研发资源用于学习业务本身，而不是重新建设通用 AI 技术组件。</p>
+<h3 id="将建设决策与实际需求建立联系" tabindex="-1">将建设决策与实际需求建立联系<a class="heading-anchor" href="#将建设决策与实际需求建立联系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在比较自主建设与外部复用时，研发人员不应只考虑某项技术在当前条件下能否使用，还应当研究它是否能够持续满足重要业务需求。例如，某个外部 AI 环境虽然可以完成学习分析并调用任务管理接口，但如果无法满足企业对数据处理位置或用户权限的要求，就可能不适合特定业务场景。反过来，自主建设一套 AI Harness 虽然能够拥有更多控制权，却需要投入相当多资源解决工具调用、上下文管理、异常处理及持续维护等问题。在现有能力能够满足要求时，这些建设工作未必能够带来与投入相称的业务价值。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-3</span><span class="fig-txt">应用能力的候选建设方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>初始候选方式</th>
+<th>主要决策依据</th>
+<th>重新评价的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学习任务管理</td>
+<td>自主建设或复用已有业务服务</td>
+<td>业务责任与状态可靠性</td>
+<td>原有服务不能支持所需操作</td>
+</tr>
+<tr>
+<td>学习认知管理</td>
+<td>应用内部实现或集成</td>
+<td>使用范围、访问权及生命周期</td>
+<td>多应用共享或治理要求增加</td>
+</tr>
+<tr>
+<td>AI Model</td>
+<td>利用已有模型服务</td>
+<td>任务质量、成本及数据要求</td>
+<td>任务表现或部署条件变化</td>
+</tr>
+<tr>
+<td>AI Harness</td>
+<td>复用或按需扩展</td>
+<td>工具能力、执行连续性</td>
+<td>存在无法解决的任务组织缺口</td>
+</tr>
+<tr>
+<td>AI Client</td>
+<td>利用已有客户端或集成</td>
+<td>用户习惯及交互成本</td>
+<td>专业界面协作明显不足</td>
+</tr>
+<tr>
+<td>高级自动化流程</td>
+<td>验证后再建设</td>
+<td>实际频率及业务收益</td>
+<td>处理方式已经相对稳定</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>架构成本也应当从实际业务活动的角度进行评价。一个外部执行环境可能具有较低的初始建设成本，但如果每次业务活动需要花费大量时间传递信息、修订结果及人工完成操作，那么它的长期使用成本可能较高。自主建设同样不能仅依据模型调用费用进行估算，还需要考虑开发维护、运行资源、权限管理、故障处理及人工审核等投入。对于频繁开展的业务活动，应当尽量采用实际任务样本进行比较，而不是只根据单次工具调用费用或者产品订阅价格作出选择。</p>
+<h3 id="允许不同职责具有不同的获得方式" tabindex="-1">允许不同职责具有不同的获得方式<a class="heading-anchor" href="#允许不同职责具有不同的获得方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>有些建设决策可以进一步细化。例如，研发团队没有必要在选择复用某个 AI Client 时，同时接受该产品所提供的所有资源管理方式。如果产品支持通过标准接口访问外部能力，而且相应的权限及执行要求能够得到满足，应用可以使用自己管理的业务数据及工作环境。类似地，已有 AI Harness 不具备某项专业文件处理能力，也不一定意味着需要替换整个 Harness，团队可以先研究是否能够通过外部工具弥补这项能力缺口。</p>
+<figure class="fig"><img src="../../assets/img/bb1034bc-fa12-41cf-866c-781f5da3c478.svg" alt="根据实际业务价值决定能力建设方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-3</span><span class="fig-txt">根据实际业务价值决定能力建设方式</span></figcaption></figure>
+<p>这种选择方式也使我们能够更准确地评价技术依赖。对于一个业务应用而言，真正需要保持稳定的可能是业务对象、操作契约以及已经积累的认知，而不是某个特定的 AI 产品。如果这些信息的管理方式已经与执行环境适当分离，未来就有机会根据新的技术条件更换模型或调整 Harness。但这种演进并非没有成本，工具描述、授权机制、会话组织方式及模型的实际表现仍然可能受到不同宿主的影响，因此需要通过实际验证，而不能仅凭协议兼容性判断替换一定可行。</p>
+<p>在确定第一阶段建设范围时，研发团队可以优先落实那些已经明确的核心业务能力，同时为技术条件尚不确定的部分安排轻量验证。对于已经具备成熟实现的通用能力，应当先研究复用所能达到的实际效果；对于无法满足业务要求的部分，再决定是通过扩展、适配还是自主建设解决。对于暂时没有明显价值的功能，则可以推迟建设，并记录重新评价的条件。这样形成的架构决策，不仅能够解释当前选择，还能够帮助团队在条件发生变化时判断哪些投入值得增加。</p>
+<h2 id="194-根据业务活动确定-ai-集成形态" tabindex="-1">19.4 根据业务活动确定 AI 集成形态<a class="heading-anchor" href="#194-根据业务活动确定-ai-集成形态" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>第十四章及第十五章分别研究了 AI Client 的应用集成方式和 AI 执行环境的部署架构。在实际应用设计中，这两个方面需要从用户开展业务活动的方式以及活动所依赖的资源出发进行分析。一个需要频繁查看和编辑业务对象的用户，可能更适合在专业界面中获得 AI 帮助；一个需要同时利用多个应用开展综合分析的用户，则可能更愿意在通用 AI Client 中组织工作。即使是同一个应用，也可以同时支持这两种方式。</p>
+<p>在学习管理应用中，学生的主要业务活动是阅读题目、完成练习及获得适当反馈。对于独立测试，软件甚至应该避免 AI 在未经安排的情况下提供解题提示。家长和教师的工作则具有不同特点，他们可能需要查阅多次学习记录、调整训练方法，并将讨论结果落实为新的学习任务。因此，可以首先保留面向学生的专业学习界面，并让家长及教师利用能够访问学习业务能力的外部 AI Client 开展工作。这种安排来自角色的实际职责，而不是对某种交互技术的偏好。</p>
+<figure class="fig"><img src="../../assets/img/b3e9f176-00e1-4abc-94e5-fdc7ba3b7c36.svg" alt="根据不同业务角色选择交互方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-4</span><span class="fig-txt">根据不同业务角色选择交互方式</span></figcaption></figure>
+<h3 id="根据资源和任务特点选择执行位置" tabindex="-1">根据资源和任务特点选择执行位置<a class="heading-anchor" href="#根据资源和任务特点选择执行位置" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>交互入口确定之后，还需要研究实际任务在哪里运行、使用哪些信息及程序，以及这些资源是否能够被合法、可靠地访问。例如，学习管理应用的分析活动主要通过业务接口取得数据，外部远程 AI 环境可能已经能够承担任务组织工作；但如果某项学习评测需要处理教师本地保存的材料或运行专业分析程序，就需要进一步考虑这些资源如何进入 AI 的工作范围。可以通过授权文件访问、专门的业务接口或受控执行环境提供资源，不必因为需要使用一个本地文件，就立即将整个 AI 执行体系迁移到本地。</p>
+<p>判断执行环境时尤其需要关注信息实际流经的位置。即使程序工具运行在用户自己的计算机上，如果相关业务内容还会发送给远程模型处理，也不能简单地认为全部数据都保留在本地。反过来，如果业务数据由远程系统提供，也不意味着模型一定需要获得全部原始信息。研发团队可以根据实际任务确定哪些字段必须提供、哪些计算可以在业务系统中完成，以及哪些信息只应当以经过授权的结果形式被利用。执行位置的选择应当与业务数据及权限要求共同进行评价。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-4</span><span class="fig-txt">AI 集成形态的设计依据</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>实际需要</th>
+<th>候选架构选择</th>
+<th>需要验证的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨应用分析与任务组织</td>
+<td>通用 AI Client 及能力接口</td>
+<td>能否准确选择并组合业务能力</td>
+</tr>
+<tr>
+<td>与专业业务界面紧密配合</td>
+<td>内嵌 AI Client 及交互上下文</td>
+<td>对象、版本和未保存编辑是否一致</td>
+</tr>
+<tr>
+<td>使用本地文件及程序</td>
+<td>本地或授权外部执行环境</td>
+<td>资源隔离、依赖及数据流向</td>
+</tr>
+<tr>
+<td>执行持续时间较长的任务</td>
+<td>具备任务状态和恢复能力的机制</td>
+<td>中断后如何确认、继续或取消任务</td>
+</tr>
+<tr>
+<td>统一管理企业 AI 能力</td>
+<td>共享执行服务及权限治理</td>
+<td>用户、任务和工作空间是否隔离</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="将任务完成能力与工具访问能力分开评价" tabindex="-1">将任务完成能力与工具访问能力分开评价<a class="heading-anchor" href="#将任务完成能力与工具访问能力分开评价" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一个 AI 环境能够调用业务接口，并不必然说明它能够可靠完成所有需要这些接口的任务。假设教师要求 AI 持续处理一批需要检查的练习，过程中可能遇到生成失败、答案错误或需要教师确认的情况。研发团队需要观察执行环境能否保存必要的任务状态、处理错误及等待人工反馈，而不只是确认模型能够调用某个工具。对于持续时间较短且可以随时由用户继续交互的工作，现有执行机制可能已经足够；对于需要脱离当前会话持续运行的任务，则可能需要额外的任务管理能力。</p>
+<p>在初期设计中，可以选取几类典型活动对候选环境进行实际验证。测试不仅需要覆盖正常路径，还要观察用户在操作过程中切换业务对象、外部接口返回失败以及会话中断等情况。例如，AI 已经根据某一份练习生成了发布建议，但此时教师修改了练习内容，系统就需要判断原来的建议及确认是否仍然适用。这样的验证可以帮助研发团队识别交互上下文、业务版本及任务恢复方面的实际需要，而不必一开始就采用更加复杂的执行架构。</p>
+<p>当使用者的工作方式逐渐稳定之后，团队可以依据真实反馈调整集成形态。如果外部 AI Client 已经能够支持主要业务活动，就可以继续保留这一方式；如果用户需要频繁切换界面、重复指定业务对象，或者无法方便地确认业务操作，则可以考虑增加内嵌交互及专业业务界面之间的联动。通过将这些变化建立在可观察的业务问题之上，研发团队能够使 AI 集成方式逐渐适应实际需求，同时减少对核心业务能力及数据管理机制的影响。</p>
+<h2 id="195-为架构演进保留合理的空间" tabindex="-1">19.5 为架构演进保留合理的空间<a class="heading-anchor" href="#195-为架构演进保留合理的空间" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>一个项目在开始建设时，通常无法充分认识未来可能出现的业务需要。即使研发团队已经开展了较为深入的需求探索，仍然难以判断用户会形成怎样的工作习惯，也很难提前确定未来的模型及执行技术能够提供什么能力。架构设计因此需要在支持当前业务目标的同时，为后续改变保留一定空间。但这种空间并不等同于预先实现各种技术抽象及可能使用的服务，因为过度设计同样会增加研发成本，并使尚未得到验证的假设成为难以改变的软件结构。</p>
+<p>例如，学习管理应用初期采用外部 AI Client，并将业务数据与认知保存在同一个应用中，是一种具有较低建设成本的候选方案。如果未来用户需要在专业界面中直接开展 AI 分析，或者多个应用开始共同使用学习认知，原有结构就可能需要调整。研发团队可以在最初建设时保持业务操作与交互机制之间相对清晰的职责关系，使业务能力不依赖某一个 AI Client 的内部会话状态；同时，使认知管理具有明确的读取、更新及授权方式，而不必立即将其部署为独立服务。</p>
+<figure class="fig"><img src="../../assets/img/ae40ce68-0de9-430e-b5a4-6e11c452e42f.svg" alt="从当前应用形态走向候选演进形态" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-5</span><span class="fig-txt">从当前应用形态走向候选演进形态</span></figcaption></figure>
+<h3 id="从可逆性可观测性及演进性评价架构选择" tabindex="-1">从可逆性、可观测性及演进性评价架构选择<a class="heading-anchor" href="#从可逆性可观测性及演进性评价架构选择" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于仍然存在较大不确定性的设计，研发人员可以进一步研究作出某项选择之后，如果实际效果不符合预期，是否能够以合理成本进行调整或退出。例如，试用一种新的模型服务时，如果学习任务及认知数据仍然由业务应用可靠管理，那么替换模型主要影响 AI 处理方式及接口适配。若这些重要业务信息只能从特定产品的会话历史中恢复，模型或宿主的变更就可能同时影响业务连续性。两种架构即使在当前能够提供相似体验，未来调整的代价也会有明显差异。</p>
+<p>可观测性关注的是研发团队能否理解设计投入实际使用之后产生的效果。假如用户认为 AI 生成学习计划的质量下降，团队需要能够区分问题来自历史信息不足、认知召回不准确、模型表现变化，还是任务执行过程中发生了异常。为此，可以保留必要的业务对象标识、认知及策略版本、关键操作结果和失败原因等信息。没有必要保存所有模型内部信息或完整交互记录，但如果完全无法确定一次业务活动使用了哪些依据，就很难通过实践反馈改善设计。</p>
+<p>演进性则关注当前的技术组织方式是否便于增加新的能力、改变已有实现及适应新的业务关系。研发团队可以围绕已经明确的变化方向保留适当边界，例如将业务操作语义与具体接口协议适当分离，以便未来增加新的访问方式。但如果为了支持尚未出现的所有可能变化，提前设计通用插件框架、复杂的服务发现及多种存储适配机制，也可能使初期软件变得过于复杂。演进性需要通过实际改变的成本进行评价，而不是简单地根据系统拥有多少扩展接口判断。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-5</span><span class="fig-txt">架构演进中的设计关注点</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>当前建设选择</th>
+<th>可以保留的演进空间</th>
+<th>应当观察的实际信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复用外部 AI Client</td>
+<td>后续嵌入专业业务界面</td>
+<td>界面切换及对象指定成本增加</td>
+</tr>
+<tr>
+<td>内部认知管理模块</td>
+<td>按需形成独立认知服务</td>
+<td>多应用复用、独立治理需求出现</td>
+</tr>
+<tr>
+<td>单一模型接入</td>
+<td>根据实际需求调整模型</td>
+<td>质量、运行成本或数据条件变化</td>
+</tr>
+<tr>
+<td>集中的业务应用</td>
+<td>按业务责任拆分服务</td>
+<td>独立维护、容量或隔离需求出现</td>
+</tr>
+<tr>
+<td>当前业务能力接口</td>
+<td>增加新的能力及访问方式</td>
+<td>真实任务反复出现能力缺口</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="以实际变化决定架构建设时机" tabindex="-1">以实际变化决定架构建设时机<a class="heading-anchor" href="#以实际变化决定架构建设时机" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在选择具有演进空间的架构时，应当优先保护那些一旦丢失便很难恢复的业务资产。例如，学生的实际答题记录、经过确认的学习认知、训练策略以及任务之间的关联，都可能在长期使用过程中不断积累价值。相对于某个特定的 AI 交互组件，这些资产的持续可用性往往更加重要。研发人员可以在较早阶段研究如何保存、迁移及恢复这些信息，并确认业务对象的标识和关系不会因为技术实现调整而失去原有含义。</p>
+<p>对于其他尚不确定的架构选择，可以建立相对轻量的决策记录，说明当前需要解决的问题、采用的实现、其他可选方案及重新评价条件。例如，在初期保留内部认知管理模块时，可以说明当前使用规模较小、尚无独立服务复用需求，因此暂不增加网络通信及部署复杂性。未来当多个业务应用出现真实的认知共享需要时，再根据实际授权边界及管理责任重新研究是否独立建设。这样的记录能够避免团队仅因为某种技术形式受到关注，就对当前仍然有效的架构进行没有充分依据的调整。</p>
+<p>通过这些设计方法，研发团队可以在较低的初始建设成本与未来变化的可接受成本之间寻求平衡。可逆性降低了错误选择的长期影响，可观测性使团队能够通过实际业务结果判断是否需要调整，演进性则使已经出现的需求有机会在已有基础上得到实现。三者不必以固定的技术机制体现，但应当成为架构决策中的重要考虑因素。这样，当应用在使用过程中逐渐发现新的业务需要时，团队便能够依据证据演进，而不是依靠对未来需求的提前猜测进行建设。</p>
+<h2 id="196-学习管理应用的架构设计" tabindex="-1">19.6 学习管理应用的架构设计<a class="heading-anchor" href="#196-学习管理应用的架构设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>根据第十八章的需求探索，我们已经初步明确学习管理应用需要支持的活动：取得真实学习信息、形成并继承对学生的认识、设计训练安排、管理实际学习任务，以及根据后续表现评价训练效果。现在可以将这些需要转化为具体的架构决策。为便于研究，我们假设第一阶段主要服务于少量家庭及教师，已经存在能够调用外部工具的 AI 环境，尚无统一企业 AI 平台和大规模并发处理要求。以下方案是基于这些条件形成的候选设计，并不代表已经完成系统实施。</p>
+<h3 id="首先建立能够独立运行的学习业务基础" tabindex="-1">首先建立能够独立运行的学习业务基础<a class="heading-anchor" href="#首先建立能够独立运行的学习业务基础" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>学习任务管理、练习内容管理、答题记录及评测结果需要由专业业务应用可靠实现。在没有 AI 参与的情况下，学生仍然应该能够查看已经发布的任务、提交答案，并获得由业务规则允许的反馈；家长也能够通过必要的界面查询任务和实际学习记录。这部分能力构成应用的稳定业务基础。即使 AI 环境暂时不可用，已经发布的学习任务及学生的正常学习活动也不应因此失去可靠支持。</p>
+<p>对于学习认知及训练策略，可以首先在同一个应用中建立相应的管理机制，保持它们与业务数据之间的语义区别，并通过明确的业务操作进行访问及更新。家长和教师使用外部 AI Client 开展学习分析时，AI 在授权范围内获得相关学习信息，根据实际情况选择训练方法，并通过业务能力接口创建练习草稿。程序负责保存真实任务及版本，经过适当确认之后再发布给学生。这样的设计使 AI 可以参与学习活动的组织，同时将重要业务状态交由专业应用管理。</p>
+<figure class="fig"><img src="../../assets/img/062db29f-606d-451e-b7e9-2ee9f8982ec7.svg" alt="学习管理应用的候选初始架构" loading="lazy" decoding="async"><figcaption><span class="fig-no">图19-6</span><span class="fig-txt">学习管理应用的候选初始架构</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表19-6</span><span class="fig-txt">学习管理应用的初始架构决策</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>架构职责</th>
+<th>初始建设选择</th>
+<th>设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application Foundation</td>
+<td>独立的学习业务基础</td>
+<td>保证业务事实、状态及日常学习活动</td>
+</tr>
+<tr>
+<td>Business Context</td>
+<td>在应用内管理学习认知</td>
+<td>支持跨活动继承，暂不引入独立服务</td>
+</tr>
+<tr>
+<td>Business Policy</td>
+<td>管理训练方法与评价要求</td>
+<td>保留可演进策略及确定性约束</td>
+</tr>
+<tr>
+<td>Business Capability Interface</td>
+<td>提供面向 AI 的学习业务能力</td>
+<td>支持授权信息获取及操作</td>
+</tr>
+<tr>
+<td>AI Model</td>
+<td>利用经过任务验证的已有模型</td>
+<td>降低初期研发投入</td>
+</tr>
+<tr>
+<td>AI Harness</td>
+<td>优先复用适合的外部执行环境</td>
+<td>先验证业务能力及任务组织效果</td>
+</tr>
+<tr>
+<td>User Interaction</td>
+<td>专业学习界面与外部 AI Client 配合</td>
+<td>适应学生与家长的不同活动</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="通过一项完整业务活动检验设计" tabindex="-1">通过一项完整业务活动检验设计<a class="heading-anchor" href="#通过一项完整业务活动检验设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长提出为学生安排下一次英语阅读练习。AI 首先确定学生及训练目标，读取适用的英语学习认知、近期练习结果和训练策略，并根据需要取得原始题目。如果已有证据不足以确定错误原因，可以向家长说明不确定性，并提出具有验证价值的训练安排，而不必立即形成确定的能力评价。经过讨论之后，AI 生成练习内容及参考答案，再通过业务接口创建草稿。家长或教师检查实际保存的内容，程序依据权限及对应版本完成发布。</p>
+<p>学生通过专业界面完成任务之后，系统保存实际作答及相应的评价结果。对于具有明确答案的题目，程序可以按已有规则计算结果；对于需要综合理解的作答，可以由 AI 或教师进行进一步评价，并记录评价依据。后续分析可以通过新的 AI 会话开展，但需要根据实际学习记录、此前的认识及相关策略重新建立工作基础，而不是依赖上一次会话恰好仍然可用。若新证据对已有认识构成有效补充，则可以通过独立的认知更新操作进行保存。</p>
+<p>这条业务活动链还可以用于验证异常场景。例如，创建草稿后外部连接中断，应用应当允许家长重新查询实际任务，而不是仅依据 AI 的文字说明判断是否需要再次创建；家长修改草稿后，旧版本的确认不能直接用于发布新版本；学生没有完成某项任务时，AI 不应将缺少答题记录误认为训练失败。这些情况能够帮助团队发现初始架构中需要明确的业务状态、接口契约及交互条件，并为后续工程设计提供具体依据。</p>
+<h3 id="记录初始选择的验证条件" tabindex="-1">记录初始选择的验证条件<a class="heading-anchor" href="#记录初始选择的验证条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这一阶段，团队可以将架构设计的验证目标设定为：在不预先建设专门学习分析功能的情况下，家长能否利用已有 AI 环境完成具有实际价值的学习管理活动；专业应用能否可靠保存其产生的业务结果；新的会话能否根据应用所保存的信息继续开展工作；以及关键操作是否始终受到适当权限和状态检查的控制。如果发现某项条件无法满足，应当先识别具体能力缺口，再决定是补充业务接口、改善数据及认知设计，还是需要调整 AI 执行环境。</p>
+<p>通过上述分析，我们已经为学习管理应用形成了一套相对具体的初始架构及其选择理由，同时保留了对后续集成及认知管理方式进行调整的空间。接下来需要解决的问题，是如何设计这些职责所涉及的实际信息。尤其是业务事实、认知作用域、持续演进的认识及训练策略之间的关系，将直接影响 AI 能否有效利用学习资料，以及应用在长期运行中能否维持可靠的认知基础。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-4-development/chapter-18/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十八章　AI 驱动的需求探索</span>
+<span class="pager-kind">第四篇 · 第 18 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-4-development/chapter-20/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十章　Data、Scope 与 Context 设计</span>
+<span class="pager-kind">第四篇 · 第 20 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#191-从参考架构走向实际应用设计" data-toc-id="191-从参考架构走向实际应用设计">19.1 从参考架构走向实际应用设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#先确定责任再选择组件" data-toc-id="先确定责任再选择组件">先确定责任，再选择组件</a></li>
+<li><a class="toc-link toc-l3" href="#通过业务场景检验架构的完整性" data-toc-id="通过业务场景检验架构的完整性">通过业务场景检验架构的完整性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#192-确定应用的业务边界" data-toc-id="192-确定应用的业务边界">19.2 确定应用的业务边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务对象的责任识别边界" data-toc-id="从业务对象的责任识别边界">从业务对象的责任识别边界</a></li>
+<li><a class="toc-link toc-l3" href="#跨应用协作中的操作责任" data-toc-id="跨应用协作中的操作责任">跨应用协作中的操作责任</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#193-决定哪些能力需要自主建设" data-toc-id="193-决定哪些能力需要自主建设">19.3 决定哪些能力需要自主建设</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将建设决策与实际需求建立联系" data-toc-id="将建设决策与实际需求建立联系">将建设决策与实际需求建立联系</a></li>
+<li><a class="toc-link toc-l3" href="#允许不同职责具有不同的获得方式" data-toc-id="允许不同职责具有不同的获得方式">允许不同职责具有不同的获得方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#194-根据业务活动确定-ai-集成形态" data-toc-id="194-根据业务活动确定-ai-集成形态">19.4 根据业务活动确定 AI 集成形态</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据资源和任务特点选择执行位置" data-toc-id="根据资源和任务特点选择执行位置">根据资源和任务特点选择执行位置</a></li>
+<li><a class="toc-link toc-l3" href="#将任务完成能力与工具访问能力分开评价" data-toc-id="将任务完成能力与工具访问能力分开评价">将任务完成能力与工具访问能力分开评价</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#195-为架构演进保留合理的空间" data-toc-id="195-为架构演进保留合理的空间">19.5 为架构演进保留合理的空间</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从可逆性可观测性及演进性评价架构选择" data-toc-id="从可逆性可观测性及演进性评价架构选择">从可逆性、可观测性及演进性评价架构选择</a></li>
+<li><a class="toc-link toc-l3" href="#以实际变化决定架构建设时机" data-toc-id="以实际变化决定架构建设时机">以实际变化决定架构建设时机</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#196-学习管理应用的架构设计" data-toc-id="196-学习管理应用的架构设计">19.6 学习管理应用的架构设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#首先建立能够独立运行的学习业务基础" data-toc-id="首先建立能够独立运行的学习业务基础">首先建立能够独立运行的学习业务基础</a></li>
+<li><a class="toc-link toc-l3" href="#通过一项完整业务活动检验设计" data-toc-id="通过一项完整业务活动检验设计">通过一项完整业务活动检验设计</a></li>
+<li><a class="toc-link toc-l3" href="#记录初始选择的验证条件" data-toc-id="记录初始选择的验证条件">记录初始选择的验证条件</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

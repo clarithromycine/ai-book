@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十五章　AI 执行环境的部署架构 · AI Native 应用开发框架</title>
+<meta name="description" content="在前面的章节中，我们主要从软件组成及职责划分的角度，研究了专业业务应用、业务能力接口、AI Harness、AI Model 及用户交互之间的关系。">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十五章　AI 执行环境的部署架构 · AI Native 应用开发框架">
+<meta property="og:description" content="在前面的章节中，我们主要从软件组成及职责划分的角度，研究了专业业务应用、业务能力接口、AI Harness、AI Model 及用户交互之间的关系。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a><span class="crumb-sep">/</span><span>第 15 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十五章　AI 执行环境的部署架构</h1>
+        
+        <p class="doc-meta">约 9,615 字 · 阅读约 23 分钟 · 16 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#151-从逻辑架构到部署架构" data-toc-id="151-从逻辑架构到部署架构">15.1 从逻辑架构到部署架构</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#同一个逻辑架构的不同部署方式" data-toc-id="同一个逻辑架构的不同部署方式">同一个逻辑架构的不同部署方式</a></li>
+<li><a class="toc-link toc-l3" href="#ai-执行环境中的主要部署对象" data-toc-id="ai-执行环境中的主要部署对象">AI 执行环境中的主要部署对象</a></li>
+<li><a class="toc-link toc-l3" href="#交互架构与部署架构的独立性" data-toc-id="交互架构与部署架构的独立性">交互架构与部署架构的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#152-ai-执行环境与运行资源" data-toc-id="152-ai-执行环境与运行资源">15.2 AI 执行环境与运行资源</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务接口资源与执行环境资源" data-toc-id="业务接口资源与执行环境资源">业务接口资源与执行环境资源</a></li>
+<li><a class="toc-link toc-l3" href="#执行位置对资源访问的影响" data-toc-id="执行位置对资源访问的影响">执行位置对资源访问的影响</a></li>
+<li><a class="toc-link toc-l3" href="#sandbox-与执行环境" data-toc-id="sandbox-与执行环境">Sandbox 与执行环境</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#153-本地-ai-执行环境" data-toc-id="153-本地-ai-执行环境">15.3 本地 AI 执行环境</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#本地-harness-与远程模型服务" data-toc-id="本地-harness-与远程模型服务">本地 Harness 与远程模型服务</a></li>
+<li><a class="toc-link toc-l3" href="#模型与执行环境共同部署在本地" data-toc-id="模型与执行环境共同部署在本地">模型与执行环境共同部署在本地</a></li>
+<li><a class="toc-link toc-l3" href="#本地部署的设计价值及限制" data-toc-id="本地部署的设计价值及限制">本地部署的设计价值及限制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#154-远程-ai-执行环境" data-toc-id="154-远程-ai-执行环境">15.4 远程 AI 执行环境</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#远程执行与客户端访问" data-toc-id="远程执行与客户端访问">远程执行与客户端访问</a></li>
+<li><a class="toc-link toc-l3" href="#远程运行资源的提供" data-toc-id="远程运行资源的提供">远程运行资源的提供</a></li>
+<li><a class="toc-link toc-l3" href="#自主管理与托管服务" data-toc-id="自主管理与托管服务">自主管理与托管服务</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#155-混合部署与分布式能力访问" data-toc-id="155-混合部署与分布式能力访问">15.5 混合部署与分布式能力访问</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据资源位置组织执行活动" data-toc-id="根据资源位置组织执行活动">根据资源位置组织执行活动</a></li>
+<li><a class="toc-link toc-l3" href="#分布式能力访问与多-agent" data-toc-id="分布式能力访问与多-agent">分布式能力访问与多 Agent</a></li>
+<li><a class="toc-link toc-l3" href="#混合部署中的实际连接条件" data-toc-id="混合部署中的实际连接条件">混合部署中的实际连接条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#156-模型服务的部署与信息边界" data-toc-id="156-模型服务的部署与信息边界">15.6 模型服务的部署与信息边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分执行位置与信息处理位置" data-toc-id="区分执行位置与信息处理位置">区分执行位置与信息处理位置</a></li>
+<li><a class="toc-link toc-l3" href="#根据任务需要控制模型输入" data-toc-id="根据任务需要控制模型输入">根据任务需要控制模型输入</a></li>
+<li><a class="toc-link toc-l3" href="#模型服务的统一接入" data-toc-id="模型服务的统一接入">模型服务的统一接入</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#157-共享执行环境中的隔离与运行管理" data-toc-id="157-共享执行环境中的隔离与运行管理">15.7 共享执行环境中的隔离与运行管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#共享执行能力与隔离执行状态" data-toc-id="共享执行能力与隔离执行状态">共享执行能力与隔离执行状态</a></li>
+<li><a class="toc-link toc-l3" href="#执行资源的动态分配" data-toc-id="执行资源的动态分配">执行资源的动态分配</a></li>
+<li><a class="toc-link toc-l3" href="#保持业务状态的独立性" data-toc-id="保持业务状态的独立性">保持业务状态的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#158-根据业务需求选择部署架构" data-toc-id="158-根据业务需求选择部署架构">15.8 根据业务需求选择部署架构</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动出发的部署决策" data-toc-id="从业务活动出发的部署决策">从业务活动出发的部署决策</a></li>
+<li><a class="toc-link toc-l3" href="#学习管理应用的部署选择" data-toc-id="学习管理应用的部署选择">学习管理应用的部署选择</a></li>
+<li><a class="toc-link toc-l3" href="#在部署架构演进中保持业务连续性" data-toc-id="在部署架构演进中保持业务连续性">在部署架构演进中保持业务连续性</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在前面的章节中，我们主要从软件组成及职责划分的角度，研究了专业业务应用、业务能力接口、AI Harness、AI Model 及用户交互之间的关系。</p>
+<p>当这些技术组成部分需要在实际环境中运行时，开发人员还需要决定它们分别运行在哪里，以及如何访问业务数据、模型服务及其他运行资源。</p>
+<p>例如，一个运行在用户计算机上的专业业务应用，可以利用本地运行的 Harness 开展业务活动，也可以将 AI 任务交给远程执行环境处理。一个运行在服务器上的专业业务应用，则可能同时被不同用户的本地 AI 环境及云端 AI 环境所使用。</p>
+<p>这些部署方式在逻辑架构上可能具有相同的组成部分，但在实际运行能力、资源访问、安全边界及维护成本等方面存在明显差异。</p>
+<p>本章将从 AI 执行环境与业务资源之间的关系出发，研究不同部署方式的特点，并讨论如何根据实际业务需求选择适当的部署架构。</p>
+<h2 id="151-从逻辑架构到部署架构" tabindex="-1">15.1 从逻辑架构到部署架构<a class="heading-anchor" href="#151-从逻辑架构到部署架构" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在传统的软件研发过程中，开发人员通常需要从两个不同的角度研究软件架构。</p>
+<p>一个角度关注软件由哪些逻辑组件组成，以及不同组件分别承担怎样的职责；另一个角度则关注这些组件运行在哪里，如何建立连接，以及怎样获得实际运行所需要的资源。</p>
+<p>AI Native 应用同样需要区分这两个层次。</p>
+<h3 id="同一个逻辑架构的不同部署方式" tabindex="-1">同一个逻辑架构的不同部署方式<a class="heading-anchor" href="#同一个逻辑架构的不同部署方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个文档管理应用采用了内嵌 AI Client 的设计，并通过已有 Harness 提供 AI 执行能力。</p>
+<p>开发人员可以将文档管理应用及 Harness 同时部署在用户的计算机上，使 AI 执行环境通过本地机制访问相应的文档及业务能力。</p>
+<p>也可以将 Harness 部署在远程服务环境中，由运行在用户计算机上的 AI Client 通过网络提交任务及获取执行结果。</p>
+<p>在这两种情况下，用户都可以通过相同的专业业务界面与 AI 进行协作，但实际执行过程所处的环境却存在明显差异。</p>
+<figure class="fig"><img src="../../assets/img/19e5a0c4-6977-4586-bbea-521f08532912.svg" alt="相同交互架构下的不同部署方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-1</span><span class="fig-txt">相同交互架构下的不同部署方式</span></figcaption></figure>
+<p>在第一种方式中，Harness 可以利用本地运行资源及获得授权的本地文件；在第二种方式中，则需要考虑远程执行环境如何访问相关业务资源，以及这些资源是否需要通过网络进行传输。</p>
+<p>因此，不能仅仅通过应用界面的表现形式判断 AI 执行环境所采用的部署架构。</p>
+<h3 id="ai-执行环境中的主要部署对象" tabindex="-1">AI 执行环境中的主要部署对象<a class="heading-anchor" href="#ai-执行环境中的主要部署对象" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在本书所研究的 AI Native 应用架构中，可以根据实际情况分别考虑 AI Client、Harness、Model、专业业务应用及相关运行资源的部署位置。</p>
+<p>这些技术组成部分并不一定需要分别部署为独立的服务。例如，AI Client 与 Harness 可以运行在同一个应用进程中，业务能力接口也可以与专业应用共同部署。</p>
+<p>对于具有特殊运行要求的系统，则可以根据资源访问、安全隔离及规模化运行等需要，将部分能力部署在不同的环境中。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表15-1</span><span class="fig-txt">AI Native 应用的主要部署对象</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>部署对象</th>
+<th>主要考虑因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Client</td>
+<td>用户设备、访问方式及交互要求</td>
+</tr>
+<tr>
+<td>AI Harness</td>
+<td>执行资源、运行权限、任务管理及生命周期</td>
+</tr>
+<tr>
+<td>AI Model</td>
+<td>模型能力、计算资源、服务成本及信息传输要求</td>
+</tr>
+<tr>
+<td>专业业务应用</td>
+<td>业务逻辑、数据管理及服务范围</td>
+</tr>
+<tr>
+<td>业务能力接口</td>
+<td>调用方的访问路径及身份授权</td>
+</tr>
+<tr>
+<td>其他运行资源</td>
+<td>文件、程序执行环境、网络及外部服务</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>部署架构的设计不需要为每个逻辑组成部分预先确定独立的运行环境，而应当根据实际业务要求判断哪些能力适合共同运行，哪些能力需要独立部署。</p>
+<h3 id="交互架构与部署架构的独立性" tabindex="-1">交互架构与部署架构的独立性<a class="heading-anchor" href="#交互架构与部署架构的独立性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>上一章研究的独立 AI Client、内嵌 AI Client 及专业业务界面扩展，主要解决用户如何参与 AI 活动的问题。</p>
+<p>本章研究的本地执行、远程执行及混合执行，则主要解决 AI 在怎样的技术环境中开展活动的问题。</p>
+<p>两者之间存在联系，但并不具有固定的对应关系。</p>
+<p>这种区分对于应用演进具有重要意义。开发人员可以在基本保持用户交互体验的情况下，调整 Harness 的部署位置及运行方式；也可以在不改变已有执行环境的情况下，增加新的 AI Client 及专业业务交互方式。</p>
+<h2 id="152-ai-执行环境与运行资源" tabindex="-1">15.2 AI 执行环境与运行资源<a class="heading-anchor" href="#152-ai-执行环境与运行资源" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在传统的应用部署过程中，开发人员通常需要考虑程序所需要访问的数据库、文件及外部服务。</p>
+<p>对于 AI Native 应用而言，还需要进一步考虑 AI 在组织业务活动时可能使用哪些运行资源，以及相应的执行环境是否具有实际访问这些资源的能力。</p>
+<p>例如，当 AI 需要分析一个软件项目时，可能需要读取项目文件、执行程序及获取测试结果；当 AI 需要开展客户分析时，则可能需要通过专业业务接口获取客户资料及历史业务记录。</p>
+<p>这两类任务虽然都可以利用 Harness 组织模型及工具调用，但对实际运行资源的要求并不相同。</p>
+<h3 id="业务接口资源与执行环境资源" tabindex="-1">业务接口资源与执行环境资源<a class="heading-anchor" href="#业务接口资源与执行环境资源" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>可以根据 AI 使用资源的方式，对这些资源进行适当区分。</p>
+<p>一类资源主要通过专业业务应用提供的接口进行访问，例如客户资料、学习记录、设备运行信息及相应的业务操作。</p>
+<p>另一类资源则可能由 AI 执行环境直接提供或管理，例如本地文件、程序运行环境、临时工作目录及网络访问能力。</p>
+<figure class="fig"><img src="../../assets/img/cd9c9a46-e2c8-48e3-b1db-ac78e33a1a1a.svg" alt="AI 执行环境对不同运行资源的使用" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-2</span><span class="fig-txt">AI 执行环境对不同运行资源的使用</span></figcaption></figure>
+<p>对于主要通过业务接口开展活动的应用，Harness 不一定需要与业务数据库运行在相同的环境中。只要具备适当的网络连接及业务授权，就可以通过相应的能力接口开展活动。</p>
+<p>对于需要直接处理文件或执行程序的任务，则需要进一步考虑相应文件及程序究竟位于哪个运行环境中。</p>
+<h3 id="执行位置对资源访问的影响" tabindex="-1">执行位置对资源访问的影响<a class="heading-anchor" href="#执行位置对资源访问的影响" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设用户希望 AI 修改自己计算机上的某个软件项目。</p>
+<p>如果 Harness 运行在用户计算机上，并且获得了相应的文件及程序执行权限，就可以通过适当的工具开展相关活动。</p>
+<p>如果 Harness 运行在远程环境中，则不能仅仅因为用户通过本地 AI Client 发起了任务，就认为它能够直接访问用户计算机上的文件。</p>
+<p>应用可能需要将相关资源同步到远程工作环境，也可能需要通过受控的本地执行机制，使远程 AI 环境能够请求访问特定资源。</p>
+<figure class="fig"><img src="../../assets/img/a81088a3-ba06-43e8-8e88-2934b9e665fa.svg" alt="执行位置与业务资源访问的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-3</span><span class="fig-txt">执行位置与业务资源访问的关系</span></figcaption></figure>
+<p>这也说明，AI Client 所在的位置并不能直接决定 AI 的实际执行能力。</p>
+<p>用户能够在某个界面看到本地文件，并不意味着远程 Harness 或模型已经获得该文件的访问权限。</p>
+<h3 id="sandbox-与执行环境" tabindex="-1">Sandbox 与执行环境<a class="heading-anchor" href="#sandbox-与执行环境" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在具有程序执行能力的 AI 应用中，经常会使用 Sandbox（沙箱）等机制，为 AI 提供具有一定隔离性的运行环境。</p>
+<p>Sandbox 可以根据具体实现，对文件访问、程序运行、网络连接及资源使用等方面进行限制，使 AI 的执行活动保持在预先确定的运行边界内。</p>
+<p>它可以运行在用户计算机上，也可以运行在远程服务环境中；可以作为 Harness 所使用的一项运行能力，也可以由其他基础设施独立提供。</p>
+<p>因此，Sandbox 与 Harness 并不是必须合并部署的同一种组件。Harness 负责组织任务执行，Sandbox 则为需要隔离的部分执行活动提供相应的运行环境。</p>
+<p>对于主要利用专业业务接口开展活动的应用，不一定需要为每一个 AI 任务建设独立的程序执行环境。但对于需要运行不受信任代码、处理外部文件或使用较复杂工具的任务，则需要根据实际风险选择适当的隔离机制。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表15-2</span><span class="fig-txt">不同类型的运行资源及其访问要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资源类型</th>
+<th>常见访问方式</th>
+<th>主要设计要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>专业业务数据</td>
+<td>业务接口</td>
+<td>身份授权及数据访问范围</td>
+</tr>
+<tr>
+<td>本地文件</td>
+<td>本地工具或受控文件服务</td>
+<td>文件范围及读写权限</td>
+</tr>
+<tr>
+<td>程序执行环境</td>
+<td>本地进程或隔离环境</td>
+<td>执行权限、隔离及资源限制</td>
+</tr>
+<tr>
+<td>外部网络服务</td>
+<td>网络接口及工具</td>
+<td>网络访问范围及身份凭据</td>
+</tr>
+<tr>
+<td>临时任务资源</td>
+<td>工作目录及临时存储</td>
+<td>生命周期、隔离及清理机制</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>开发人员可以从具体业务活动所需要的资源出发，决定这些资源应该如何提供给 AI 执行环境，而不必为了实现通用 Agent 能力，一开始就开放所有可能使用的运行资源。</p>
+<h2 id="153-本地-ai-执行环境" tabindex="-1">15.3 本地 AI 执行环境<a class="heading-anchor" href="#153-本地-ai-执行环境" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>对于许多专业软件而言，用户正在处理的业务资源可能主要位于自己的计算机上。例如，个人文档管理、软件研发、音频处理及本地数据分析等活动，通常需要访问用户设备中的文件及相应的程序运行资源。</p>
+<p>在这些场景中，可以考虑将 Harness 部署在用户计算机上，使 AI 执行环境能够在获得适当授权之后，利用相应的本地资源开展活动。</p>
+<h3 id="本地-harness-与远程模型服务" tabindex="-1">本地 Harness 与远程模型服务<a class="heading-anchor" href="#本地-harness-与远程模型服务" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI Harness 与 AI Model 在逻辑上具有不同的职责，因此不一定需要运行在相同的设备上。</p>
+<p>例如，运行在用户计算机上的 Harness 可以通过网络调用远程模型服务，根据模型返回的结果使用本地工具，再将必要的执行结果提供给模型进行进一步分析。</p>
+<figure class="fig"><img src="../../assets/img/35365e88-a81d-44a7-b183-04ad6bb64c01.svg" alt="本地 Harness 与远程模型服务的协作" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-4</span><span class="fig-txt">本地 Harness 与远程模型服务的协作</span></figcaption></figure>
+<p>这种部署方式可以使用户利用远程模型所提供的分析及生成能力，同时在本地执行相应的文件及程序操作。</p>
+<p>开发人员不需要在用户计算机上部署完整的大语言模型，也不需要将所有本地工作资源预先复制到远程执行环境中。</p>
+<p>但需要注意的是，在模型调用过程中，任务信息、文件内容及工具执行结果等数据仍然可能被传输到远程模型服务。</p>
+<p>因此，本地执行并不自动意味着所有业务信息都保持在本地。</p>
+<h3 id="模型与执行环境共同部署在本地" tabindex="-1">模型与执行环境共同部署在本地<a class="heading-anchor" href="#模型与执行环境共同部署在本地" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果应用具有离线运行或者严格限制信息外部传输的要求，也可以考虑将模型及 Harness 都部署在本地环境中。</p>
+<p>这种方式能够为模型输入及执行资源的本地化管理提供基础，但需要进一步考虑用户设备的计算能力、模型质量、运行性能及维护成本。</p>
+<p>对于一些具有明确任务范围的应用，可以根据实际要求选择适合本地运行的模型，并通过专业业务能力及适当的策略支持 AI 完成相应的任务。</p>
+<figure class="fig"><img src="../../assets/img/02920f51-81b3-4987-b38d-ec74f7aaacca.svg" alt="模型与 Harness 的本地化部署" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-5</span><span class="fig-txt">模型与 Harness 的本地化部署</span></figcaption></figure>
+<p>即使模型及 Harness 都运行在本地，如果任务中使用了远程业务接口、网络搜索或其他外部服务，仍然可能产生信息外部传输。因此，是否真正满足离线或数据不出本地等要求，需要根据完整的运行路径进行判断。</p>
+<h3 id="本地部署的设计价值及限制" tabindex="-1">本地部署的设计价值及限制<a class="heading-anchor" href="#本地部署的设计价值及限制" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>本地 Harness 的一个重要价值，是能够在适当的权限控制下，直接使用用户计算机已经具有的运行资源。</p>
+<p>例如，软件研发工具可以利用用户当前项目的文件及开发环境；文档应用可以读取用户选择的本地资料；音频处理应用可以根据需要调用已经安装的音频处理程序。</p>
+<p>对于这些具有本地资源依赖的业务活动，本地执行可能减少复杂的资源同步及远程运行环境建设。</p>
+<p>但本地部署也可能带来不同的维护要求。例如，用户设备的操作系统、运行资源及软件版本可能存在差异，长时间任务也可能受到设备休眠、网络变化及应用关闭等因素影响。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表15-3</span><span class="fig-txt">本地 AI 执行环境的主要特点</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设计维度</th>
+<th>主要考虑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地资源访问</td>
+<td>可以利用获得授权的文件及程序</td>
+</tr>
+<tr>
+<td>模型使用</td>
+<td>可以调用远程模型，也可以使用本地模型</td>
+</tr>
+<tr>
+<td>运行隔离</td>
+<td>需要根据任务性质限制文件及程序访问</td>
+</tr>
+<tr>
+<td>持续运行</td>
+<td>受到设备状态及本地运行条件影响</td>
+</tr>
+<tr>
+<td>部署维护</td>
+<td>需要考虑用户设备之间的环境差异</td>
+</tr>
+<tr>
+<td>信息传输</td>
+<td>取决于模型及工具的实际访问路径</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>本地部署适合哪些业务活动，主要取决于任务所依赖的运行资源及用户工作方式，而不应该仅仅根据应用是否采用桌面软件形态进行选择。</p>
+<h2 id="154-远程-ai-执行环境" tabindex="-1">15.4 远程 AI 执行环境<a class="heading-anchor" href="#154-远程-ai-执行环境" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>对于许多企业业务应用而言，AI 所需要使用的业务数据及操作能力主要由服务器端的专业应用提供，而不依赖用户计算机中的特定文件及程序。</p>
+<p>在这种情况下，可以考虑将 Harness 部署在远程服务环境中，使用户通过相应的 AI Client 提交任务，并由远程环境组织相关的 AI 执行活动。</p>
+<h3 id="远程执行与客户端访问" tabindex="-1">远程执行与客户端访问<a class="heading-anchor" href="#远程执行与客户端访问" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>以学习管理应用为例，家长及教师可能通过计算机、手机或其他设备开展学习管理活动。这些活动所需要使用的学习记录、学习认知及学习任务，主要由学习管理应用的服务端负责维护。</p>
+<p>如果 Harness 运行在远程服务环境中，不同客户端就可以通过网络使用相应的 AI 执行能力，而不需要分别在每台用户设备上安装完整的执行环境。</p>
+<figure class="fig"><img src="../../assets/img/b1509429-4f62-4e42-a14f-8b77b4fad497.svg" alt="远程 Harness 支持多个用户访问入口" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-6</span><span class="fig-txt">远程 Harness 支持多个用户访问入口</span></figcaption></figure>
+<p>对于以 Web 或移动应用为主要使用方式的软件，这种部署方式具有较好的环境一致性。开发人员可以相对集中地维护 Harness 的运行配置、模型接入及相关工具能力。</p>
+<p>对于具有持续执行需求的任务，远程环境也可以根据实际架构提供独立于用户界面的运行机制。例如，当用户离开当前页面之后，已经提交的任务仍然可以由远程任务管理机制继续处理。</p>
+<p>但这种持续执行能力并不是远程部署本身必然提供的特性。系统仍然需要具有适当的任务管理、执行状态保存及结果获取机制。</p>
+<h3 id="远程运行资源的提供" tabindex="-1">远程运行资源的提供<a class="heading-anchor" href="#远程运行资源的提供" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当远程 AI 执行环境需要处理文件、执行程序或访问其他外部资源时，可以根据任务需求提供相应的运行环境。</p>
+<p>例如，一个远程软件研发 Agent 可以获得相应项目的工作目录及程序运行环境，并通过这些资源进行代码分析、修改及测试。</p>
+<p>对于具有较大资源消耗或需要隔离执行的活动，可以根据实际情况为不同任务提供相对独立的运行环境，并在任务结束之后对临时资源进行清理。</p>
+<figure class="fig"><img src="../../assets/img/613e2c08-670f-42ba-82c7-b9745cf17af7.svg" alt="远程 Harness 与独立运行环境的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-7</span><span class="fig-txt">远程 Harness 与独立运行环境的关系</span></figcaption></figure>
+<p>这种方式使 Harness 的任务组织能力与具体的运行资源管理能力可以分别进行建设。</p>
+<p>不同类型的业务任务，也可以根据实际需求使用不同的执行资源，而不是全部运行在同一种环境中。</p>
+<h3 id="自主管理与托管服务" tabindex="-1">自主管理与托管服务<a class="heading-anchor" href="#自主管理与托管服务" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>远程执行环境可以由应用开发者自行建设及维护，也可以利用已有的托管 AI 执行服务。</p>
+<p>对于自行部署 Harness 的方式，开发人员通常可以对运行资源、网络环境及安全配置具有较强的控制能力，但同时需要承担相应的部署、运行维护及技术演进工作。</p>
+<p>对于利用托管 AI 执行服务的方式，开发人员可以减少部分基础设施及执行机制方面的建设工作，但需要根据服务实际提供的能力及安全边界进行应用集成。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表15-4</span><span class="fig-txt">远程执行环境的不同管理方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>管理方式</th>
+<th>主要特点</th>
+<th>需要重点考虑的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自有环境部署</td>
+<td>对运行环境及配置具有较强控制能力</td>
+<td>部署维护、资源管理及安全隔离</td>
+</tr>
+<tr>
+<td>托管执行服务</td>
+<td>复用服务提供方的执行能力及运行设施</td>
+<td>服务能力、数据边界、使用成本及集成限制</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里所说的自有环境并不一定是企业自行购买及维护的物理服务器，也可以是在云计算平台上由企业自行管理的运行环境。</p>
+<p>同样，托管执行服务也不意味着模型、业务应用及全部运行资源都需要由同一个服务提供方进行管理。</p>
+<p>对于 AI Native 应用而言，可以根据不同技术组成部分的实际要求，分别决定哪些能力适合自主维护，哪些能力可以通过已有服务获得。</p>
+<h2 id="155-混合部署与分布式能力访问" tabindex="-1">15.5 混合部署与分布式能力访问<a class="heading-anchor" href="#155-混合部署与分布式能力访问" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在实际的 AI Native 应用中，业务活动所需要的资源可能同时分布在用户设备、企业内部网络及远程服务环境中。</p>
+<p>例如，一个基础设施管理应用可能运行在管理人员的计算机上，通过企业网络获取服务器运行信息，并利用远程模型服务开展分析。</p>
+<p>在这样的场景中，单纯使用本地部署或远程部署来描述整个应用，可能无法充分表达各个组成部分之间的实际运行关系。</p>
+<h3 id="根据资源位置组织执行活动" tabindex="-1">根据资源位置组织执行活动<a class="heading-anchor" href="#根据资源位置组织执行活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 需要分析企业内部某台服务器的运行异常。相关设备可能位于企业私有网络中，外部 AI 服务无法直接访问这些设备。</p>
+<p>应用可以通过部署在内部网络中的专业业务服务，获取设备运行信息并提供相应的诊断能力。Harness 则可以根据实际网络连接及访问要求，运行在企业内部环境或者其他获得授权的执行环境中。</p>
+<p>对于需要由本地程序完成的操作，也可以通过具有适当权限的本地执行机制提供相应能力。</p>
+<figure class="fig"><img src="../../assets/img/b7e308bd-a82b-463c-b328-625fc69f03de.svg" alt="不同运行环境中的业务能力协作" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-8</span><span class="fig-txt">不同运行环境中的业务能力协作</span></figcaption></figure>
+<p>在这种架构中，AI 所组织的业务活动可以涉及多个运行环境，但各项具体操作仍然由相应环境中的业务能力及执行机制完成。</p>
+<p>通过这种方式，不同业务资源可以继续保留在适当的管理边界内，而不需要为了支持 AI 使用这些资源，将所有资源集中迁移到同一个执行环境中。</p>
+<h3 id="分布式能力访问与多-agent" tabindex="-1">分布式能力访问与多 Agent<a class="heading-anchor" href="#分布式能力访问与多-agent" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当 AI 能够同时利用不同运行环境中的业务能力时，并不一定需要在每个环境中分别建设一个 Agent。</p>
+<p>例如，一个运行在企业网络中的 Harness，可以通过 MCP 或其他业务接口访问内部设备管理服务，也可以访问其他得到授权的业务服务。</p>
+<p>这些服务可以根据自身的业务职责完成相应操作，并返回实际执行结果。它们不一定需要具备独立的模型推理及任务组织能力。</p>
+<p>只有当某个运行环境需要相对独立地组织复杂活动，并根据自身获得的信息持续进行判断及执行时，才可能需要在该环境中配置进一步的 AI 执行机制。</p>
+<figure class="fig"><img src="../../assets/img/e961e7a3-f61c-4a3f-b046-fdaf2e2f7486.svg" alt="分布式业务能力与多 AI 执行环境的区别" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-9</span><span class="fig-txt">分布式业务能力与多 AI 执行环境的区别</span></figcaption></figure>
+<p>这一点对于架构复杂度控制具有实际意义。开发人员应当首先根据业务职责确定需要提供哪些能力，再判断这些能力是否需要由独立的 AI 执行环境进行组织，而不应该因为业务服务分布在多个位置，就自然地将系统设计为多 Agent 架构。</p>
+<h3 id="混合部署中的实际连接条件" tabindex="-1">混合部署中的实际连接条件<a class="heading-anchor" href="#混合部署中的实际连接条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>混合部署需要特别关注不同执行环境之间的网络及访问关系。</p>
+<p>例如，当 Harness 运行在远程环境中，而专业应用提供的业务能力只允许通过企业内部网络访问时，系统就需要通过企业认可的连接机制建立相应的访问路径，或者将需要使用这些能力的执行活动安排在可以访问相关资源的环境中。</p>
+<p>对于企业应用而言，这类连接需要符合已有的网络安全及身份管理要求。不能为了使 AI 能够访问内部业务资源，就简单地将相关服务暴露到不适当的网络环境中。</p>
+<p>混合部署的价值，在于可以根据不同资源的实际位置及管理要求，灵活组织相应的执行能力。但每增加一项跨环境连接，也可能增加网络访问、身份授权、异常处理及运行管理方面的复杂度。</p>
+<p>因此，开发人员可以优先采用能够满足当前业务需求的简单部署方式，再随着实际资源访问及安全要求的变化，对相应组成部分进行调整。</p>
+<h2 id="156-模型服务的部署与信息边界" tabindex="-1">15.6 模型服务的部署与信息边界<a class="heading-anchor" href="#156-模型服务的部署与信息边界" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在研究 AI 执行环境的部署方式时，除了关注 Harness 及工具所运行的位置，还需要单独考虑模型服务的部署及访问方式。</p>
+<p>因为模型主要通过输入信息开展分析及生成活动，即使业务工具全部运行在企业内部环境中，也可能需要将部分业务信息提供给模型。</p>
+<p>对于具有数据安全要求的专业应用，这种信息传递关系需要在架构设计过程中得到明确表达。</p>
+<h3 id="区分执行位置与信息处理位置" tabindex="-1">区分执行位置与信息处理位置<a class="heading-anchor" href="#区分执行位置与信息处理位置" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设企业将 Harness 部署在自己的内部网络中，并通过内部业务接口获取客户信息。</p>
+<p>当 Harness 调用外部模型服务进行客户分析时，模型可能需要使用相关客户信息作为分析依据。在这种情况下，虽然客户资料仍然由内部业务应用进行管理，但被选择用于模型分析的信息可能已经通过网络发送到外部服务。</p>
+<p>如果只关注业务数据库及 Harness 的部署位置，就可能忽略模型调用所形成的信息传输路径。</p>
+<figure class="fig"><img src="../../assets/img/478c28ee-6013-42bf-a0e1-d64684406326.svg" alt="业务资源访问与模型信息处理的不同路径" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-10</span><span class="fig-txt">业务资源访问与模型信息处理的不同路径</span></figcaption></figure>
+<p>同样，当 AI 使用某个外部工具处理业务数据时，也需要考虑相应工具所接收的信息及其实际运行环境。</p>
+<p>因此，部署架构的安全分析不能只关注软件组件运行在哪里，还需要关注不同组件之间传递了哪些信息。</p>
+<h3 id="根据任务需要控制模型输入" tabindex="-1">根据任务需要控制模型输入<a class="heading-anchor" href="#根据任务需要控制模型输入" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>并非所有业务活动都需要将完整的业务数据提供给模型。</p>
+<p>例如，在分析客户群体的业务变化时，AI 可能只需要使用相关统计信息，而不需要获取每一位客户的完整资料。</p>
+<p>应用可以通过确定性的程序先完成相应的数据计算、字段选择及必要的信息处理，再将符合当前任务需要的结果提供给模型。</p>
+<figure class="fig"><img src="../../assets/img/fc4031a9-5a8d-44ec-961a-254bf9203242.svg" alt="通过业务能力控制模型所使用的信息" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-11</span><span class="fig-txt">通过业务能力控制模型所使用的信息</span></figcaption></figure>
+<p>这种设计可以减少不必要的信息传输，也可能降低模型所需要处理的上下文规模。</p>
+<p>但信息处理需要根据实际业务要求进行设计，不能简单地认为移除客户姓名等显式身份信息之后，相关数据就一定不存在进一步识别的风险。</p>
+<p>对于一些无法通过数据处理满足外部传输要求的活动，可能需要使用符合相应安全条件的模型服务，或者将相关分析活动安排在其他适当的执行环境中。</p>
+<h3 id="模型服务的统一接入" tabindex="-1">模型服务的统一接入<a class="heading-anchor" href="#模型服务的统一接入" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在具有多个 AI Native 应用的企业中，不同应用可能需要使用不同的模型服务，也可能需要统一管理模型访问权限、服务凭据、使用成本及模型配置。</p>
+<p>企业可以根据实际需要建设模型服务接入机制，为不同 Harness 提供相应的模型访问能力。</p>
+<figure class="fig"><img src="../../assets/img/c8285518-bb2c-4d71-88e7-a8f6634060cb.svg" alt="通过统一接入机制使用模型服务" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-12</span><span class="fig-txt">通过统一接入机制使用模型服务</span></figcaption></figure>
+<p>这种方式可以在一定程度上减少不同应用分别建设模型接入及管理能力所产生的重复工作。</p>
+<p>但统一的模型接入机制并不能自动消除不同模型之间的能力差异。例如，不同模型可能具有不同的上下文容量、工具调用方式及输出能力。Harness 仍然需要根据实际支持情况选择适当的模型及调用方式。</p>
+<p>对于只需要访问少量模型服务的应用，直接使用相应模型接口可能更加简单。当模型管理、成本控制及多应用复用等需求逐渐增加时，再引入相应的统一接入机制，通常具有更加明确的工程价值。</p>
+<h2 id="157-共享执行环境中的隔离与运行管理" tabindex="-1">15.7 共享执行环境中的隔离与运行管理<a class="heading-anchor" href="#157-共享执行环境中的隔离与运行管理" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当多个用户或多个业务应用共同使用远程 AI 执行环境时，开发人员还需要考虑这些执行活动之间的关系。</p>
+<p>在传统应用中，共享服务器及业务服务已经是一种常见的运行方式。AI Native 应用可以继承许多已有的服务管理及权限控制机制，但 AI 的任务执行特点也可能带来一些需要进一步关注的问题。</p>
+<p>例如，不同用户的 AI 任务可能具有不同的执行时间、工具使用范围及运行资源需求，还可能在执行过程中产生具有持续价值的业务信息或临时工作文件。</p>
+<h3 id="共享执行能力与隔离执行状态" tabindex="-1">共享执行能力与隔离执行状态<a class="heading-anchor" href="#共享执行能力与隔离执行状态" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一个企业可以建设统一的 AI 执行服务，为多个用户提供模型调用、工具管理及任务执行等能力。</p>
+<p>这种服务的共享，并不意味着所有用户都需要共享同一个 AI 会话、工作目录及业务权限。</p>
+<p>系统可以根据实际需求，在共用执行基础设施的同时，对用户身份、任务执行状态、运行资源及业务访问范围进行相应的隔离。</p>
+<figure class="fig"><img src="../../assets/img/bc3eef68-61a6-457b-8681-18e8dd3ab3be.svg" alt="共享执行能力与独立运行边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-13</span><span class="fig-txt">共享执行能力与独立运行边界</span></figcaption></figure>
+<p>例如，不同用户的学习分析任务可以使用相同的 Harness 服务及模型服务，但每个用户能够访问的学生信息、认知及任务记录，需要根据实际业务授权进行判断。</p>
+<p>如果某个任务需要处理临时文件或执行程序，则还需要避免其他没有获得授权的任务访问这些运行资源。</p>
+<p>这种隔离机制需要覆盖实际执行及信息访问路径，而不能仅仅依靠 AI Client 对不同用户分别展示不同的界面。</p>
+<h3 id="执行资源的动态分配" tabindex="-1">执行资源的动态分配<a class="heading-anchor" href="#执行资源的动态分配" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 任务的运行成本及资源需求可能具有较大的变化空间。</p>
+<p>有些任务只需要进行一次模型调用及少量业务查询，而有些任务可能需要多轮分析、访问大量业务记录，或者持续执行程序操作。</p>
+<p>对于规模较小、使用频率较低的应用，可以通过相对简单的执行服务满足实际需求。</p>
+<p>当任务规模及并发量不断增加时，可以进一步考虑任务调度、并发控制、独立工作环境及资源限制等机制。</p>
+<figure class="fig"><img src="../../assets/img/6651caa8-6c69-4f6d-b64f-88fb1726aa7a.svg" alt="根据任务需要分配执行资源" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-14</span><span class="fig-txt">根据任务需要分配执行资源</span></figcaption></figure>
+<p>这些能力的建设可以根据应用实际出现的运行问题逐步进行，不需要一开始就采用复杂的分布式任务调度体系。</p>
+<p>对于具有明确业务时效要求的活动，还可以根据不同任务的运行特征，选择适当的执行方式及资源管理机制。</p>
+<h3 id="保持业务状态的独立性" tabindex="-1">保持业务状态的独立性<a class="heading-anchor" href="#保持业务状态的独立性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在具有多个执行节点的 AI 运行环境中，同一业务活动的不同 AI 任务可能由不同的执行节点完成。</p>
+<p>例如，一个节点负责设计学习任务，另一个节点负责分析学生的作答结果，后续的学习认知分析也可能由其他执行节点完成。</p>
+<p>如果业务数据、学习认知及业务结果主要保存在相应执行节点的临时运行环境中，就可能影响其他节点对已有业务信息的继承。</p>
+<p>通过相对独立的业务基础能力及认知管理机制，不同执行节点可以根据适当的权限及业务对象引用，获取相应的持久化业务信息。</p>
+<p>这种设计使 AI 执行环境可以根据实际资源需要进行调整，而不必使业务认知及业务状态依赖某个特定的执行节点。</p>
+<p>需要进一步处理的是，正在执行的 AI 任务如何保存自身的运行状态，以及如何在执行中断之后恢复相关活动。关于这部分内容，我们将在下一章关于 AI Session 与业务执行的研究中继续展开。</p>
+<h2 id="158-根据业务需求选择部署架构" tabindex="-1">15.8 根据业务需求选择部署架构<a class="heading-anchor" href="#158-根据业务需求选择部署架构" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在实际的 AI Native 应用研发过程中，部署架构的选择需要与应用所支持的业务活动相适应。</p>
+<p>开发人员可以首先分析 AI 需要访问哪些业务资源、开展哪些操作，以及这些活动对信息安全、执行时间及运行环境具有怎样的要求，再确定相应技术组成部分的部署位置。</p>
+<h3 id="从业务活动出发的部署决策" tabindex="-1">从业务活动出发的部署决策<a class="heading-anchor" href="#从业务活动出发的部署决策" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个应用主要支持用户对本地文档进行分析及编辑，那么对本地文件的访问能力可能是影响部署架构的重要因素。如果应用需要对文档内容进行严格的本地化管理，则还需要进一步考虑模型服务及外部工具的信息传输关系。</p>
+<p>对于主要利用服务器端业务接口开展活动的应用，部署架构则可以具有更大的选择空间。开发人员既可以复用用户已有的 AI 执行环境，也可以根据实际需要建设相应的远程执行服务。</p>
+<p>对于企业内部的业务应用，除了考虑业务能力及运行资源，还需要关注已有的网络环境、安全要求及基础设施管理方式。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表15-5</span><span class="fig-txt">不同业务需求对部署架构的影响</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务需求</th>
+<th>可以优先考虑的设计方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频繁访问本地文件及程序</td>
+<td>本地 Harness，或受控的本地执行机制</td>
+</tr>
+<tr>
+<td>主要访问服务器端业务接口</td>
+<td>复用外部 AI 环境，或建设远程执行服务</td>
+</tr>
+<tr>
+<td>支持多终端及集中管理</td>
+<td>远程 Harness 与多种客户端</td>
+</tr>
+<tr>
+<td>严格限制业务信息传输</td>
+<td>根据完整信息路径选择模型及执行环境</td>
+</tr>
+<tr>
+<td>长时间或高资源消耗任务</td>
+<td>具有持续运行及资源管理能力的环境</td>
+</tr>
+<tr>
+<td>访问企业内部网络资源</td>
+<td>内部执行环境或企业认可的连接机制</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些因素并不总是能够通过同一种部署方式得到满足。例如，一个需要访问大量本地文件的应用，同时也可能需要使用远程环境中的高性能计算资源。在这种情况下，可以根据实际业务活动将不同操作安排在适当的运行环境中。</p>
+<h3 id="学习管理应用的部署选择" tabindex="-1">学习管理应用的部署选择<a class="heading-anchor" href="#学习管理应用的部署选择" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于我们此前研究的学习管理应用而言，其主要业务信息包括学习任务、学生作答记录、学习认知及认知资产。这些信息可以由应用的服务端进行统一管理，并通过适当的业务能力接口提供给 AI。</p>
+<p>在应用演进的早期阶段，可以采用较为简单的部署方式：保留现有的学习管理服务，并通过 MCP 接口支持外部 AI 执行环境。</p>
+<p>家长及教师可以利用已有的 AI 产品开展学习分析及任务设计，学生则继续通过原有的学习管理界面完成相应的任务。</p>
+<figure class="fig"><img src="../../assets/img/2e9f8567-0431-45e9-87db-c88b919df882.svg" alt="学习管理应用的初始 AI 部署架构" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-15</span><span class="fig-txt">学习管理应用的初始 AI 部署架构</span></figcaption></figure>
+<p>随着应用进一步发展，如果需要提供内嵌 AI Client、统一管理模型使用方式或支持持续的 AI 分析任务，可以进一步考虑引入由应用方管理的远程 Harness。</p>
+<p>但这一变化不需要改变原有学习数据及认知的业务管理方式，也不要求立即停止对外部 AI 执行环境的支持。</p>
+<figure class="fig"><img src="../../assets/img/22b14d3c-f479-4beb-9021-b973218ebc2e.svg" alt="学习管理应用扩展远程执行能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图15-16</span><span class="fig-txt">学习管理应用扩展远程执行能力</span></figcaption></figure>
+<p>在这样的设计中，用户既可以通过原有的外部 AI 产品开展开放式学习管理活动，也可以通过专业应用提供的 AI Client，获得更加紧密的业务交互体验。</p>
+<p>对于涉及学生个人信息的活动，还需要根据实际授权及信息处理要求，限制不同 AI 执行环境可以访问的数据，并对模型服务的相关信息传输路径进行分析。</p>
+<h3 id="在部署架构演进中保持业务连续性" tabindex="-1">在部署架构演进中保持业务连续性<a class="heading-anchor" href="#在部署架构演进中保持业务连续性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当应用增加新的 AI 执行环境时，开发人员需要验证的不仅是新环境能否成功连接业务接口，还包括它能否继承已有的业务活动及认知。</p>
+<p>例如，家长此前通过外部 AI 执行环境设计了一份学习任务。即使后续改为使用专业应用内的 AI Client，新的执行环境仍然应当能够根据授权获取这份任务及学生的作答结果，并结合已有的学习认知开展后续分析。</p>
+<p>这里需要继承的是具有持续业务价值的信息，而不是要求新的 Harness 完整复制原有执行环境的全部会话历史。</p>
+<p>通过这样的设计，应用可以随着实际业务需求及 AI 技术的发展，不断调整交互方式、模型服务及执行环境，同时保持相对稳定的业务基础。</p>
+<p>在具有持续业务活动的系统中，仅有这种部署上的灵活性还不够。我们还需要研究 AI 的交互及执行过程如何被管理，以及不同 AI 活动之间如何建立适当的连续关系。</p>
+<p>下一章将从 AI Session 出发，对这些问题进行进一步研究。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-3-architecture/chapter-14/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十四章　AI Client 与应用集成</span>
+<span class="pager-kind">第三篇 · 第 14 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/chapter-16/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第十六章　AI Session 与业务执行</span>
+<span class="pager-kind">第三篇 · 第 16 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#151-从逻辑架构到部署架构" data-toc-id="151-从逻辑架构到部署架构">15.1 从逻辑架构到部署架构</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#同一个逻辑架构的不同部署方式" data-toc-id="同一个逻辑架构的不同部署方式">同一个逻辑架构的不同部署方式</a></li>
+<li><a class="toc-link toc-l3" href="#ai-执行环境中的主要部署对象" data-toc-id="ai-执行环境中的主要部署对象">AI 执行环境中的主要部署对象</a></li>
+<li><a class="toc-link toc-l3" href="#交互架构与部署架构的独立性" data-toc-id="交互架构与部署架构的独立性">交互架构与部署架构的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#152-ai-执行环境与运行资源" data-toc-id="152-ai-执行环境与运行资源">15.2 AI 执行环境与运行资源</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务接口资源与执行环境资源" data-toc-id="业务接口资源与执行环境资源">业务接口资源与执行环境资源</a></li>
+<li><a class="toc-link toc-l3" href="#执行位置对资源访问的影响" data-toc-id="执行位置对资源访问的影响">执行位置对资源访问的影响</a></li>
+<li><a class="toc-link toc-l3" href="#sandbox-与执行环境" data-toc-id="sandbox-与执行环境">Sandbox 与执行环境</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#153-本地-ai-执行环境" data-toc-id="153-本地-ai-执行环境">15.3 本地 AI 执行环境</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#本地-harness-与远程模型服务" data-toc-id="本地-harness-与远程模型服务">本地 Harness 与远程模型服务</a></li>
+<li><a class="toc-link toc-l3" href="#模型与执行环境共同部署在本地" data-toc-id="模型与执行环境共同部署在本地">模型与执行环境共同部署在本地</a></li>
+<li><a class="toc-link toc-l3" href="#本地部署的设计价值及限制" data-toc-id="本地部署的设计价值及限制">本地部署的设计价值及限制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#154-远程-ai-执行环境" data-toc-id="154-远程-ai-执行环境">15.4 远程 AI 执行环境</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#远程执行与客户端访问" data-toc-id="远程执行与客户端访问">远程执行与客户端访问</a></li>
+<li><a class="toc-link toc-l3" href="#远程运行资源的提供" data-toc-id="远程运行资源的提供">远程运行资源的提供</a></li>
+<li><a class="toc-link toc-l3" href="#自主管理与托管服务" data-toc-id="自主管理与托管服务">自主管理与托管服务</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#155-混合部署与分布式能力访问" data-toc-id="155-混合部署与分布式能力访问">15.5 混合部署与分布式能力访问</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据资源位置组织执行活动" data-toc-id="根据资源位置组织执行活动">根据资源位置组织执行活动</a></li>
+<li><a class="toc-link toc-l3" href="#分布式能力访问与多-agent" data-toc-id="分布式能力访问与多-agent">分布式能力访问与多 Agent</a></li>
+<li><a class="toc-link toc-l3" href="#混合部署中的实际连接条件" data-toc-id="混合部署中的实际连接条件">混合部署中的实际连接条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#156-模型服务的部署与信息边界" data-toc-id="156-模型服务的部署与信息边界">15.6 模型服务的部署与信息边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分执行位置与信息处理位置" data-toc-id="区分执行位置与信息处理位置">区分执行位置与信息处理位置</a></li>
+<li><a class="toc-link toc-l3" href="#根据任务需要控制模型输入" data-toc-id="根据任务需要控制模型输入">根据任务需要控制模型输入</a></li>
+<li><a class="toc-link toc-l3" href="#模型服务的统一接入" data-toc-id="模型服务的统一接入">模型服务的统一接入</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#157-共享执行环境中的隔离与运行管理" data-toc-id="157-共享执行环境中的隔离与运行管理">15.7 共享执行环境中的隔离与运行管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#共享执行能力与隔离执行状态" data-toc-id="共享执行能力与隔离执行状态">共享执行能力与隔离执行状态</a></li>
+<li><a class="toc-link toc-l3" href="#执行资源的动态分配" data-toc-id="执行资源的动态分配">执行资源的动态分配</a></li>
+<li><a class="toc-link toc-l3" href="#保持业务状态的独立性" data-toc-id="保持业务状态的独立性">保持业务状态的独立性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#158-根据业务需求选择部署架构" data-toc-id="158-根据业务需求选择部署架构">15.8 根据业务需求选择部署架构</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动出发的部署决策" data-toc-id="从业务活动出发的部署决策">从业务活动出发的部署决策</a></li>
+<li><a class="toc-link toc-l3" href="#学习管理应用的部署选择" data-toc-id="学习管理应用的部署选择">学习管理应用的部署选择</a></li>
+<li><a class="toc-link toc-l3" href="#在部署架构演进中保持业务连续性" data-toc-id="在部署架构演进中保持业务连续性">在部署架构演进中保持业务连续性</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

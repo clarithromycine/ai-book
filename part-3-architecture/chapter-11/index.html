@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一章　AI Native 应用的基础能力 · AI Native 应用开发框架</title>
+<meta name="description" content="在传统的软件研发过程中，开发人员通常根据已经明确的业务需求设计软件功能，并围绕这些功能建设相应的数据结构、业务逻辑及用户界面。随着业务需求不断增加，软件也通过持续开发新的功能来扩大…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十一章　AI Native 应用的基础能力 · AI Native 应用开发框架">
+<meta property="og:description" content="在传统的软件研发过程中，开发人员通常根据已经明确的业务需求设计软件功能，并围绕这些功能建设相应的数据结构、业务逻辑及用户界面。随着业务需求不断增加，软件也通过持续开发新的功能来扩大…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a><span class="crumb-sep">/</span><span>第 11 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十一章　AI Native 应用的基础能力</h1>
+        
+        <p class="doc-meta">约 10,707 字 · 阅读约 25 分钟 · 14 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#111-重新认识软件功能与业务能力" data-toc-id="111-重新认识软件功能与业务能力">11.1 重新认识软件功能与业务能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从软件功能出发的传统设计" data-toc-id="从软件功能出发的传统设计">从软件功能出发的传统设计</a></li>
+<li><a class="toc-link toc-l3" href="#从业务能力出发的应用设计" data-toc-id="从业务能力出发的应用设计">从业务能力出发的应用设计</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#112-application-foundation-的组成" data-toc-id="112-application-foundation-的组成">11.2 Application Foundation 的组成</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务资产的管理能力" data-toc-id="业务资产的管理能力">业务资产的管理能力</a></li>
+<li><a class="toc-link toc-l3" href="#业务操作及计算能力" data-toc-id="业务操作及计算能力">业务操作及计算能力</a></li>
+<li><a class="toc-link toc-l3" href="#业务状态及约束管理" data-toc-id="业务状态及约束管理">业务状态及约束管理</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#113-业务能力的粒度与可组合性" data-toc-id="113-业务能力的粒度与可组合性">11.3 业务能力的粒度与可组合性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务语义理解能力的粒度" data-toc-id="从业务语义理解能力的粒度">从业务语义理解能力的粒度</a></li>
+<li><a class="toc-link toc-l3" href="#业务能力的原子性" data-toc-id="业务能力的原子性">业务能力的原子性</a></li>
+<li><a class="toc-link toc-l3" href="#业务能力的可组合性" data-toc-id="业务能力的可组合性">业务能力的可组合性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#114-业务能力与活动组织方式的分离" data-toc-id="114-业务能力与活动组织方式的分离">11.4 业务能力与活动组织方式的分离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#多种业务活动组织方式" data-toc-id="多种业务活动组织方式">多种业务活动组织方式</a></li>
+<li><a class="toc-link toc-l3" href="#业务流程与业务约束" data-toc-id="业务流程与业务约束">业务流程与业务约束</a></li>
+<li><a class="toc-link toc-l3" href="#保留成熟的业务流程" data-toc-id="保留成熟的业务流程">保留成熟的业务流程</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#115-为-ai-提供可靠的业务执行结果" data-toc-id="115-为-ai-提供可靠的业务执行结果">11.5 为 AI 提供可靠的业务执行结果</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#表达业务事实及执行结果" data-toc-id="表达业务事实及执行结果">表达业务事实及执行结果</a></li>
+<li><a class="toc-link toc-l3" href="#使业务异常成为可理解的信息" data-toc-id="使业务异常成为可理解的信息">使业务异常成为可理解的信息</a></li>
+<li><a class="toc-link toc-l3" href="#保障重复操作及异常恢复" data-toc-id="保障重复操作及异常恢复">保障重复操作及异常恢复</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#116-应用基础能力的工程组织" data-toc-id="116-应用基础能力的工程组织">11.6 应用基础能力的工程组织</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在已有应用架构上扩展" data-toc-id="在已有应用架构上扩展">在已有应用架构上扩展</a></li>
+<li><a class="toc-link toc-l3" href="#逻辑职责与物理实现" data-toc-id="逻辑职责与物理实现">逻辑职责与物理实现</a></li>
+<li><a class="toc-link toc-l3" href="#区分业务能力与-ai-集成机制" data-toc-id="区分业务能力与-ai-集成机制">区分业务能力与 AI 集成机制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#117-学习管理应用的基础能力设计" data-toc-id="117-学习管理应用的基础能力设计">11.7 学习管理应用的基础能力设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动识别基础能力" data-toc-id="从业务活动识别基础能力">从业务活动识别基础能力</a></li>
+<li><a class="toc-link toc-l3" href="#建立具有适当扩展能力的业务模型" data-toc-id="建立具有适当扩展能力的业务模型">建立具有适当扩展能力的业务模型</a></li>
+<li><a class="toc-link toc-l3" href="#从持续演进的业务需求中识别研发投入方向" data-toc-id="从持续演进的业务需求中识别研发投入方向">从持续演进的业务需求中识别研发投入方向</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在传统的软件研发过程中，开发人员通常根据已经明确的业务需求设计软件功能，并围绕这些功能建设相应的数据结构、业务逻辑及用户界面。随着业务需求不断增加，软件也通过持续开发新的功能来扩大自身的业务处理能力。</p>
+<p>当 AI 成为业务活动的重要参与者之后，软件能力的建设方式也会随之发生变化。一些过去需要通过开发完整软件功能才能满足的业务需求，现在可以由 AI 利用已有的业务数据、业务认知及业务操作能力，通过动态组织业务活动的方式予以满足。</p>
+<p>这并没有消除专业业务软件存在的必要性。相反，AI 能够开展怎样的业务活动，在很大程度上取决于专业应用能够为其提供怎样的业务基础。</p>
+<p>本章将研究这些基础能力的组成、设计方式及工程边界，进一步明确在 AI Native 应用中，开发人员应该将主要的研发资源投入哪些方面。</p>
+<h2 id="111-重新认识软件功能与业务能力" tabindex="-1">11.1 重新认识软件功能与业务能力<a class="heading-anchor" href="#111-重新认识软件功能与业务能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="从软件功能出发的传统设计" tabindex="-1">从软件功能出发的传统设计<a class="heading-anchor" href="#从软件功能出发的传统设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业希望通过客户管理系统，帮助客户经理识别近期值得重点联系的客户。开发人员可以根据业务人员提出的需求，建设一个客户筛选功能，根据客户资产变化、产品到期情况及近期联系记录等信息，生成一份待联系客户名单。</p>
+<p>在完成这一功能的过程中，开发人员需要建设客户信息查询、资产变化分析、产品到期查询、联系记录获取及客户名单生成等能力，并按照已经确定的业务规则，将这些能力组织成完整的软件功能。</p>
+<p>如果业务人员随后提出新的需求，希望筛选近期资产有所下降、但仍然具有较高业务潜力的客户，开发人员可能需要增加新的筛选条件，或者对已有功能进行调整。只要新的需求超出了原有功能的设计范围，通常就需要通过进一步的开发来满足。</p>
+<p>这种设计方式具有很好的确定性。业务人员能够获得稳定的软件操作体验，开发人员也可以针对已经明确的业务流程进行完整的测试及质量管理。对于需求相对稳定、执行频率较高的业务活动，它仍然是一种非常有效的实现方式。</p>
+<figure class="fig"><img src="../../assets/img/1fa00a62-cb6c-42c9-b227-658cc4ab59fc.svg" alt="围绕预定义软件功能组织业务能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-1</span><span class="fig-txt">围绕预定义软件功能组织业务能力</span></figcaption></figure>
+<h3 id="从业务能力出发的应用设计" tabindex="-1">从业务能力出发的应用设计<a class="heading-anchor" href="#从业务能力出发的应用设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当 AI 具备理解业务需求和组织业务活动的能力之后，我们可以重新审视这个客户管理系统。</p>
+<p>客户信息查询、资产变化分析、产品到期查询及联系记录获取，本身都是具有独立业务价值的能力。虽然这些能力最初可能是为了实现某一个具体的软件功能而开发的，但它们同样可以用于其他业务活动。</p>
+<p>如果应用能够将这些能力以适当的方式提供给 AI，那么当客户经理提出新的客户分析需求时，AI 就有机会根据实际的业务目标，选择和组合相关能力，并形成满足当前需求的分析结果。</p>
+<p>在这个过程中，应用需要开发的内容并没有完全消失。客户数据的管理、资产变化的计算、客户信息的访问控制以及客户名单的保存，仍然需要相应的软件能力来支撑。发生变化的是，这些能力除了服务于已经确定的软件功能之外，还可以用于支持开发时尚未明确的业务活动。</p>
+<figure class="fig"><img src="../../assets/img/ee73c611-4efc-4785-a2a1-2b7cb4a9d1bd.svg" alt="面向不同业务目标的能力组合" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-2</span><span class="fig-txt">面向不同业务目标的能力组合</span></figcaption></figure>
+<p>因此，在设计 AI Native 应用时，我们可以从两个角度认识软件所提供的价值。软件功能体现了应用能够为用户直接提供怎样的业务体验，业务能力则体现了应用能够支持哪些业务活动及操作。</p>
+<p>在过去，这两者通常结合得比较紧密。一个业务能力往往伴随着特定软件功能的建设而出现，并主要在相应的功能范围内使用。当 AI 能够动态组织业务活动时，业务能力的价值便有可能超出原有软件功能的范围。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-1</span><span class="fig-txt">软件功能与业务能力的设计视角</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>软件功能视角</th>
+<th>业务能力视角</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设计起点</td>
+<td>已明确的用户需求</td>
+<td>业务对象及可开展的业务活动</td>
+</tr>
+<tr>
+<td>主要关注</td>
+<td>完整的使用体验</td>
+<td>能力的业务语义及使用条件</td>
+</tr>
+<tr>
+<td>活动组织</td>
+<td>通常由开发人员预先确定</td>
+<td>可以由程序、人或 AI 组织</td>
+</tr>
+<tr>
+<td>复用方式</td>
+<td>通过功能或流程复用</td>
+<td>通过能力的选择与组合复用</td>
+</tr>
+<tr>
+<td>价值体现</td>
+<td>满足已经明确的需求</td>
+<td>支持已有及潜在的业务需求</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这两个设计视角并不相互排斥。一个 AI Native 应用仍然可以提供大量成熟、稳定的传统软件功能，同时将其中适合复用的业务能力提供给 AI 使用。</p>
+<p>应用设计的变化，主要体现在开发人员需要更加关注业务能力本身的建设，使这些能力能够在不同的业务目标和活动组织方式下得到有效利用。</p>
+<h2 id="112-application-foundation-的组成" tabindex="-1">11.2 Application Foundation 的组成<a class="heading-anchor" href="#112-application-foundation-的组成" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>第四章在建立 AI Native 应用基本设计模型时，引入了 Application Foundation 的概念。随着第二篇对业务认知及业务策略研究的展开，我们已经可以进一步明确这一基础能力体系需要承担的工程职责。</p>
+<p>Application Foundation（应用基础能力），是专业业务应用为支持业务活动的开展而提供的基础软件能力集合，包括业务资产的管理、业务操作的执行，以及业务状态和业务约束的维护等。</p>
+<p>它为人、传统程序及 AI 开展业务活动提供共同的业务基础，并不专门服务于某一种交互方式或 AI 执行环境。</p>
+<h3 id="业务资产的管理能力" tabindex="-1">业务资产的管理能力<a class="heading-anchor" href="#业务资产的管理能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>第二篇已经建立了业务数据、业务认知及业务策略的设计基础。在实际的软件系统中，这些业务资产需要通过相应的软件机制进行保存、获取、更新及管理。</p>
+<p>业务数据的管理仍然是专业应用的重要职责。以学习管理应用为例，学生资料、学习任务、作答记录、学习时间及任务完成情况等信息，需要由应用进行可靠的管理。</p>
+<p>业务认知及认知资产的管理，则为应用增加了新的能力要求。开发人员需要根据业务需要，建立认知作用域、认知快照、版本管理、认知资产召回及更新等相关机制。</p>
+<p>这些机制可以由应用自身实现，也可以复用其他认知管理服务。业务认知和业务策略在逻辑架构中具有相对独立的地位，但其存储、版本控制及访问管理能力可以由 Application Foundation 提供或集成。</p>
+<h3 id="业务操作及计算能力" tabindex="-1">业务操作及计算能力<a class="heading-anchor" href="#业务操作及计算能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>专业应用需要提供能够实际完成业务操作的能力。例如创建学习任务、记录学生作答、更新任务状态、发布学习计划，以及计算学习时长和任务完成率等。</p>
+<p>其中一部分能力负责读取业务信息，另一部分能力负责改变业务状态，还有一些能力负责根据已经明确的业务规则进行计算和验证。</p>
+<p>这些能力使 AI 能够在理解业务需求之后，进一步参与实际的业务活动，而不只是生成关于业务活动的文字建议。</p>
+<h3 id="业务状态及约束管理" tabindex="-1">业务状态及约束管理<a class="heading-anchor" href="#业务状态及约束管理" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>业务活动的开展通常需要遵守相应的业务规则。例如，已经完成的学习任务不应被无条件修改，学生的学习记录只能被具有相应权限的人员访问，已经发布的学习计划可能需要通过正式的变更流程进行调整。</p>
+<p>这些要求需要通过应用的软件机制得到保障。即使 AI 在组织业务活动时没有正确理解某项业务约束，应用也应当能够识别不符合要求的操作，并根据实际情况拒绝执行、要求补充信息或进入相应的确认流程。</p>
+<figure class="fig"><img src="../../assets/img/3dd894dd-3925-4b60-a9f9-f73a542f7989.svg" alt="Application Foundation 的基本组成" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-3</span><span class="fig-txt">Application Foundation 的基本组成</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-2</span><span class="fig-txt">应用基础能力及其工程职责</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力类别</th>
+<th>主要职责</th>
+<th>典型实现内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务数据管理</td>
+<td>维护业务事实及历史记录</td>
+<td>数据模型、查询、存储</td>
+</tr>
+<tr>
+<td>业务认知管理</td>
+<td>管理认知的表达及持续演进</td>
+<td>Scope、Snapshot、版本及证据关联</td>
+</tr>
+<tr>
+<td>业务策略与认知资产管理</td>
+<td>支持业务方法的积累及复用</td>
+<td>资产索引、获取、更新及适用范围</td>
+</tr>
+<tr>
+<td>业务操作能力</td>
+<td>执行实际业务活动</td>
+<td>创建、修改、提交、发布等操作</td>
+</tr>
+<tr>
+<td>业务计算能力</td>
+<td>提供可靠的计算及验证结果</td>
+<td>统计、规则计算、数据校验</td>
+</tr>
+<tr>
+<td>业务状态管理</td>
+<td>维护业务对象及活动状态</td>
+<td>生命周期、状态转换、事务</td>
+</tr>
+<tr>
+<td>业务约束及安全管理</td>
+<td>保障业务操作的合法性</td>
+<td>权限、校验、审计及授权</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>上述能力划分主要用于帮助开发人员识别应用需要承担的工程职责，并不要求为每一类能力建设独立的系统组件。</p>
+<p>对于规模较小的应用，一个应用服务和一套数据库就可能承担其中的大部分职责。对于具有复杂业务认知及多个业务参与者的应用，也可以将部分能力逐渐建设为独立的服务。</p>
+<p>在进行应用架构设计时，需要首先明确这些能力的业务职责及相互关系，再根据实际的业务规模、技术条件及管理需求选择相应的工程实现方式。</p>
+<h2 id="113-业务能力的粒度与可组合性" tabindex="-1">11.3 业务能力的粒度与可组合性<a class="heading-anchor" href="#113-业务能力的粒度与可组合性" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>将业务能力提供给 AI 使用时，开发人员需要作出一个非常重要的设计决策：应该以怎样的粒度建设和组织这些能力？</p>
+<p>业务能力的粒度过大，可能会限制 AI 根据实际需求组织业务活动的空间；粒度过小，则可能使原本由专业软件承担的业务逻辑被分散到 AI 的执行过程中，增加业务处理的复杂性及不确定性。</p>
+<h3 id="从业务语义理解能力的粒度" tabindex="-1">从业务语义理解能力的粒度<a class="heading-anchor" href="#从业务语义理解能力的粒度" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>以学习管理应用中的学习任务管理为例，开发人员可以将生成一份完整的周学习计划设计为一个软件能力。使用这一能力时，调用方提供学生信息及计划周期，应用根据预先定义的业务规则生成学习计划。</p>
+<p>这种能力在业务需求相对稳定时具有很高的使用效率，但如果 AI 希望根据学生最新的数学认知和英语学习表现，采用不同的任务设计方式，那么原有能力所封装的固定处理逻辑就可能限制 AI 的发挥空间。</p>
+<p>另一种极端的设计方式，是将数据库中的查询、插入、更新及删除操作直接作为业务能力提供给 AI。虽然这种方式能够提供很大的操作自由度，但 AI 需要自行理解数据结构、数据关系、业务状态及各种约束，并通过多次操作维持业务数据的正确性。</p>
+<p>对于一个专业业务应用而言，更合适的设计通常是以具有独立业务语义的操作作为能力建设的起点。例如创建学习任务草稿、修改待发布任务、提交学习计划及记录学习结果等。</p>
+<p>这些能力具有相对明确的业务含义，同时又可以在不同的学习活动中被灵活使用。AI 不需要了解每一次业务操作涉及哪些数据库表，也不需要自行承担维护业务对象完整性的职责。</p>
+<figure class="fig"><img src="../../assets/img/72933b34-d4ae-4a8a-9051-354e29f4a0cc.svg" alt="不同粒度的业务能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-4</span><span class="fig-txt">不同粒度的业务能力</span></figcaption></figure>
+<h3 id="业务能力的原子性" tabindex="-1">业务能力的原子性<a class="heading-anchor" href="#业务能力的原子性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这里，我们需要从业务角度理解原子性。</p>
+<p>一个业务操作可能包含多次数据查询、计算、数据写入及状态更新，但从业务参与者的角度来看，它应当能够作为一个相对完整的操作被理解及使用。</p>
+<p>例如，创建一项学习任务可能需要建立任务主体、保存题目内容、记录任务所属学生及学科，并初始化相应的任务状态。尽管这些工作涉及多个技术操作，应用仍然可以将其作为一个完整的业务操作提供给调用方。</p>
+<p>如果这些数据之间存在必须同时满足的一致性要求，应用就需要通过事务或其他可靠的工程机制，保障相应的业务完整性。对于涉及外部系统或长时间运行的操作，也可以根据需要采用可追踪的中间状态、补偿或恢复机制。</p>
+<p>业务原子性所关注的是一个业务操作应该维护怎样的完整性边界，而不是要求所有业务操作都必须在一次数据库事务中完成。</p>
+<h3 id="业务能力的可组合性" tabindex="-1">业务能力的可组合性<a class="heading-anchor" href="#业务能力的可组合性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>具有清晰业务语义的能力，可以根据不同的业务目标进行组合。</p>
+<p>例如，AI 在设计学习任务时，可以先获取学生当前的学习认知，再获取适用的学科学习策略，随后设计任务内容并创建任务草稿。对于已经形成的任务草稿，AI 或人类还可以根据检查结果进行修改，并最终完成发布。</p>
+<p>在这个过程中，任务内容如何设计、应该参考哪些学习认知，以及应该选择何种训练方法，可以根据实际的业务需求发生变化。但创建任务、检查状态及发布任务等业务操作仍然可以保持相对稳定。</p>
+<figure class="fig"><img src="../../assets/img/683774da-12b2-4b6e-aca2-c0bb59a5e5a7.svg" alt="通过稳定的业务操作支持不同任务设计方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-5</span><span class="fig-txt">通过稳定的业务操作支持不同任务设计方式</span></figcaption></figure>
+<p>业务能力的可组合性并不意味着任意能力都可以按照任意顺序执行。某些能力只有在特定业务状态下才允许使用，某些业务操作必须满足相应的前置条件，这些约束需要由应用明确表达并可靠执行。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-3</span><span class="fig-txt">业务能力粒度的比较</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力粒度</th>
+<th>典型示例</th>
+<th>主要特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整业务功能</td>
+<td>自动生成并发布周计划</td>
+<td>使用简单，但动态调整空间可能受限</td>
+</tr>
+<tr>
+<td>业务语义操作</td>
+<td>创建任务草稿、发布任务</td>
+<td>具有明确业务含义，便于灵活组合</td>
+</tr>
+<tr>
+<td>底层技术操作</td>
+<td>数据表插入、字段更新</td>
+<td>操作灵活，但调用方需要承担更多业务逻辑</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>应用不必只选择其中一种粒度。对于频繁使用、逻辑稳定的业务活动，可以继续提供较高层次的完整业务功能；对于需要灵活组织的业务活动，可以提供具有明确语义的基础能力；底层技术操作则可以作为应用内部实现的一部分，或者在受控的专业场景中使用。</p>
+<p class="keyline">适合 AI 使用的业务能力，不一定是粒度最小的能力，而是能够在保持业务完整性的同时，为业务活动提供适当组织空间的能力。</p>
+<h2 id="114-业务能力与活动组织方式的分离" tabindex="-1">11.4 业务能力与活动组织方式的分离<a class="heading-anchor" href="#114-业务能力与活动组织方式的分离" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>传统的软件开发已经形成了许多关于业务逻辑复用的成熟设计方法。通过服务层、领域模型及模块化设计等方式，开发人员可以使不同的软件功能共享相同的底层业务逻辑。</p>
+<p>AI Native 应用可以继承这些设计经验，但需要进一步扩大业务能力的使用范围。在传统应用中，业务能力通常由开发人员通过程序代码或预定义流程进行组织；而在 AI Native 应用中，AI 也可能成为这些业务能力的组织者。</p>
+<h3 id="多种业务活动组织方式" tabindex="-1">多种业务活动组织方式<a class="heading-anchor" href="#多种业务活动组织方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个设备管理系统需要定期检查服务器的运行情况。对于常规的设备巡检，开发人员可以设计一个定时执行的程序，依次获取设备状态、检查磁盘空间、计算资源使用情况并生成巡检结果。</p>
+<p>当某台服务器出现异常时，AI 可以根据已经获得的信息，进一步查询相关设备的运行状态、历史监测数据及近期变更记录，并根据中间分析结果决定接下来需要执行哪些检查操作。</p>
+<p>这两类业务活动具有不同的组织方式。前者具有较为明确的执行流程，后者则需要根据实际情况动态调整处理过程。但它们所使用的设备状态查询、监测数据获取及运行记录查询等基础能力，可以由同一个设备管理应用提供。</p>
+<figure class="fig"><img src="../../assets/img/f8b72800-7569-4eb9-bb35-a83176805a69.svg" alt="多种活动组织方式共享业务能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-6</span><span class="fig-txt">多种活动组织方式共享业务能力</span></figcaption></figure>
+<p>将这些能力设计为相对独立的业务操作，可以使应用在保留传统自动化能力的同时，为 AI 参与更多业务活动提供相应的基础。</p>
+<h3 id="业务流程与业务约束" tabindex="-1">业务流程与业务约束<a class="heading-anchor" href="#业务流程与业务约束" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>业务活动组织方式的变化，也使我们需要重新认识业务流程中的不同组成部分。</p>
+<p>例如，在设备异常处理过程中，先检查网络连接，还是先检查资源使用情况，可以根据已经获得的信息灵活决定。但如果处理过程涉及重启生产服务器，则可能需要经过明确的授权及审批程序。</p>
+<p>前一类流程体现的是一种业务处理方法，可以随着实际情况发生变化；后一类流程则体现了必须遵守的业务约束，需要通过相应的软件机制予以保障。</p>
+<p>在传统软件中，这两类要求可能共同存在于同一段程序代码或同一个工作流定义中。当 AI 开始参与业务活动的组织时，开发人员需要识别其中哪些活动顺序可以灵活调整，哪些业务条件必须始终得到满足。</p>
+<figure class="fig"><img src="../../assets/img/b377372b-86c0-40de-8c4e-834754a0a786.svg" alt="活动组织的灵活性与业务约束" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-7</span><span class="fig-txt">活动组织的灵活性与业务约束</span></figcaption></figure>
+<p>一个具有良好业务语义的能力，可以将相关的业务约束封装在自身的执行过程中。例如重启服务器的操作可以要求调用方提供具有相应授权的身份及已经批准的操作凭证。如果相关条件不满足，应用就拒绝执行这项操作。</p>
+<p>这样，无论该操作由传统程序、AI 还是人类通过用户界面发起，相应的业务约束都能够得到一致的执行。</p>
+<h3 id="保留成熟的业务流程" tabindex="-1">保留成熟的业务流程<a class="heading-anchor" href="#保留成熟的业务流程" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>并非所有的业务流程都适合交由 AI 动态组织。</p>
+<p>对于业务规则已经十分明确、执行过程相对稳定，并且需要大量重复处理的业务活动，传统程序及工作流通常能够以较低的成本提供稳定、可靠的执行能力。</p>
+<p>例如，定期计算设备可用率、生成符合固定标准的财务统计结果，以及处理已经定义清楚的任务状态转换等，都可以继续由传统程序完成。</p>
+<p>在必要时，应用还可以将完整的成熟业务流程作为一种较高层次的业务能力提供给 AI。AI 根据任务需要决定是否使用这一能力，而具体的处理过程仍然由原有的软件机制负责。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-4</span><span class="fig-txt">不同业务活动组织方式的适用条件</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组织方式</th>
+<th>适用条件</th>
+<th>典型特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统程序或工作流</td>
+<td>处理规则明确、过程相对稳定</td>
+<td>确定性较强，适合重复执行</td>
+</tr>
+<tr>
+<td>AI 动态组织</td>
+<td>目标或处理路径存在较大变化</td>
+<td>根据实际信息调整活动</td>
+</tr>
+<tr>
+<td>人机协作</td>
+<td>需要人工判断、确认或专业指导</td>
+<td>结合人类判断与 AI 分析</td>
+</tr>
+<tr>
+<td>混合执行</td>
+<td>部分活动稳定，部分活动需要灵活组织</td>
+<td>AI 选择或组合已有流程及能力</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>应用架构需要支持这些不同方式的协作，并为它们提供共同的业务能力及业务约束。</p>
+<p>随着业务方法逐渐成熟，一些最初由 AI 动态组织的活动，也可以进一步转化为相对稳定的软件功能或工作流。这种业务活动组织方式的持续演进，将在本书后续章节中进一步研究。</p>
+<h2 id="115-为-ai-提供可靠的业务执行结果" tabindex="-1">11.5 为 AI 提供可靠的业务执行结果<a class="heading-anchor" href="#115-为-ai-提供可靠的业务执行结果" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI 在组织业务活动时，需要根据已经获得的信息不断作出判断。因此，业务应用除了需要提供相应的操作能力之外，还需要使这些操作产生能够被 AI 正确理解及使用的执行结果。</p>
+<p>对于传统软件而言，一个业务操作的返回结果通常由已经明确的程序逻辑进行处理。开发人员可以预先知道调用方接下来需要哪些数据，以及如何处理各种异常情况。</p>
+<p>当调用方是 AI 时，同一个业务操作可能服务于多种不同的业务目标。应用需要更加关注返回结果本身的业务含义，使 AI 能够根据实际的执行情况决定后续活动。</p>
+<h3 id="表达业务事实及执行结果" tabindex="-1">表达业务事实及执行结果<a class="heading-anchor" href="#表达业务事实及执行结果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 根据学生近期的学习表现设计了一项数学训练任务，并调用学习管理应用提供的能力创建任务草稿。</p>
+<p>如果应用只返回一个表示成功的状态码，那么 AI 虽然能够知道操作没有出现明显错误，却可能无法确定新建任务的标识、当前状态及后续可以开展的操作。</p>
+<p>如果应用能够返回相应的业务对象信息，AI 就可以利用这些信息进一步检查任务内容、修改任务草稿，或者在满足相关条件后请求发布。</p>
+<p>这并不要求业务应用在每次操作后返回全部业务信息。应用可以根据操作的业务语义，提供足以支持后续活动的必要结果，并允许调用方按需获取更完整的信息。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-5</span><span class="fig-txt">业务操作返回结果的示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>结果内容</th>
+<th>示例</th>
+<th>业务意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行状态</td>
+<td>创建成功</td>
+<td>说明本次操作的执行结果</td>
+</tr>
+<tr>
+<td>业务对象标识</td>
+<td>Task-1024</td>
+<td>支持后续访问及操作</td>
+</tr>
+<tr>
+<td>当前业务状态</td>
+<td>Draft</td>
+<td>说明任务尚未正式发布</td>
+</tr>
+<tr>
+<td>业务版本</td>
+<td>V1</td>
+<td>支持后续修改及一致性控制</td>
+</tr>
+<tr>
+<td>必要的检查结果</td>
+<td>已保存，尚未完成内容审核</td>
+<td>区分数据保存与业务质量确认</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里特别需要注意的是，一个业务操作执行成功，并不意味着其业务目标已经实现。</p>
+<p>学习任务成功保存，只能说明应用完成了相应的数据管理操作，不能直接说明任务内容已经符合教学要求，也不能证明学生通过该任务获得了学习效果。应用需要保持不同层次结果的语义清晰，使 AI 及人类能够正确理解当前的业务状态。</p>
+<h3 id="使业务异常成为可理解的信息" tabindex="-1">使业务异常成为可理解的信息<a class="heading-anchor" href="#使业务异常成为可理解的信息" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在动态业务活动中，AI 提出的操作请求可能不满足应用的业务要求。例如，它可能尝试修改已经发布的学习任务，或者在任务内容尚未通过必要检查时请求发布。</p>
+<p>应用需要可靠地阻止不符合业务约束的操作，同时提供具有明确业务含义的异常信息。</p>
+<p>例如，当 AI 请求修改一个已经发布的学习任务时，应用可以返回当前任务的业务状态、操作无法执行的原因，以及根据业务规则允许采用的变更方式。</p>
+<p>通过获得这些信息，AI 有机会调整当前的执行方案。如果相应的调整需要人类授权或者涉及无法自行判断的问题，AI 也可以将有关情况提供给人类处理。</p>
+<figure class="fig"><img src="../../assets/img/1bd7fc73-9e15-4d45-aaf7-e1127924d62d.svg" alt="业务执行结果及异常支持后续活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-8</span><span class="fig-txt">业务执行结果及异常支持后续活动</span></figcaption></figure>
+<p>在设计异常信息时，也需要考虑业务安全及信息访问边界。对于调用方没有权限访问的业务对象，应用不能为了帮助 AI 分析异常而泄露相应的业务信息。业务异常的可理解性仍然需要建立在合法授权的基础上。</p>
+<h3 id="保障重复操作及异常恢复" tabindex="-1">保障重复操作及异常恢复<a class="heading-anchor" href="#保障重复操作及异常恢复" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 在持续开展任务的过程中，可能由于网络异常、执行中断或任务恢复而再次请求某项业务操作。如果应用无法识别这些重复请求，就可能产生重复创建学习任务、重复发布业务记录等问题。</p>
+<p>对于可能改变业务状态的重要操作，开发人员需要考虑幂等性、业务对象版本检查、执行结果查询及必要的恢复机制。</p>
+<p>例如，创建学习任务的能力可以支持业务请求标识，使应用能够识别同一业务请求的重复提交。修改学习任务时，可以根据调用方提供的业务版本检查当前数据是否已经发生变化。</p>
+<figure class="fig"><img src="../../assets/img/934f720b-127c-42e8-b18d-d6e08a9c789d.svg" alt="执行结果不确定时的业务状态确认" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-9</span><span class="fig-txt">执行结果不确定时的业务状态确认</span></figcaption></figure>
+<p>这些都是传统软件工程中已经存在的设计方法，但当 AI 能够自主组织较长的业务活动时，它们的应用场景会变得更加广泛。AI 执行过程中的不确定性，不应被简单转移到业务数据及业务状态的管理过程中。</p>
+<p>专业应用需要提供可靠的业务事实及执行结果，使 AI 可以在实际业务状态的基础上继续开展活动，而不是依赖自己对操作是否成功的推测。</p>
+<h2 id="116-应用基础能力的工程组织" tabindex="-1">11.6 应用基础能力的工程组织<a class="heading-anchor" href="#116-应用基础能力的工程组织" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在明确应用基础能力的组成及设计原则之后，开发人员需要进一步考虑如何在实际的软件架构中组织这些能力。</p>
+<p>对于已经具有成熟技术架构的传统应用，引入 AI 并不意味着需要重新建设全部业务能力。许多应用已经通过服务层、领域模型及业务接口等方式，实现了业务逻辑与用户界面的相对分离。这些已有的工程能力可以成为建设 AI Native 应用的重要基础。</p>
+<h3 id="在已有应用架构上扩展" tabindex="-1">在已有应用架构上扩展<a class="heading-anchor" href="#在已有应用架构上扩展" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个传统的学习管理应用已经具有相对完整的前端界面、后端业务服务及数据库。用户可以通过界面创建学习任务、记录学习结果及查看学习历史，而具体的业务操作由后端服务负责执行。</p>
+<p>为了使 AI 能够参与这些业务活动，开发人员可以首先检查现有的业务服务是否具有足够清晰的业务语义，以及是否能够在原有用户界面之外被独立使用。</p>
+<p>如果相关能力已经具备，那么应用只需要通过适当的接口将其提供给 AI 使用。如果现有的业务操作与特定界面或处理流程存在较强的耦合，则可以根据实际的业务需求，对其中需要复用的部分进行适当调整。</p>
+<p>在这个过程中，原有的用户界面和业务功能仍然可以继续使用。应用不需要为了引入 AI 而放弃已经成熟的软件功能，也不需要同时对所有已有能力进行改造。</p>
+<figure class="fig"><img src="../../assets/img/ac721f60-2b4d-4dc1-83d9-c140b216667e.svg" alt="在已有业务架构上扩展 AI 使用方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-10</span><span class="fig-txt">在已有业务架构上扩展 AI 使用方式</span></figcaption></figure>
+<p>随着 AI 参与的业务活动不断增加，开发人员可以根据实际的能力使用情况，逐步完善业务能力的组织方式。</p>
+<h3 id="逻辑职责与物理实现" tabindex="-1">逻辑职责与物理实现<a class="heading-anchor" href="#逻辑职责与物理实现" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>第二篇研究了业务认知、认知作用域、认知投影及认知资产等设计概念。这些概念所表达的是应用需要具备的业务及认知管理能力，但并没有规定它们必须采用何种数据库、数据结构及服务架构实现。</p>
+<p>例如，一个个人学习管理应用可以在已有的数据库中增加认知快照及认知资产相关的数据结构，并通过应用自身的业务服务提供相应的管理能力。</p>
+<p>对于一个需要支持多个专业业务应用的企业系统，则可以考虑建设相对独立的认知管理服务，由不同应用通过标准接口使用相关能力。</p>
+<p>这两种实现方式在逻辑上都可以支持业务认知的持久化、召回及更新，但在部署复杂度、访问边界、资源复用及系统管理成本等方面存在差异。</p>
+<figure class="fig"><img src="../../assets/img/b4e58298-e45e-4509-a865-793615eec823.svg" alt="应用基础能力的不同工程组织方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-11</span><span class="fig-txt">应用基础能力的不同工程组织方式</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-6</span><span class="fig-txt">不同工程组织方式的适用条件</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组织方式</th>
+<th>主要特点</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用内部集成</td>
+<td>在已有业务服务中增加相关能力</td>
+<td>单一应用、规模较小、业务边界明确</td>
+</tr>
+<tr>
+<td>应用内部模块化</td>
+<td>按逻辑职责组织相对独立的模块</td>
+<td>能力逐渐增加，需要独立维护及测试</td>
+</tr>
+<tr>
+<td>独立服务集成</td>
+<td>通过服务接口复用认知或其他业务能力</td>
+<td>多应用共享、独立管理或隔离需求明显</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>应用基础能力的建设应当尽可能利用已有的技术体系。独立服务可以带来能力复用和管理边界方面的价值，但也可能引入额外的网络通信、权限管理、数据一致性及运行维护成本。</p>
+<p>因此，开发人员可以根据业务需求选择能够满足当前要求的实现方式，并为后续可能发生的能力扩展保留合理的演进空间。</p>
+<h3 id="区分业务能力与-ai-集成机制" tabindex="-1">区分业务能力与 AI 集成机制<a class="heading-anchor" href="#区分业务能力与-ai-集成机制" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在工程实现中，还需要尽可能保持应用基础能力与具体 AI 集成机制之间的独立性。</p>
+<p>例如，学习管理应用的任务创建能力，其业务语义应当由学习任务本身的业务要求决定。这个能力是否通过 MCP 提供给 AI，或者由某个 AI Harness 通过其他接口调用，不应该改变任务创建操作本身的业务含义及完整性要求。</p>
+<p>开发人员可以在已有业务服务之外建设相应的适配机制，根据不同的调用方式完成参数转换、身份传递、能力描述及结果表达等工作。</p>
+<figure class="fig"><img src="../../assets/img/262d7bc6-5d84-4d12-8cc6-70f0b1420f82.svg" alt="业务能力与不同集成方式的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-12</span><span class="fig-txt">业务能力与不同集成方式的关系</span></figcaption></figure>
+<p>这种设计使应用能够在保持核心业务能力相对稳定的同时，适应 AI 技术体系的持续变化。当新的 AI 执行环境、客户端或连接协议出现时，应用可以根据需要扩展相应的集成机制，而不必重新实现已有的业务能力。</p>
+<p>对于一些规模较小的应用，业务能力与集成机制也可以在同一个程序中实现。需要保持的是职责之间的合理区分，而不是形式上的组件数量。</p>
+<p>通过这样的工程组织方式，Application Foundation 可以逐渐成为一个相对稳定的业务能力基础，为传统软件功能、AI 执行及后续可能出现的应用形态提供共同支持。</p>
+<h2 id="117-学习管理应用的基础能力设计" tabindex="-1">11.7 学习管理应用的基础能力设计<a class="heading-anchor" href="#117-学习管理应用的基础能力设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在前两篇中，我们已经围绕学习管理应用建立了相对完整的业务设计模型。应用除了管理学生的学习任务及学习记录之外，还能够积累关于学生的学习认知，支持跨学科认知组合、面向不同业务参与者的认知投影，以及学科学习方法的持续演进。</p>
+<p>现在，我们可以进一步从工程建设的角度审视这些设计，明确学习管理应用究竟需要提供哪些基础能力，以及如何通过这些能力支持不同的业务活动。</p>
+<h3 id="从业务活动识别基础能力" tabindex="-1">从业务活动识别基础能力<a class="heading-anchor" href="#从业务活动识别基础能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>以英语阅读训练为例，第二篇研究了如何根据学生的阅读表现，逐渐形成对其阅读能力的认识，并通过重点句、关键词及答案依据等过程信息，进一步分析学生使用阅读方法的情况。</p>
+<p>为了支持这些业务活动，应用首先需要具备学习任务及学习结果的管理能力。它需要能够保存阅读材料、题目及学生作答情况，并允许在适当的任务类型中记录相应的过程信息。</p>
+<p>在此基础上，应用还需要提供学生学习认知的获取及更新能力，使 AI 能够利用已经形成的认识设计后续任务，并在学生完成训练之后，根据实际证据提出相应的认知更新建议。</p>
+<p>至于不同阶段的阅读材料如何选择、需要提供怎样的训练提示，以及如何评价学生能否独立使用阅读方法，则可以结合已经积累的学科学习策略，由 AI 根据实际需求进行组织。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-7</span><span class="fig-txt">学习管理活动及其基础能力需求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务活动</th>
+<th>需要使用的基础能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析近期学习情况</td>
+<td>获取学习任务、作答记录及过程证据</td>
+</tr>
+<tr>
+<td>了解学生当前学习认知</td>
+<td>获取相关 Context 及认知证据</td>
+</tr>
+<tr>
+<td>设计新的阅读训练</td>
+<td>获取适用学习策略、创建任务草稿</td>
+</tr>
+<tr>
+<td>检查训练任务</td>
+<td>获取草稿内容、执行必要的确定性检查</td>
+</tr>
+<tr>
+<td>正式开展学习任务</td>
+<td>发布任务、管理任务状态</td>
+</tr>
+<tr>
+<td>评价学习结果</td>
+<td>获取学生作答及相关过程信息</td>
+</tr>
+<tr>
+<td>继承新的学习认知</td>
+<td>更新 Context、维护认知版本及证据</td>
+</tr>
+<tr>
+<td>完善学习方法</td>
+<td>获取及更新认知资产，管理策略状态</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>从这些业务活动中，我们可以发现，同一类基础能力可以服务于多个学科及不同的学习管理场景。应用不需要为数学训练、英语阅读训练及综合学习计划分别建设完整的数据管理及任务管理系统。</p>
+<h3 id="建立具有适当扩展能力的业务模型" tabindex="-1">建立具有适当扩展能力的业务模型<a class="heading-anchor" href="#建立具有适当扩展能力的业务模型" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了使基础能力能够支持不同的学习活动，开发人员需要进一步考虑业务模型的设计。</p>
+<p>例如，学习任务管理可以具有相对稳定的业务属性，包括任务标识、所属学生、学科、任务类型、任务状态及相关时间信息。同时，不同类型的任务可以具有各自需要表达的内容及结果结构。</p>
+<p>数学计算训练可能需要保存算式、解题过程及计算结果，英语阅读训练可能需要保存阅读材料、题目、答案及相关的阅读过程信息。</p>
+<p>如果应用为每一种学习活动建设完全独立的数据管理机制，将会增加大量重复的开发及维护工作。但如果应用将所有学习内容都简单地保存为缺乏结构的文本，也可能使学习记录的查询、评价、统计及后续处理变得困难。</p>
+<p>一种可考虑的设计方式，是建立相对稳定的任务主体及生命周期管理机制，同时根据不同任务类型提供适当的内容结构和结果表达能力。</p>
+<figure class="fig"><img src="../../assets/img/cb6fc18d-ee7b-49c5-9896-92ddc6825f50.svg" alt="共用任务主体与可扩展的任务内容" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-13</span><span class="fig-txt">共用任务主体与可扩展的任务内容</span></figcaption></figure>
+<p>这种设计可以使不同学科共享任务管理及状态管理等基础能力，同时保留对专业学习活动进行准确表达的空间。具体采用关系型数据结构、类型化内容、JSON 或独立扩展表，应根据实际的数据查询、校验及管理需求确定。</p>
+<p>这里需要特别注意的是，应用已经具有灵活的任务内容表达能力，并不意味着所有新的学习活动都能够通过 AI 自动实现。例如，当学习训练需要支持阅读文本中的重点句选择和关键词标记时，应用可能仍然需要提供相应的交互组件及过程信息记录能力。</p>
+<p>AI 可以利用已有能力设计新的训练方式，但如果业务需求超出了当前应用能够表达和执行的范围，开发人员仍然需要建设新的业务基础能力。</p>
+<h3 id="从持续演进的业务需求中识别研发投入方向" tabindex="-1">从持续演进的业务需求中识别研发投入方向<a class="heading-anchor" href="#从持续演进的业务需求中识别研发投入方向" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设学习管理应用已经能够管理阅读任务、学生答案及基本评价结果。现在希望通过记录学生的阅读依据，进一步了解学生是如何获得答案的。</p>
+<p>开发人员可以从这一需求中识别出几项具有独立价值的基础能力：</p>
+<ul>
+<li>支持将学生选择的重点句或关键词关联到相应的阅读材料。</li>
+<li>支持建立答案与阅读依据之间的关联。</li>
+<li>支持保存相应的学习过程证据，并在后续评价时重新获取。</li>
+<li>支持在不同任务中区分是否提供了阅读方法提示。</li>
+</ul>
+<p>完成这些能力的建设之后，AI 可以根据学生的实际情况，设计包含不同程度提示的阅读任务，并利用获得的学习过程证据形成进一步的学习认知。</p>
+<p>对于如何评价学生的阅读方法、什么时候应该减少提示，以及应该根据怎样的表现调整下一阶段训练等问题，应用可以结合已有的认知及学科学习策略，支持 AI 进行动态判断。</p>
+<figure class="fig"><img src="../../assets/img/ba301768-d119-406b-9ee9-c5fdf696d1bb.svg" alt="新的业务基础能力扩大 AI 可组织的学习活动范围" loading="lazy" decoding="async"><figcaption><span class="fig-no">图11-14</span><span class="fig-txt">新的业务基础能力扩大 AI 可组织的学习活动范围</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表11-8</span><span class="fig-txt">阅读训练需求中的研发职责划分</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务需求</th>
+<th>需要建设或完善的软件能力</th>
+<th>可以由 AI 结合业务认知开展的活动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记录阅读依据</td>
+<td>文本标记、依据关联、过程记录</td>
+<td>判断需要观察哪些阅读行为</td>
+</tr>
+<tr>
+<td>设计不同阶段的训练</td>
+<td>任务内容表达及配置管理</td>
+<td>选择训练材料及提示方式</td>
+</tr>
+<tr>
+<td>评价阅读过程</td>
+<td>获取作答及过程证据</td>
+<td>分析学生使用阅读方法的表现</td>
+</tr>
+<tr>
+<td>逐步减少训练提示</td>
+<td>支持不同提示配置及记录</td>
+<td>根据证据提出阶段性调整建议</td>
+</tr>
+<tr>
+<td>继承有效学习方法</td>
+<td>Context 及认知资产管理</td>
+<td>提炼、试用及评价学习策略</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里所展示的是学习管理应用的一种候选设计。通过引入这些能力，应用能够获得更多关于学习过程的信息，并支持 AI 组织更加丰富的训练活动。但这些活动能否实际改善学生的阅读能力，仍然需要通过后续的学习表现进行观察及验证。</p>
+<p>这一案例也进一步说明了 Application Foundation 在 AI Native 应用演进中的作用。开发人员可以将更多研发资源投入具有长期业务价值的基础能力，使这些能力能够被不同的软件功能及 AI 业务活动反复利用。</p>
+<p>在明确应用需要提供哪些基础能力之后，接下来需要解决的问题，就是如何使 AI 能够理解这些能力的业务含义，并在实际开展业务活动时正确地使用它们。这将成为下一章研究面向 AI 的业务能力接口的主要内容。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-3-architecture/chapter-10/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十章　认识 AI 应用的基本技术体系</span>
+<span class="pager-kind">第三篇 · 第 10 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/chapter-12/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第十二章　面向 AI 的业务能力接口</span>
+<span class="pager-kind">第三篇 · 第 12 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#111-重新认识软件功能与业务能力" data-toc-id="111-重新认识软件功能与业务能力">11.1 重新认识软件功能与业务能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从软件功能出发的传统设计" data-toc-id="从软件功能出发的传统设计">从软件功能出发的传统设计</a></li>
+<li><a class="toc-link toc-l3" href="#从业务能力出发的应用设计" data-toc-id="从业务能力出发的应用设计">从业务能力出发的应用设计</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#112-application-foundation-的组成" data-toc-id="112-application-foundation-的组成">11.2 Application Foundation 的组成</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务资产的管理能力" data-toc-id="业务资产的管理能力">业务资产的管理能力</a></li>
+<li><a class="toc-link toc-l3" href="#业务操作及计算能力" data-toc-id="业务操作及计算能力">业务操作及计算能力</a></li>
+<li><a class="toc-link toc-l3" href="#业务状态及约束管理" data-toc-id="业务状态及约束管理">业务状态及约束管理</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#113-业务能力的粒度与可组合性" data-toc-id="113-业务能力的粒度与可组合性">11.3 业务能力的粒度与可组合性</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务语义理解能力的粒度" data-toc-id="从业务语义理解能力的粒度">从业务语义理解能力的粒度</a></li>
+<li><a class="toc-link toc-l3" href="#业务能力的原子性" data-toc-id="业务能力的原子性">业务能力的原子性</a></li>
+<li><a class="toc-link toc-l3" href="#业务能力的可组合性" data-toc-id="业务能力的可组合性">业务能力的可组合性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#114-业务能力与活动组织方式的分离" data-toc-id="114-业务能力与活动组织方式的分离">11.4 业务能力与活动组织方式的分离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#多种业务活动组织方式" data-toc-id="多种业务活动组织方式">多种业务活动组织方式</a></li>
+<li><a class="toc-link toc-l3" href="#业务流程与业务约束" data-toc-id="业务流程与业务约束">业务流程与业务约束</a></li>
+<li><a class="toc-link toc-l3" href="#保留成熟的业务流程" data-toc-id="保留成熟的业务流程">保留成熟的业务流程</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#115-为-ai-提供可靠的业务执行结果" data-toc-id="115-为-ai-提供可靠的业务执行结果">11.5 为 AI 提供可靠的业务执行结果</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#表达业务事实及执行结果" data-toc-id="表达业务事实及执行结果">表达业务事实及执行结果</a></li>
+<li><a class="toc-link toc-l3" href="#使业务异常成为可理解的信息" data-toc-id="使业务异常成为可理解的信息">使业务异常成为可理解的信息</a></li>
+<li><a class="toc-link toc-l3" href="#保障重复操作及异常恢复" data-toc-id="保障重复操作及异常恢复">保障重复操作及异常恢复</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#116-应用基础能力的工程组织" data-toc-id="116-应用基础能力的工程组织">11.6 应用基础能力的工程组织</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#在已有应用架构上扩展" data-toc-id="在已有应用架构上扩展">在已有应用架构上扩展</a></li>
+<li><a class="toc-link toc-l3" href="#逻辑职责与物理实现" data-toc-id="逻辑职责与物理实现">逻辑职责与物理实现</a></li>
+<li><a class="toc-link toc-l3" href="#区分业务能力与-ai-集成机制" data-toc-id="区分业务能力与-ai-集成机制">区分业务能力与 AI 集成机制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#117-学习管理应用的基础能力设计" data-toc-id="117-学习管理应用的基础能力设计">11.7 学习管理应用的基础能力设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动识别基础能力" data-toc-id="从业务活动识别基础能力">从业务活动识别基础能力</a></li>
+<li><a class="toc-link toc-l3" href="#建立具有适当扩展能力的业务模型" data-toc-id="建立具有适当扩展能力的业务模型">建立具有适当扩展能力的业务模型</a></li>
+<li><a class="toc-link toc-l3" href="#从持续演进的业务需求中识别研发投入方向" data-toc-id="从持续演进的业务需求中识别研发投入方向">从持续演进的业务需求中识别研发投入方向</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

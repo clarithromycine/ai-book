@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章　业务认知的划分与组合 · AI Native 应用开发框架</title>
+<meta name="description" content="在前面两章中，我们研究了业务认知如何形成，以及如何通过 Context 对业务认知进行持续管理。这使软件能够将人和 AI 在业务活动中取得的认知成果保存下来，并在后续的业务活动中加…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第七章　业务认知的划分与组合 · AI Native 应用开发框架">
+<meta property="og:description" content="在前面两章中，我们研究了业务认知如何形成，以及如何通过 Context 对业务认知进行持续管理。这使软件能够将人和 AI 在业务活动中取得的认知成果保存下来，并在后续的业务活动中加…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a><span class="crumb-sep">/</span><span>第 7 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第七章　业务认知的划分与组合</h1>
+        
+        <p class="doc-meta">约 17,163 字 · 阅读约 41 分钟 · 21 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#71-为什么需要划分业务认知" data-toc-id="71-为什么需要划分业务认知">7.1 为什么需要划分业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不同业务对象具有独立的认知演进过程" data-toc-id="不同业务对象具有独立的认知演进过程">不同业务对象具有独立的认知演进过程</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知的划分并不总是与数据划分一致" data-toc-id="业务认知的划分并不总是与数据划分一致">业务认知的划分并不总是与数据划分一致</a></li>
+<li><a class="toc-link toc-l3" href="#认识认知作用域" data-toc-id="认识认知作用域">认识认知作用域</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#72-如何划分认知作用域" data-toc-id="72-如何划分认知作用域">7.2 如何划分认知作用域</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务对象出发划分认知" data-toc-id="从业务对象出发划分认知">从业务对象出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#从业务活动的目标出发划分认知" data-toc-id="从业务活动的目标出发划分认知">从业务活动的目标出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#从认知主体出发划分认知" data-toc-id="从认知主体出发划分认知">从认知主体出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#如何确定认知作用域的管理粒度" data-toc-id="如何确定认知作用域的管理粒度">如何确定认知作用域的管理粒度</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#73-认知作用域的归属与演进" data-toc-id="73-认知作用域的归属与演进">7.3 认知作用域的归属与演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#认知的形成者与认知的归属" data-toc-id="认知的形成者与认知的归属">认知的形成者与认知的归属</a></li>
+<li><a class="toc-link toc-l3" href="#认知归属与认知使用" data-toc-id="认知归属与认知使用">认知归属与认知使用</a></li>
+<li><a class="toc-link toc-l3" href="#认知作用域也需要随着业务演进" data-toc-id="认知作用域也需要随着业务演进">认知作用域也需要随着业务演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#74-如何组合不同作用域的认知" data-toc-id="74-如何组合不同作用域的认知">7.4 如何组合不同作用域的认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从认知的独立管理走向组合利用" data-toc-id="从认知的独立管理走向组合利用">从认知的独立管理走向组合利用</a></li>
+<li><a class="toc-link toc-l3" href="#根据业务目标组织认知" data-toc-id="根据业务目标组织认知">根据业务目标组织认知</a></li>
+<li><a class="toc-link toc-l3" href="#认知组合需要保持原有的业务含义" data-toc-id="认知组合需要保持原有的业务含义">认知组合需要保持原有的业务含义</a></li>
+<li><a class="toc-link toc-l3" href="#在认知组合过程中保持管理边界" data-toc-id="在认知组合过程中保持管理边界">在认知组合过程中保持管理边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#75-从认知组合到认知涌现" data-toc-id="75-从认知组合到认知涌现">7.5 从认知组合到认知涌现</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从不同业务认知中发现新的关系" data-toc-id="从不同业务认知中发现新的关系">从不同业务认知中发现新的关系</a></li>
+<li><a class="toc-link toc-l3" href="#从多个业务实践中发现共性" data-toc-id="从多个业务实践中发现共性">从多个业务实践中发现共性</a></li>
+<li><a class="toc-link toc-l3" href="#认识认知涌现" data-toc-id="认识认知涌现">认识认知涌现</a></li>
+<li><a class="toc-link toc-l3" href="#为认知涌现创造条件" data-toc-id="为认知涌现创造条件">为认知涌现创造条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#76-组合产生的新认知如何管理" data-toc-id="76-组合产生的新认知如何管理">7.6 组合产生的新认知如何管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#为新认知寻找合适的管理边界" data-toc-id="为新认知寻找合适的管理边界">为新认知寻找合适的管理边界</a></li>
+<li><a class="toc-link toc-l3" href="#保留新认知与原有认知之间的联系" data-toc-id="保留新认知与原有认知之间的联系">保留新认知与原有认知之间的联系</a></li>
+<li><a class="toc-link toc-l3" href="#从认知上收到认知反馈" data-toc-id="从认知上收到认知反馈">从认知上收到认知反馈</a></li>
+<li><a class="toc-link toc-l3" href="#逐渐形成相互关联的认知资产" data-toc-id="逐渐形成相互关联的认知资产">逐渐形成相互关联的认知资产</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#77-为应用建立多作用域认知能力" data-toc-id="77-为应用建立多作用域认知能力">7.7 为应用建立多作用域认知能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据学习管理需求细分认知作用域" data-toc-id="根据学习管理需求细分认知作用域">根据学习管理需求细分认知作用域</a></li>
+<li><a class="toc-link toc-l3" href="#通过认知组合重新认识学生的学习特点" data-toc-id="通过认知组合重新认识学生的学习特点">通过认知组合重新认识学生的学习特点</a></li>
+<li><a class="toc-link toc-l3" href="#从学科学习认知走向综合学习认知" data-toc-id="从学科学习认知走向综合学习认知">从学科学习认知走向综合学习认知</a></li>
+<li><a class="toc-link toc-l3" href="#从学生的学习认知走向教学方法研究" data-toc-id="从学生的学习认知走向教学方法研究">从学生的学习认知走向教学方法研究</a></li>
+<li><a class="toc-link toc-l3" href="#让认知组织方式随着业务需求演进" data-toc-id="让认知组织方式随着业务需求演进">让认知组织方式随着业务需求演进</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在前面两章中，我们研究了业务认知如何形成，以及如何通过 Context 对业务认知进行持续管理。这使软件能够将人和 AI 在业务活动中取得的认知成果保存下来，并在后续的业务活动中加以利用。但是，一个实际的应用通常需要管理多个业务对象，支持不同的业务人员开展工作，并且同时处理多个具有不同目标的业务活动。在这样的环境中，我们需要进一步研究业务认知的组织方式。</p>
+<p>例如，一家企业可能同时开展多个研发项目，每个项目都有自己的业务目标、技术方案和实施过程中逐渐积累的认识。我们希望这些项目能够独立管理和演进自己的业务认知，同时也希望通过对多个项目的综合分析，发现一些具有共性的技术问题和可以相互借鉴的设计经验。这两个需求分别指向业务认知的划分与组合。</p>
+<p>本章将从不同业务领域出发，研究如何为业务认知建立合理的管理边界，如何根据业务目标组合不同范围内的认知，以及如何管理由此产生的新认识。在此基础上，我们将进一步探索 AI Native 应用如何通过对已有认知的重新组织，获得新的业务分析能力。</p>
+<h2 id="71-为什么需要划分业务认知" tabindex="-1">7.1 为什么需要划分业务认知<a class="heading-anchor" href="#71-为什么需要划分业务认知" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>假设一家企业使用 AI Native 客户管理系统开展客户经营活动。随着客户经理与客户不断进行沟通，应用逐渐积累了大量关于客户经营需求、产品偏好、业务发展情况以及服务体验的认识。这些认识可以帮助 AI 在后续的业务活动中更好地理解客户，并协助客户经理制定相应的服务方案。</p>
+<p>对于单个客户而言，我们可以按照上一章的设计方法，将相关认识组织在一份 Context 中，并根据新的业务活动持续更新。但当应用需要同时管理数千甚至数万名客户时，如果仍然将所有客户的认识组织在同一份 Context 中，认知的获取、更新以及质量管理就会变得越来越复杂。</p>
+<h3 id="不同业务对象具有独立的认知演进过程" tabindex="-1">不同业务对象具有独立的认知演进过程<a class="heading-anchor" href="#不同业务对象具有独立的认知演进过程" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在传统的客户管理系统中，我们已经习惯于按照客户建立独立的业务记录。不同客户拥有各自的交易记录、产品信息和服务历史。当某个客户的业务情况发生变化时，软件可以对相应的客户记录进行更新，而不需要重新组织所有客户的业务信息。</p>
+<p>业务认知也具有类似的管理需求。一个客户可能因为企业经营规模扩大而产生新的融资需求，另一个客户则可能由于经营环境变化而更加关注资金的流动性。虽然这些认识都属于客户经营领域，但它们具有不同的形成依据、适用对象以及演进过程。因此，我们可以按照客户分别建立 Context，使每份 Context 能够伴随相应客户的业务活动独立演进。</p>
+<figure class="fig"><img src="../../assets/img/15f03ed1-e4f2-416b-8d84-caf32c554648.svg" alt="按照业务对象独立管理业务认知" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-1</span><span class="fig-txt">按照业务对象独立管理业务认知</span></figcaption></figure>
+<p>这种划分不仅能够减少每次业务活动需要处理的认知内容，还能够使认知更新具有更加明确的影响范围。当 AI 完成对某个客户的经营分析之后，可以针对该客户的 Context 提出认知更新建议，而其他客户的认识则不需要参与这次更新。每份认知资产也可以根据自身的变化情况，独立进行版本管理和质量评价。</p>
+<h3 id="业务认知的划分并不总是与数据划分一致" tabindex="-1">业务认知的划分并不总是与数据划分一致<a class="heading-anchor" href="#业务认知的划分并不总是与数据划分一致" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在客户经营场景中，按照客户划分业务认知是一种比较容易理解的设计方式。但在其他业务领域，认知的管理边界可能并不像客户记录那样明确。</p>
+<p>例如，在一家制造企业中，设备的运行数据通常按照不同设备进行采集和保存。但当企业开展生产线效率分析时，需要研究的可能是多台设备之间的协作关系，包括不同生产环节的处理能力、物料传递方式以及设备之间的等待情况。由这些分析形成的认识，往往描述的是整条生产线的运行特点，很难将其完全归入某一台设备的 Context 中。</p>
+<p>与此同时，设备维护人员也需要持续积累对单台设备运行状态、故障特征和维护效果的认识。这些认识与生产线整体运行效率的认识存在关联，但又服务于不同的业务目标，具有各自的形成和演进过程。</p>
+<figure class="fig"><img src="../../assets/img/5f929c4a-8bb2-4ec2-8a47-33ae29c8b404.svg" alt="业务数据的组织方式与业务认知的管理边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-2</span><span class="fig-txt">业务数据的组织方式与业务认知的管理边界</span></figcaption></figure>
+<p>在这个场景中，我们可以分别管理设备维护认知和生产线运行认知，并根据实际业务需要建立它们与相关设备数据之间的联系。认知资产的划分依据逐渐从业务数据所属的对象，扩展到了业务活动所关注的问题及其目标。</p>
+<h3 id="认识认知作用域" tabindex="-1">认识认知作用域<a class="heading-anchor" href="#认识认知作用域" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>进一步观察研发项目的管理过程，也可以发现类似的情况。一个技术研发团队可能同时开展多个项目，项目中的成员需要共同积累对业务需求、技术约束以及设计方案的认识。与此同时，每个研发人员也可能在参与不同项目的过程中，逐渐形成对某类技术问题的个人认识。这些个人认识可能与多个项目相关，并能够在未来参与其他项目时继续发挥作用。</p>
+<p>由此可以看出，业务认知的管理不仅需要考虑认知所描述的业务对象，还需要考虑这些认知是在怎样的业务活动中形成的，以及它们需要支持怎样的后续工作。</p>
+<p>为了描述业务认知的管理范围，我们在本书中引入认知作用域（Context Scope）这一概念。</p>
+<p class="keyline">认知作用域（Context Scope）是根据业务需要，为一组具有相对独立的形成、使用和演进过程的业务认知所建立的管理边界。</p>
+<p>Context 用于承载和表达业务认知，认知作用域则用于确定这些认知应该在哪个范围内进行管理。在应用设计中，我们可以为不同的认知作用域建立相应的 Context，并分别维护其认知内容、历史版本以及相关的业务依据。</p>
+<p>认知作用域的存在并不意味着其中的认知只能在这个范围内被使用。例如，研发项目中形成的某些技术经验，仍然可能对其他项目具有参考价值。我们可以保持这些认知在原作用域中的独立管理，同时根据新的业务需要，在获得相应授权的情况下加以利用。</p>
+<p>建立认知作用域之后，开发人员需要进一步考虑的是，应该根据哪些业务特征划分认知，以及如何确定适当的管理粒度。不同的划分方式将直接影响应用维护和利用业务认知的能力，这也是下一节需要继续研究的问题。</p>
+<h2 id="72-如何划分认知作用域" tabindex="-1">7.2 如何划分认知作用域<a class="heading-anchor" href="#72-如何划分认知作用域" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一节中，我们通过不同的业务场景认识到，认知作用域的划分不一定与业务数据的组织方式完全一致。即使面对相同的业务数据，不同的业务活动也可能形成具有不同管理需求的认知。因此，在设计认知作用域时，我们需要从业务认知的形成过程以及未来的使用需求出发，研究这些认识应该如何组织。</p>
+<h3 id="从业务对象出发划分认知" tabindex="-1">从业务对象出发划分认知<a class="heading-anchor" href="#从业务对象出发划分认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>按照业务对象划分认知作用域，是一种比较自然的设计方式。在客户管理、设备维护、项目管理等应用中，通常已经存在具有明确业务含义的管理对象。这些对象具有各自的业务状态和生命周期，围绕它们开展的业务活动，也能够形成相对独立的认知成果。</p>
+<p>例如，在项目管理应用中，项目的业务目标、需求分析、技术决策、实施经验和尚未解决的问题，通常都与具体项目相关。将这些认识组织在项目对应的 Context 中，可以使项目成员在不同时间开展工作时，继承此前已经取得的认知成果。当企业创建一个新的项目时，也可以为该项目建立独立的认知作用域，使其具有自己的认知积累和演进过程。</p>
+<p>但业务对象本身并不能完全决定认知作用域的划分方式。当一个业务对象涉及多个相对独立的业务领域时，我们还需要进一步考虑这些领域是否具有独立管理认知的必要性。</p>
+<h3 id="从业务活动的目标出发划分认知" tabindex="-1">从业务活动的目标出发划分认知<a class="heading-anchor" href="#从业务活动的目标出发划分认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业为客户提供多种专业服务，其中包括日常经营管理咨询、融资服务以及投资管理服务。虽然这些业务活动所面对的是同一个客户，但不同的专业服务需要研究的问题、使用的信息以及形成的认识都有所不同。</p>
+<p>融资服务可能更加关注企业的现金流、偿债能力和未来资金需求；经营管理咨询则可能更加关注企业的市场定位、经营模式和组织效率。如果这些业务活动具有较强的独立性，并且需要由不同的专业团队长期开展，那么我们可以考虑围绕同一个客户，分别建立不同业务领域的认知作用域。</p>
+<figure class="fig"><img src="../../assets/img/c15693bc-9665-4465-a197-5a981f0231fe.svg" alt="同一业务对象可以具有多个认知作用域" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-3</span><span class="fig-txt">同一业务对象可以具有多个认知作用域</span></figcaption></figure>
+<p>这种划分方式使各个专业领域能够围绕自己的业务目标持续积累认知，同时避免一项业务活动需要处理大量与当前工作关系不大的认识。当然，如果企业的业务规模较小，不同服务之间存在频繁的信息交流，也可以先通过一份 Context 管理客户的综合认知，在其中按照业务领域组织内容。</p>
+<p>因此，业务领域的不同可以成为划分认知作用域的依据，但是否需要建立独立的作用域，还取决于这些认知在实际业务中具有多大程度的独立性。</p>
+<h3 id="从认知主体出发划分认知" tabindex="-1">从认知主体出发划分认知<a class="heading-anchor" href="#从认知主体出发划分认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在研发项目管理中，我们还可以观察到另一种认知划分需求。假设一名软件架构师同时参与两个研发项目，在第一个项目中，他积累了关于系统集成的设计经验；在第二个项目中，他进一步研究了不同系统之间的业务能力复用问题。这些经验既与各自的项目相关，也可能帮助他逐渐形成对软件架构设计的个人认识。</p>
+<p>对于项目团队而言，需要持续管理的是与项目目标相关的共同认知，例如已经确定的设计方案、技术约束以及项目实施过程中发现的问题。对于架构师个人而言，则可能需要积累跨越多个项目的专业认识，包括尚未得到项目团队确认的设计想法、具有迁移价值的经验，以及自己希望进一步研究的技术方向。</p>
+<figure class="fig"><img src="../../assets/img/d154ed61-be0a-47af-9f40-53cbfb833d2d.svg" alt="业务对象与认知主体形成的不同认知作用域" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-4</span><span class="fig-txt">业务对象与认知主体形成的不同认知作用域</span></figcaption></figure>
+<p>在这个场景中，我们可以同时建立面向项目的认知作用域和面向个人的认知作用域。项目认知可以随着项目的实施持续演进，个人认知则可以随着研发人员参与不同项目而逐渐积累。多个研发人员可以共同参与一个项目的认知形成过程，一个研发人员也可以通过参与多个项目丰富自己的专业认识。</p>
+<p>这种设计使软件有机会同时支持围绕业务对象的认知积累，以及围绕业务参与者的认知积累。至于这些认识应该如何确定归属，以及在个人与项目之间进行怎样的交流和共享，则需要结合认知管理边界进一步研究。</p>
+<h3 id="如何确定认知作用域的管理粒度" tabindex="-1">如何确定认知作用域的管理粒度<a class="heading-anchor" href="#如何确定认知作用域的管理粒度" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在确定认知作用域的划分依据之后，我们还需要考虑划分的粒度。例如，一个大型研发项目可能包含多个子项目，每个子项目又涉及多个业务模块。我们既可以为整个项目建立一份 Context，也可以为各个子项目甚至业务模块分别建立 Context。</p>
+<p>如果认知作用域划分得过于宽泛，随着各项业务不断开展，Context 中可能积累大量相互关联程度较低的认识，使每次业务活动需要处理的信息范围不断扩大。当多个团队同时更新认知时，也可能增加认知管理的复杂度。</p>
+<p>但如果认知作用域划分得过细，原本需要共同理解和维护的认识可能被分散到多份 Context 中。例如，一个研发团队在调整技术方案时，可能需要同时获取多个模块的认知，才能完整理解相关的设计约束。如果这些认知经常需要被组合使用，过细的划分反而可能增加应用使用和维护认知的成本。</p>
+<figure class="fig"><img src="../../assets/img/c2f1f52c-1793-4d7f-939b-4905b361695f.svg" alt="不同划分粒度对认知管理和使用的影响" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-5</span><span class="fig-txt">不同划分粒度对认知管理和使用的影响</span></figcaption></figure>
+<p>在实际应用设计中，我们可以通过观察业务活动的组织方式以及认知的使用情况，判断不同认识是否适合在同一个作用域中管理。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表7-1</span><span class="fig-txt">认知作用域划分的设计参考</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观察维度</th>
+<th>设计时需要考虑的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务对象</td>
+<td>这些认识是否围绕具有独立管理需求的业务对象形成？</td>
+</tr>
+<tr>
+<td>业务目标</td>
+<td>这些认识是否主要服务于不同的业务目标？</td>
+</tr>
+<tr>
+<td>认知主体</td>
+<td>不同参与者是否具有独立积累和使用认知的需求？</td>
+</tr>
+<tr>
+<td>使用关联</td>
+<td>这些认识是否经常需要在同一次业务活动中共同使用？</td>
+</tr>
+<tr>
+<td>更新关联</td>
+<td>一项认识发生变化时，是否经常需要同时调整其他认识？</td>
+</tr>
+<tr>
+<td>管理边界</td>
+<td>这些认识是否具有不同的管理责任或访问要求？</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>通常情况下，如果一组认识经常被共同使用、相互影响并需要协同更新，可以优先考虑在同一个认知作用域中管理。如果不同认识具有相对独立的业务目标、使用需求以及演进过程，则可以考虑为其建立独立的认知作用域。</p>
+<p>对于新建设的应用，我们可以先依据已经明确的业务管理需求建立相对简单的认知作用域，在实际业务活动中观察 Context 的使用及更新情况。当原有的划分方式逐渐不能满足业务需要时，再对认知作用域进行调整。这样可以避免在应用设计初期，由于尚未充分理解认知之间的关系，就建立过于复杂的认知组织结构。</p>
+<h2 id="73-认知作用域的归属与演进" tabindex="-1">7.3 认知作用域的归属与演进<a class="heading-anchor" href="#73-认知作用域的归属与演进" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一节中，我们从业务对象、业务目标和认知主体等不同角度，研究了认知作用域的划分方式。但当多个业务人员共同参与业务活动，或者同一个业务人员同时参与多个项目时，认知的形成者、所描述的业务对象以及需要使用这些认知的人，可能并不完全相同。因此，在确定认知作用域之后，我们还需要进一步研究这些认知的归属和管理方式。</p>
+<h3 id="认知的形成者与认知的归属" tabindex="-1">认知的形成者与认知的归属<a class="heading-anchor" href="#认知的形成者与认知的归属" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一名软件架构师在参与某个研发项目的过程中，发现现有系统集成方式存在一些问题，并提出了一种新的设计方案。经过项目团队的讨论和技术验证，这项方案最终成为项目所采用的技术方案，相关的设计决策、验证结果及适用条件也被纳入项目的 Context。</p>
+<p>与此同时，这名架构师还可能在研究过程中形成一些更加广泛的技术认识。例如，他发现某种系统集成方式在不同业务场景中可能具有较好的适用性，并希望在未来的其他项目中继续研究。这些认识虽然来源于当前项目，但其价值和演进过程已经超出了当前项目的范围，因此也可能成为其个人专业认知的一部分。</p>
+<p>在这个过程中，同一次业务活动可以为不同的认知作用域带来新的认知成果。项目 Context 所关注的是与当前项目相关的技术认识及设计决策，个人 Context 所关注的则是能够在后续专业活动中继续积累和利用的认识。两者可以具有共同的业务信息来源，但分别服务于不同的目标。</p>
+<p>认知的归属因此不能简单地由认知的形成者决定。在应用设计中，我们需要根据认识的业务含义、适用范围及后续管理需要，确定应该由哪个作用域承载这些认识。对于涉及企业内部信息的认知，还需要遵守相应的信息管理要求，不能因为某个人参与了认知的形成，就认为这些信息可以自由纳入其个人认知资产。</p>
+<h3 id="认知归属与认知使用" tabindex="-1">认知归属与认知使用<a class="heading-anchor" href="#认知归属与认知使用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在企业经营活动中，不同业务人员可能需要使用同一个业务对象的认知。例如，当一名客户经理负责某个企业客户时，他可以通过客户 Context 了解此前积累的客户经营认识。如果企业调整客户经理的工作安排，由另一名客户经理继续提供服务，那么这份客户认知仍然应该能够支持后续的客户经营活动。</p>
+<p>如果应用按照客户经理分别保存其所负责的全部客户认知，那么客户经理发生变化时，就可能需要重新组织和迁移大量认知信息。但如果客户认知独立于具体的业务人员进行管理，应用只需要根据业务安排调整相关人员的访问与更新权限，客户认知自身的积累和演进过程就可以继续保持。</p>
+<figure class="fig"><img src="../../assets/img/36e83dc4-5833-47d6-a6fe-fbd22d318e92.svg" alt="业务参与者的变化与认知归属的稳定性" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-6</span><span class="fig-txt">业务参与者的变化与认知归属的稳定性</span></figcaption></figure>
+<p>这个例子说明，认知的归属与认知的使用权限是两个不同的设计问题。认知作用域确定的是一组业务认识的管理边界，而访问和更新权限则需要根据业务人员的职责、业务关系及信息管理要求进行确定。</p>
+<p>因此，在设计认知管理能力时，我们可以将认知资产的组织方式与业务参与者之间的关系分别进行管理。业务人员可以随着工作安排的变化获得或失去对某些认知资产的访问权限，而认知资产则可以按照自身的业务生命周期继续演进。</p>
+<h3 id="认知作用域也需要随着业务演进" tabindex="-1">认知作用域也需要随着业务演进<a class="heading-anchor" href="#认知作用域也需要随着业务演进" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在应用设计初期，我们通常会根据已经明确的业务对象及管理需求划分认知作用域。但随着实际业务的发展，原有的认知划分方式可能逐渐不再适用。</p>
+<p>例如，一家企业最初开展了一项关于生产设备智能化改造的研究。在研究初期，各种技术方案、设备运行特点及实施条件都可以在同一个研究项目的 Context 中进行管理。但随着研究的深入，企业决定分别开展设备故障预测和生产能耗优化两个实施项目。这两个项目开始具有各自的业务目标、技术方案、实施团队以及独立的认知演进过程。</p>
+<p>此时，我们可以在原有研究认知的基础上，为两个实施项目分别建立新的认知作用域。与各自项目相关的认识可以成为新 Context 的初始内容，而具有共同参考价值的研究成果仍然可以保留在原研究作用域中。通过这种方式，新项目不需要从头建立业务认知，同时也能够根据自己的实施情况独立演进。</p>
+<p>反过来，如果企业原本分别开展的两个研究项目，经过一段时间的探索后发现它们实际上需要共同解决同一个业务问题，并决定将其整合为一个新的项目，那么也可以考虑对原有的认知作用域进行合并，使相关认识能够在新的业务边界下得到统一管理。</p>
+<figure class="fig"><img src="../../assets/img/f789e016-570b-45b8-881d-4a5e03e1e05e.svg" alt="认知作用域随业务发展发生拆分与合并" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-7</span><span class="fig-txt">认知作用域随业务发展发生拆分与合并</span></figcaption></figure>
+<p>认知作用域的拆分和合并涉及对已有认识的重新组织。在这个过程中，AI 可以协助识别不同认识的适用范围、相互关系以及形成依据，但仍然需要保留重要认知的来源，避免在调整管理边界时丢失有效的认识，或者将原本只适用于某个业务环境的判断直接扩展到新的业务范围。</p>
+<p>对于已经完成的项目或者不再持续开展的业务，相关认知作用域也可以进入归档状态。虽然其中的认识不再需要频繁更新，但仍然可能对未来的业务活动具有参考价值。因此，认知作用域的生命周期可以与业务生命周期建立联系，同时保留认知资产被长期利用的可能性。</p>
+<p>通过对认知归属、业务参与关系以及作用域生命周期的分别管理，应用可以使认知资产的组织方式随着业务发展逐渐完善。但调整认知作用域并不是利用多份认知的唯一方式。在许多业务场景中，我们只是希望同时利用不同作用域中的认识，并不需要改变这些认知原有的管理边界。接下来，我们将进一步研究如何根据业务目标组合不同作用域中的认知。</p>
+<h2 id="74-如何组合不同作用域的认知" tabindex="-1">7.4 如何组合不同作用域的认知<a class="heading-anchor" href="#74-如何组合不同作用域的认知" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>通过前面几个小节的讨论，我们已经能够根据业务需要建立不同的认知作用域，使各份 Context 可以相对独立地积累、管理和演进。但在实际业务活动中，人们所需要解决的问题并不总是局限于某个认知作用域。如果应用只能支持 AI 在单个作用域内开展工作，那么认知的划分也可能在一定程度上限制业务分析的范围。因此，在建立认知管理边界之后，我们还需要研究如何根据业务目标重新组合这些认知。</p>
+<h3 id="从认知的独立管理走向组合利用" tabindex="-1">从认知的独立管理走向组合利用<a class="heading-anchor" href="#从认知的独立管理走向组合利用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业同时开展了多个信息系统建设项目，每个项目都在实施过程中积累了对业务需求、技术方案和系统集成问题的认识。对于项目团队而言，独立管理这些认知有助于保持项目工作的连续性。但对于企业的技术管理人员而言，他们还需要了解不同项目之间是否存在共同的技术需求，是否有一些已经得到验证的解决方案可以在其他项目中使用。</p>
+<p>在传统的项目管理应用中，为了完成这样的分析，管理人员通常需要分别了解各个项目的情况，收集相关的设计文档，并与项目成员进行沟通。如果各个项目已经建立了相应的 Context，那么 AI 就可以根据本次分析的目标，获取多个项目当前的业务认知，并在此基础上开展综合分析。</p>
+<figure class="fig"><img src="../../assets/img/e861ee02-4ae6-4702-bf6e-0367dc3e8e50.svg" alt="从独立管理认知到面向业务目标组合认知" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-8</span><span class="fig-txt">从独立管理认知到面向业务目标组合认知</span></figcaption></figure>
+<p>在这个过程中，各个项目的 Context 仍然保持原有的管理方式，不需要因为一次综合分析而改变其归属或者存储结构。AI 只是根据当前业务活动的需要，将不同作用域中的认知引入同一个分析过程。分析完成之后，各个项目仍然可以按照自己的业务目标继续积累和更新认知。</p>
+<p>通过这种设计，我们可以将认知的管理方式与利用方式适当分离：持久化时保持业务认知的独立性，使用时根据业务目标灵活组合。</p>
+<h3 id="根据业务目标组织认知" tabindex="-1">根据业务目标组织认知<a class="heading-anchor" href="#根据业务目标组织认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业正在研究如何改善某个重要客户的服务体验。围绕这个客户，应用已经积累了日常客户经营、产品服务以及客户投诉处理等不同作用域的认知。为了分析客户对企业整体服务的评价，AI 可能需要同时获取这些认知，了解不同业务活动之间是否存在相互影响。</p>
+<p>但如果本次业务活动只是研究客户近期的融资需求，那么客户经营认知和融资服务认知可能已经能够提供必要的信息，而其他作用域中的认知则不一定需要参与本次分析。</p>
+<p>由此可以看出，即使面对同一个业务对象，不同业务目标也可能需要采用不同的认知组合方式。我们不必预先为每一种分析需求建立固定的综合 Context，而可以在实际业务活动开始时，根据当前需要确定应该利用哪些作用域中的认知。</p>
+<figure class="fig"><img src="../../assets/img/30b2a95f-9d24-4aa3-8a4e-12ede018a68d.svg" alt="不同业务目标形成不同的认知组合" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-9</span><span class="fig-txt">不同业务目标形成不同的认知组合</span></figcaption></figure>
+<p>对于一些比较明确的业务活动，应用可以预先确定需要获取的认知作用域。例如，在开展项目阶段性评价时，可以同时获取项目整体认知和各个子项目的认知。对于尚未形成固定分析方式的业务需求，则可以让 AI 根据用户所表达的目标，识别可能具有参考价值的认知，并在分析过程中进一步调整获取范围。</p>
+<p>这使应用能够利用已经积累的认知资产，响应一些在软件设计阶段尚未被完整定义的业务分析需求，而不必为每一种认知组合方式建设独立的业务功能。</p>
+<h3 id="认知组合需要保持原有的业务含义" tabindex="-1">认知组合需要保持原有的业务含义<a class="heading-anchor" href="#认知组合需要保持原有的业务含义" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在跨作用域获取认知时，我们还需要注意，不同 Context 中的认识通常是在特定业务环境中形成的。即使它们描述了相似的业务问题，也可能具有不同的适用条件。</p>
+<p>例如，一个研发项目经过技术验证，认为采用本地缓存可以有效降低系统的响应时间；另一个项目则在实施过程中发现，本地缓存会增加多节点之间的数据一致性管理难度。这两个项目所形成的认识并不一定存在冲突，因为它们面对的业务要求、系统结构和数据更新频率可能有所不同。</p>
+<p>如果 AI 在组合这些认知时，仅仅获取两个项目的最终技术结论，就可能对这些认识作出不合理的比较。为了使认知能够在新的业务环境中得到正确利用，我们需要让 AI 同时了解这些认识的来源、形成依据以及适用条件，并在综合分析过程中保留它们与原认知作用域之间的联系。</p>
+<p>这也体现了第六章所建立的认知内容设计原则的价值。当 Context 不仅保存已经取得的认识，还保存这些认识的形成依据和适用条件时，它就能够更加有效地支持跨作用域的业务分析。</p>
+<h3 id="在认知组合过程中保持管理边界" tabindex="-1">在认知组合过程中保持管理边界<a class="heading-anchor" href="#在认知组合过程中保持管理边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在某些业务活动中，AI 虽然需要利用多个作用域的认知，但本次工作仍然具有明确的主要业务对象。例如，研发团队正在为项目 A 设计新的系统集成方案，希望参考项目 B 和项目 C 已经形成的技术经验。在这个过程中，项目 A 是本次业务活动所服务的主要对象，而其他两个项目的认知则为方案设计提供参考。</p>
+<p>为了避免在组合利用认知的过程中混淆不同认知资产的管理职责，我们可以根据当前业务目标，区分各个认知作用域在本次活动中所承担的角色。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表7-2</span><span class="fig-txt">认知作用域在组合利用过程中的不同角色</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>作用域角色</th>
+<th>在当前业务活动中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主作用域（Primary Scope）</td>
+<td>提供当前业务活动的主要认知基础</td>
+</tr>
+<tr>
+<td>参考作用域（Reference Scope）</td>
+<td>为当前业务活动提供相关认识、经验及依据</td>
+</tr>
+<tr>
+<td>写入作用域（Write Scope）</td>
+<td>承载本次业务活动需要保存的新认知或认知更新</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些角色是根据当前业务活动确定的，而非认知作用域自身的固定属性。同一个项目在一次业务活动中可以是主作用域，在另一次业务活动中则可以成为参考作用域。在获得相应授权的情况下，主作用域也可以同时成为写入作用域。</p>
+<figure class="fig"><img src="../../assets/img/41f3ecab-b973-412e-902f-a6d15f546c13.svg" alt="认知组合过程中的主要认知、参考认知与认知写入" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-10</span><span class="fig-txt">认知组合过程中的主要认知、参考认知与认知写入</span></figcaption></figure>
+<p>在应用设计中，获取认知和更新认知是两种不同的业务操作。AI 获得某个作用域的认知访问权限，并不意味着它同时获得了修改这些认知的权限。应用仍然需要根据认知资产原有的管理要求，控制认知的获取与更新范围。</p>
+<p>对于以单个业务对象为主要目标的分析，可以优先确定主作用域，再根据需要获取其他作用域中的参考认知。对于面向多个业务对象开展的综合研究，也可以在没有单一主作用域的情况下组合多份 Context，并根据研究成果的实际价值，进一步确定是否需要保存新认知。</p>
+<p>通过这种方式，认知的组合可以成为应用的一项相对通用的业务能力。应用不需要改变已有认知资产的组织结构，就能够支持 AI 在不同业务目标下利用多份 Context 开展工作。</p>
+<p>当多份认知被引入同一个分析过程时，AI 除了可以利用已有经验来解决当前的业务问题，还可能发现一些在任何单个作用域中都没有被充分认识到的业务关系。接下来，我们将进一步研究这种由认知组合产生新认识的过程。</p>
+<h2 id="75-从认知组合到认知涌现" tabindex="-1">7.5 从认知组合到认知涌现<a class="heading-anchor" href="#75-从认知组合到认知涌现" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一节中，我们研究了如何根据业务目标，将不同作用域中的认知引入同一个业务活动。通过这种方式，AI 可以利用其他业务领域已经取得的认知成果，帮助解决当前的业务问题。但认知组合的价值并不仅限于已有认识的共享和复用。当不同作用域中的认知被放在一起进行分析时，我们还有可能发现一些此前在各个作用域中都没有被充分认识到的业务关系。</p>
+<h3 id="从不同业务认知中发现新的关系" tabindex="-1">从不同业务认知中发现新的关系<a class="heading-anchor" href="#从不同业务认知中发现新的关系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业分别建立了客户经营管理系统和客户服务管理系统。前者持续积累对客户经营需求、产品使用情况以及客户关系的认识，后者则主要积累对服务质量、客户投诉以及问题处理过程的认识。</p>
+<p>在客户经营活动中，业务人员发现某些原本具有较高业务活跃度的客户，近期逐渐减少了与企业的业务往来，但目前还没有找到比较明确的原因。与此同时，客户服务团队发现，部分客户虽然没有提出严重的投诉，却多次遇到需要跨部门协调才能解决的服务问题。由于两个团队分别围绕自己的业务目标开展工作，这些认识也一直在不同的 Context 中独立积累。</p>
+<p>当 AI 同时获取这两个领域的认知并进行综合分析时，可能发现业务活跃度下降的客户与反复遇到服务问题的客户存在一定程度的重合。基于这一发现，AI 可以提出一个新的研究方向：长期积累的服务障碍，是否正在影响部分客户继续与企业开展业务的意愿？</p>
+<figure class="fig"><img src="../../assets/img/1952ef05-1be3-4bee-8edb-33ea065124a0.svg" alt="通过不同作用域的认知发现新的业务关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-11</span><span class="fig-txt">通过不同作用域的认知发现新的业务关系</span></figcaption></figure>
+<p>这个研究方向并没有直接存在于任何一份原有的 Context 中。客户经营认知提供了需要解释的业务现象，客户服务认知则提供了一个可能的解释方向。当两者被放在同一个分析过程中时，我们获得了进一步研究客户经营问题的线索。当然，这种关联本身还不足以证明两者之间存在因果关系，仍然需要通过后续的业务分析进行验证。</p>
+<h3 id="从多个业务实践中发现共性" tabindex="-1">从多个业务实践中发现共性<a class="heading-anchor" href="#从多个业务实践中发现共性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>认知组合还可以帮助我们从多个相对独立的业务实践中，发现具有更广泛价值的设计思想。</p>
+<p>例如，一个软件研发团队在建设文档管理应用时发现，用户对于文档处理的需求具有较大的灵活性，很难通过预先设计的功能覆盖所有场景。因此，团队开始尝试向 AI 提供基础的文档处理能力，使 AI 能够根据用户的具体需求组织这些能力。</p>
+<p>另一个团队在建设基础设施管理应用时也遇到了类似的问题。面对不同服务器、网络环境和运行异常，开发人员很难预先设计能够覆盖所有情况的故障处理流程。这个团队采用的方式，是向 AI 提供必要的信息查询、状态检查及操作能力，让 AI 根据实际环境开展分析。</p>
+<p>对于这两个项目而言，各自形成的认识主要服务于自身的业务目标。但如果我们同时分析两个项目的 Context，就可能发现它们实际上采用了相似的软件设计思路：当业务需求难以被完整预定义时，可以优先建设相对稳定的基础业务能力，再利用 AI 根据实际需求组织这些能力。</p>
+<figure class="fig"><img src="../../assets/img/799c53ba-e6b3-479f-b5ae-804e4eba682c.svg" alt="从独立的业务实践中发现可迁移的设计思想" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-12</span><span class="fig-txt">从独立的业务实践中发现可迁移的设计思想</span></figcaption></figure>
+<p>这种认识已经不再局限于文档管理或者基础设施管理，它可能对其他具有类似业务特点的应用同样具有参考价值。我们可以在更多业务场景中继续研究这一设计思想，了解它能够解决哪些问题，又存在哪些适用条件和限制，并逐渐形成更加通用的软件设计方法。</p>
+<h3 id="认识认知涌现" tabindex="-1">认识认知涌现<a class="heading-anchor" href="#认识认知涌现" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在上述两个例子中，不同作用域中的认知经过组合分析之后，为我们提供了原有认知中尚未明确表达的新认识。第一个例子发现了不同业务现象之间可能存在的关系，第二个例子则从不同业务实践中提炼出了具有迁移价值的设计思想。</p>
+<p>为了描述这种现象，我们在本书中引入认知涌现（Cognitive Emergence）这一概念，用于表示在多份已有认知相互关联、比较和综合分析的过程中，形成超出各份认知原有表达范围的新认识。</p>
+<p>认知涌现与简单的认知汇总存在一定的区别。例如，将多个项目的技术方案整理成一份综合报告，可以使人们更加方便地了解各个项目的情况；而通过比较这些技术方案，发现不同项目反复出现的设计问题，并进一步提出一种可能具有普遍适用性的解决思路，则使我们获得了此前尚未明确形成的认识。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表7-3</span><span class="fig-txt">组合利用认知的不同价值表现</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>认知利用方式</th>
+<th>产生的业务价值</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>认知汇总</td>
+<td>获得更加完整的业务信息</td>
+<td>汇总多个项目的技术方案</td>
+</tr>
+<tr>
+<td>认知复用</td>
+<td>利用已有认识解决新的业务问题</td>
+<td>参考其他项目的设计经验</td>
+</tr>
+<tr>
+<td>认知关联</td>
+<td>发现不同业务现象之间可能存在的联系</td>
+<td>研究服务问题与客户活跃度的关系</td>
+</tr>
+<tr>
+<td>认知抽象</td>
+<td>从不同业务实践中提炼共性认识</td>
+<td>形成可迁移的软件设计原则</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些方式并不是相互独立的业务活动。一次跨作用域的认知分析，可能先对相关认识进行汇总，再通过比较发现它们之间的关系，最终形成具有进一步研究价值的认识。其中，认知关联和认知抽象是产生认知涌现的两种具有代表性的方式。</p>
+<h3 id="为认知涌现创造条件" tabindex="-1">为认知涌现创造条件<a class="heading-anchor" href="#为认知涌现创造条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在传统的业务分析活动中，人们同样可以通过跨领域研究和经验交流获得新的认识。但随着应用所管理的业务认知不断积累，业务人员未必能够充分了解其他业务领域已经取得的认知成果，也很难频繁地对大量业务认识进行综合分析。</p>
+<p>AI 的参与为这种业务活动提供了新的实现方式。应用可以通过认知作用域保持不同业务认识的独立性，并向 AI 提供跨作用域获取认知的能力，使 AI 能够根据研究目标，将来自不同业务领域的认识放在一起进行比较、分析和推演。对于具有探索性质的业务活动，还可以让 AI 在授权范围内寻找此前未被关注、但可能与当前问题存在关联的认知资产。</p>
+<p>认知组合并不一定会产生新的认识。如果所获取的认知与当前问题缺乏关联，或者已有证据不足以支持新的判断，那么综合分析可能只会得到对原有认识的重新整理。因此，应用所需要建立的是支持认知探索的条件，而不必要求每一次跨作用域分析都产生新的认知成果。</p>
+<p>随着这种能力逐渐建立，企业所积累的认知资产就有可能获得超出原有业务用途的价值。一次业务活动中形成的认识，不仅能够服务于该业务自身的持续演进，还可能与其他业务领域的认知产生联系，为新的业务问题提供分析线索，甚至成为新的研究方向的起点。</p>
+<p>当跨作用域的分析确实产生了具有长期价值的新认识时，我们还需要进一步考虑，这些认识应该保存在哪里，是否应该建立独立的认知作用域，以及如何使它们对原有业务产生积极影响。这也是下一节将要研究的问题。</p>
+<h2 id="76-组合产生的新认知如何管理" tabindex="-1">7.6 组合产生的新认知如何管理<a class="heading-anchor" href="#76-组合产生的新认知如何管理" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一节中，我们认识到，通过组合不同作用域中的业务认知，有可能形成超出原有认知表达范围的新认识。这些认识可能帮助我们进一步理解某个业务问题，也可能具有更加广泛的适用价值。当跨作用域分析取得这样的成果之后，我们需要考虑如何对这些新认识进行管理，使其能够在后续的业务活动中继续发挥作用。</p>
+<h3 id="为新认知寻找合适的管理边界" tabindex="-1">为新认知寻找合适的管理边界<a class="heading-anchor" href="#为新认知寻找合适的管理边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业通过对多个研发项目的综合分析，发现这些项目在系统建设过程中，都面临着不同程度的业务能力重复建设问题。虽然各个项目已经形成了自己的解决方案，但此前并没有从企业整体的角度研究这些问题之间的共性。</p>
+<p>当 AI 组合多个项目的 Context 进行分析之后，企业可能形成一个新的研究方向，即如何通过统一的业务能力接口，提高不同应用之间的能力复用程度。这项认识来源于多个研发项目，却已经超出了任何一个项目原有的业务目标。如果将其简单地保存到某个项目的 Context 中，后续的认知积累与研究工作就可能受到该项目管理边界的限制。</p>
+<p>在这种情况下，企业可以建立一个独立的研究活动，围绕业务能力复用问题形成新的认知作用域。此前参与综合分析的项目认知可以继续作为研究的参考依据，而新形成的 Context 则可以随着研究工作的开展独立演进。</p>
+<figure class="fig"><img src="../../assets/img/5e115064-4b45-46e0-b09f-5673d063c56d.svg" alt="通过认知组合形成新的认知作用域" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-13</span><span class="fig-txt">通过认知组合形成新的认知作用域</span></figcaption></figure>
+<p>当然，并非每一次跨作用域分析都需要建立新的认知作用域。如果新认识主要用于解决某个项目当前面临的问题，那么经过必要的评价之后，将其纳入该项目的 Context 就可以满足业务需要。只有当新认识具有相对独立的研究目标、长期利用价值以及持续演进的需要时，才有必要考虑建立新的管理边界。</p>
+<h3 id="保留新认知与原有认知之间的联系" tabindex="-1">保留新认知与原有认知之间的联系<a class="heading-anchor" href="#保留新认知与原有认知之间的联系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>通过认知组合产生的新认识，通常建立在多个业务领域已经取得的认知成果之上。因此，在保存这些新认识时，我们还需要保留它们与原有认知之间的联系。</p>
+<p>例如，企业通过对多个研发项目的分析，形成了关于业务能力复用的初步认识。其中，一部分判断来自某个项目的系统集成经验，另一部分则来自其他项目在业务接口建设过程中发现的问题。如果我们只保存最终形成的设计观点，而没有记录其形成依据及相关业务条件，那么在未来重新评价这些观点时，就可能难以了解它们是如何产生的。</p>
+<p>第六章所建立的认知版本管理机制，可以为这种认知管理需求提供支持。在保存跨作用域分析成果时，我们可以记录参与分析的认知作用域及其相关版本，并在必要时引用具体的业务证据。这样，即使原有项目的认知在后续业务活动中发生了变化，我们仍然能够了解新认识最初形成时所依据的认知状态。</p>
+<p>当某个来源作用域中的重要判断发生变化时，应用也可以根据已有的认知关联，帮助人和 AI 识别哪些衍生认识可能需要重新评价。但这种变化并不一定会导致衍生认识失效，是否需要进行调整，仍然取决于原有认知的变化对新认识产生了怎样的实际影响。</p>
+<h3 id="从认知上收到认知反馈" tabindex="-1">从认知上收到认知反馈<a class="heading-anchor" href="#从认知上收到认知反馈" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当多个研发项目的认知被组合起来，并进一步形成企业层面的技术认识之后，企业可能希望利用这些认识指导各个项目的后续设计。这样就形成了两个方向的认知活动：从不同业务作用域中获取认知并开展综合研究，以及将综合研究取得的成果反馈给相关业务。</p>
+<p>这两个方向具有不同的业务含义。在综合研究过程中，我们可以在获得相应授权的情况下，将多个项目的认知引入同一个分析过程，而不改变原有项目的认知内容。但是，当我们希望将新的研究成果反馈给具体项目时，就需要进一步考虑这些认识是否符合该项目的实际业务条件。</p>
+<p>例如，企业通过跨项目研究，认为统一业务能力接口有助于减少重复建设。但对于一个已经接近交付阶段的项目而言，此时调整接口设计可能会产生较大的实施成本；对于另一个刚刚开始建设的项目，这项认识则可能具有较高的参考价值。虽然两个项目都可以利用同一项研究成果，但它们对这一成果的评价及采用方式可能有所不同。</p>
+<figure class="fig"><img src="../../assets/img/fe019819-0711-42b6-a9b4-3d07058ceea8.svg" alt="认知上收与认知反馈的不同过程" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-14</span><span class="fig-txt">认知上收与认知反馈的不同过程</span></figcaption></figure>
+<p>因此，当跨作用域研究形成新的认识时，我们可以将其作为参考认知提供给相关业务，也可以针对具体业务提出认知更新或设计调整建议。至于是否将这些认识纳入原有 Context，则需要结合该作用域的业务目标、已有认识和实际约束进行判断，并通过相应的认知更新机制完成。</p>
+<p>这种设计使企业能够在多个业务领域的认知基础上开展综合研究，同时保留各个业务领域独立评价和演进认知的能力。综合研究取得的成果可以影响具体业务，但不应自动成为所有相关业务的共同结论。</p>
+<h3 id="逐渐形成相互关联的认知资产" tabindex="-1">逐渐形成相互关联的认知资产<a class="heading-anchor" href="#逐渐形成相互关联的认知资产" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>通过前面几个小节的讨论，我们已经能够看到一种新的认知组织方式。业务认知可以根据管理需要被划分到不同的作用域中，也可以根据新的业务目标被重新组合。当组合分析产生具有独立价值的新认识时，这些认识又可以形成新的 Context，并与原有的认知资产保持联系。</p>
+<p>例如，一家企业可能同时管理项目认知、个人专业认知以及企业层面的技术研究认知。随着不同业务活动的开展，这些认知资产之间可以逐渐形成越来越丰富的关系。一个项目的实施经验可能成为企业技术研究的依据，而企业技术研究形成的认识又可能为多个新项目提供参考。</p>
+<figure class="fig"><img src="../../assets/img/8dedb884-ac14-48c0-a31d-679c662594ef.svg" alt="从独立认知资产到相互关联的认知网络" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-15</span><span class="fig-txt">从独立认知资产到相互关联的认知网络</span></figcaption></figure>
+<p>我们可以将这种由多个独立认知作用域及其相互关系构成的组织方式称为认知网络（Context Network）。它并不要求应用采用特定的图数据库或者复杂的知识图谱技术。在应用建设初期，通过管理独立的 Context，以及记录必要的来源关系和业务关联，就可以为这种认知组织方式建立基础。</p>
+<p>随着认知资产的不断积累，新的业务活动不仅可以利用某个作用域中已有的认识，还可以通过认知之间的关系发现其他具有参考价值的认识。不同领域的认知成果由此获得了更多被利用、重新组合和进一步发展的机会。</p>
+<p>至此，我们已经从认知作用域的划分出发，逐步建立了认知组合、新认知形成以及认知反馈的基本设计方法。接下来，我们将再次回到学习管理应用，研究这些设计如何帮助我们从不同学科的学习认识中，进一步理解学生整体的学习特点，并开展此前难以实现的学习管理活动。</p>
+<h2 id="77-为应用建立多作用域认知能力" tabindex="-1">7.7 为应用建立多作用域认知能力<a class="heading-anchor" href="#77-为应用建立多作用域认知能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第六章中，我们已经为学习管理应用建立了持续管理业务认知的能力，使 AI 能够在不同的学习活动中继承此前对学生的认识，并根据新的学习表现不断更新这些认识。接下来，我们将结合学习管理业务的发展过程，研究如何通过认知的划分与组合，进一步完善应用的认知管理方式，并探索新的学习管理能力。</p>
+<h3 id="根据学习管理需求细分认知作用域" tabindex="-1">根据学习管理需求细分认知作用域<a class="heading-anchor" href="#根据学习管理需求细分认知作用域" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设我们的学习管理应用已经采用了多用户设计，可以分别管理不同学生的学习记录、学习任务和评测结果。家长可以通过同一台设备管理家中多个孩子的学习情况，在应用中切换当前需要关注的学生。在引入认知管理能力之后，我们可以沿用已有的用户管理机制，为每个学生建立相应的 Context，使 AI 在开展学习活动时能够获取与当前学生相关的学习认知。</p>
+<p>但是，随着学生在不同学科中的学习活动不断开展，按照学生建立的 Context 中可能逐渐积累大量涉及不同学科的认识。例如，英语学习需要持续关注词汇掌握、阅读理解和语言运用情况，数学学习则需要关注概念理解、运算能力和解题思维。这些认识具有不同的形成依据和演进过程，通常也不需要在每一次学科学习活动中共同使用。</p>
+<p>因此，我们可以在已有的用户管理边界内进一步划分认知作用域，按照学生及其学习的学科分别管理学习认知，使不同学科的 Context 能够随着各自的学习活动独立积累和演进。</p>
+<figure class="fig"><img src="../../assets/img/03e71484-e059-49a3-b483-48c03840e896.svg" alt="从用户级认知管理到学科级认知管理" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-16</span><span class="fig-txt">从用户级认知管理到学科级认知管理</span></figcaption></figure>
+<p>在应用的具体实现中，我们可以通过学生的用户标识（user_id）和学科标识（subject_id）定位相应的 Context。当家长切换学生或者进入不同学科的学习管理界面时，应用除了获取相应的学习数据，还需要使 AI 获取对应作用域中的学习认知，并将后续的认知更新限定在相应的管理范围内。</p>
+<figure class="fig"><img src="../../assets/img/a3edbc03-eaa8-4a4d-b95f-feffcc247c15.svg" alt="业务对象切换与认知作用域切换" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-17</span><span class="fig-txt">业务对象切换与认知作用域切换</span></figcaption></figure>
+<p>通过这种设计，即使家长针对两个孩子提出完全相同的学习管理需求，AI 也能够根据各自已经积累的学习认知，设计不同的学习活动。而当家长开始讨论同一个孩子的其他学科时，AI 又可以基于相应学科的认知继续开展工作。应用原有的业务功能和认知管理机制都可以得到复用。</p>
+<h3 id="通过认知组合重新认识学生的学习特点" tabindex="-1">通过认知组合重新认识学生的学习特点<a class="heading-anchor" href="#通过认知组合重新认识学生的学习特点" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当各个学科的学习认知经过一段时间的积累之后，我们可以尝试从更加综合的角度理解学生的学习情况。此时，独立管理的学科认知为跨学科学习分析提供了基础。</p>
+<p>假设在英语学习过程中，AI 发现学生已经具备一定的词汇基础，能够理解文章中的大部分句子，但在阅读篇幅较长、信息关系较为复杂的文章时，仍然难以准确理解文章所表达的整体含义。此前开展的词汇巩固活动取得了一定效果，但对于这类阅读问题的改善并不明显。</p>
+<p>在数学学习过程中，AI 则发现学生在面对较复杂的应用题时，如果能够通过画图建立不同数量之间的关系，往往可以找到比较合理的解题思路。而当学生直接根据题目的文字描述进行分析时，却容易遗漏信息或者无法建立正确的数量关系。</p>
+<p>与此同时，在历史学习过程中，学生对于单个历史事件的理解和记忆并没有明显困难，但在分析多个事件之间的关系时表现不够稳定。此前的学习活动表明，当学生尝试绘制事件时间轴及因果关系图时，能够更加清楚地解释相关事件之间的联系。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表7-4</span><span class="fig-txt">不同学科中积累的学习认知</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>学科</th>
+<th>已有学习认知</th>
+<th>学习实践中取得的认识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英语</td>
+<td>基本能够理解词汇及句子，但复杂文章的整体理解存在困难</td>
+<td>单纯加强词汇训练，对复杂阅读问题的改善有限</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>文字描述中的数量关系不容易识别</td>
+<td>通过画图建立数量关系，有助于形成解题思路</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>能够理解单个事件，但难以综合分析多个事件之间的关系</td>
+<td>时间轴及因果关系图有助于理解事件之间的联系</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>如果分别开展各个学科的学习管理，英语学习可能会继续加强阅读训练，数学学习则会继续培养画图解题的习惯，历史学习也会围绕事件关系开展专项练习。但当 AI 同时获取这些学科认知，并比较学生在不同学习活动中的表现及已经取得的训练效果时，我们就有可能获得一个新的认识。</p>
+<p>学生在某些复杂学习任务中遇到的困难，可能与如何从文字信息中提取关键内容、建立信息之间的关系有关。而数学和历史学习中已经表现出来的关系建模能力，以及借助图形组织信息取得的学习效果，则为解决英语学习中的问题提供了新的研究方向。</p>
+<figure class="fig"><img src="../../assets/img/eb4df03f-7c3b-49d7-a0df-be08c1baad00.svg" alt="从跨学科认知组合中发现新的学习设计方向" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-18</span><span class="fig-txt">从跨学科认知组合中发现新的学习设计方向</span></figcaption></figure>
+<p>这种分析的价值在于，它不仅为英语阅读中的学习问题提供了一种新的解释，还从其他学科已经积累的学习经验中找到了可能有效的解决方法。数学学习中的画图解题，通过将文字描述中的数量关系显性化，帮助学生理解问题。类似的设计思想也可以迁移到英语阅读中，例如通过划重点句、划关键词等方式，帮助学生识别文章中的关键信息，并在答案与原文依据之间建立更加直观的联系。</p>
+<p>这种学习方法还为应用提供了新的评价依据。在传统的阅读评测中，我们通常根据学生提交的答案判断其是否正确。而当学生在阅读过程中标记了相关的原文依据之后，AI 就可以进一步分析学生是否找到了正确的信息、是否准确理解了其中的限定条件，以及能否根据这些信息形成合理的结论。学习评价由此可以从答案正确性的评价，逐渐深入到对学生信息提取和推理过程的理解。</p>
+<p>为了评价这种方法的实际效果，我们可以选择语言难度相近、信息组织复杂程度不同的文章，观察学生在采用这一方法前后的阅读表现，并进一步研究学生能否在新的阅读任务中主动运用这种方法。如果后续学习结果支持此前形成的认识，就可以将相关经验纳入学生的综合学习认知，并继续探索其在其他学科中的适用性。</p>
+<h3 id="从学科学习认知走向综合学习认知" tabindex="-1">从学科学习认知走向综合学习认知<a class="heading-anchor" href="#从学科学习认知走向综合学习认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>通过上述跨学科分析，我们已经获得了一些超出单个学科范围的学习认识。这些认识关注的不再只是学生掌握了哪些知识，还包括学生如何理解信息、建立关系以及运用已有能力解决新的问题。</p>
+<p>如果家长希望持续研究这些问题，并在后续学习活动中观察学生的变化，那么就有必要为学生建立独立的综合学习认知作用域。这份 Context 可以保存通过跨学科分析形成的认识、已经表现出来的能力优势、尚待验证的学习假设，以及相关学习实践的效果和依据。</p>
+<p>综合学习认知具有自己的业务目标和演进过程，因此没有必要将各个学科的 Context 全部合并到其中。各学科仍然独立管理学习认知，而综合学习认知则通过必要的来源引用，与相关学科认知保持联系。</p>
+<figure class="fig"><img src="../../assets/img/27316754-b729-41ba-a18c-313eeee7f69d.svg" alt="综合学习认知的独立形成与反馈" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-19</span><span class="fig-txt">综合学习认知的独立形成与反馈</span></figcaption></figure>
+<p>当家长与 AI 设计新的英语学习任务时，可以在英语学科认知的基础上，参考综合学习认知中关于信息组织能力的认识，尝试采用新的训练方式。如果这种训练取得了预期效果，相关学习结果可以分别成为英语学习认知和综合学习认知的更新依据。如果训练效果不明显，也可以进一步研究方法的适用条件，或者修正此前形成的综合学习假设。</p>
+<p>在应用的用户界面中，我们可以增加综合学习认知的管理入口，使家长能够从学生整体学习方式的角度了解当前认识，并观察跨学科学习问题的研究及改善过程。家长也可以围绕这些认识与 AI 开展持续讨论，设计具有明确观察目标的学习活动。</p>
+<figure class="fig"><img src="../../assets/img/77597769-e992-4772-94a8-8a31b4fbc569.svg" alt="支持综合学习认知的学习管理界面" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-20</span><span class="fig-txt">支持综合学习认知的学习管理界面</span></figcaption></figure>
+<p>这样，学习管理应用就能够支持一种新的业务活动：从各学科的学习表现中研究学生的综合学习特点，再将取得的认识用于各学科的学习管理，并通过新的学习实践不断完善对学生的理解。</p>
+<h3 id="从学生的学习认知走向教学方法研究" tabindex="-1">从学生的学习认知走向教学方法研究<a class="heading-anchor" href="#从学生的学习认知走向教学方法研究" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果学习管理应用进一步应用于教学机构或者学校，那么随着不同学生的学习认知不断积累，我们还可以探索另外一种认知组合方式，即通过对多个学生学习实践的综合研究，形成关于教学方法本身的认识。</p>
+<p>例如，在一段时间的教学实践中，教师可能发现，部分学生借助图形组织信息后能够更好地理解复杂问题，而另一些学生虽然能够按照要求绘制关系图，却没有因此改善对问题的理解。对于单个学生而言，这些认识主要用于调整其个人学习活动。但对于希望研究教学方法的教师而言，不同学生所表现出的差异本身就是具有研究价值的信息。</p>
+<p>在具备相应授权并满足学生隐私保护要求的前提下，AI 可以协助教师组合相关的学习认知及实践证据，比较不同学习方法在不同任务和学生中的表现，进一步研究哪些因素可能影响教学效果。例如，关系图辅助学习的效果是否与学生已有的知识基础有关，学生能否独立建立信息关系，以及这种方法在哪些任务中更有价值。</p>
+<p>这些问题可以成为独立的教学研究课题，并形成相应的教学方法研究 Context。其中可以持续积累教学假设、实践结果、适用条件以及尚未解决的问题。个别学生的成功经验只能为研究提供线索，还需要通过进一步的教学实践评价其适用性。</p>
+<figure class="fig"><img src="../../assets/img/121308f9-4b59-4a26-8ff9-fee9e5b705d0.svg" alt="从个体学习管理到教学方法研究" loading="lazy" decoding="async"><figcaption><span class="fig-no">图7-21</span><span class="fig-txt">从个体学习管理到教学方法研究</span></figcaption></figure>
+<p>当教学研究逐渐形成具有参考价值的认识之后，AI 又可以在设计具体学生的学习活动时，根据学生已有的学习认知，研究这些方法是否适用于当前的学习情况。教学研究成果由此获得了新的利用机会，而不同学生的学习实践也能够继续为教学研究提供依据。</p>
+<p>与学生学习认知相比，教学方法研究认知具有不同的管理对象和使用目标。因此，它可以作为独立的认知作用域进行管理，而不必依附于某一个学生或者某一个学科。</p>
+<h3 id="让认知组织方式随着业务需求演进" tabindex="-1">让认知组织方式随着业务需求演进<a class="heading-anchor" href="#让认知组织方式随着业务需求演进" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>回顾上述学习管理应用的设计过程，我们最初只需要按照学生管理学习认知。随着不同学科产生独立的认知管理需求，我们进一步划分了学科认知作用域。当家长希望从整体上理解学生的学习方式时，我们又通过认知组合开展跨学科分析，并逐渐建立综合学习认知。随着应用服务范围的进一步扩大，还可以通过组合不同学生的学习认知，支持独立的教学方法研究。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表7-5</span><span class="fig-txt">业务需求变化与认知组织方式的演进</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务需求</th>
+<th>认知设计</th>
+<th>新增业务价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分别开展不同学科的学习管理</td>
+<td>按照学生及学科划分认知作用域</td>
+<td>保持各学科认知的独立积累和演进</td>
+</tr>
+<tr>
+<td>研究学生在不同学科中的学习表现</td>
+<td>组合多个学科的认知</td>
+<td>发现共同的学习瓶颈及可迁移的学习经验</td>
+</tr>
+<tr>
+<td>持续研究学生的综合学习特点</td>
+<td>建立独立的综合学习认知作用域</td>
+<td>形成跨学科的学习管理及评价能力</td>
+</tr>
+<tr>
+<td>研究不同教学方法的适用性</td>
+<td>经授权组合相关学生及学科的认知</td>
+<td>从个体学习实践中发现教学研究问题</td>
+</tr>
+<tr>
+<td>持续积累和利用教学研究成果</td>
+<td>建立教学研究认知作用域</td>
+<td>为后续教学活动提供可持续演进的研究依据</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在具体的工程实现中，开发人员可以根据应用当前的业务需求选择适当的认知组织方式。对于只需要管理学生及学科认知的应用，使用用户标识与学科标识定位 Context 就可以满足基本需求。当应用开始管理更多类型的认知资产时，也可以通过独立的作用域标识建立更加灵活的认知管理机制。同样，认知组合既可以通过直接获取多份 Context 实现，也可以由 AI 在分析过程中按需获取相关认知。</p>
+<p>认知的划分与组合由业务需求驱动。开发人员可以先建立满足当前业务需要的认知管理方式，再随着业务的发展逐渐完善认知资产的组织结构和利用机制，而不必在应用建设初期预先设计完整的认知网络。</p>
+<p>通过本章的设计，学习管理应用可以从管理学生在各个学科中的学习情况，逐渐扩展到研究学生如何学习，以及如何通过持续的学习实践改善教学方法。这些新业务能力建立在已有的学习数据、业务认知和基础应用能力之上，并通过认知的重新组织获得了进一步发展的空间。</p>
+<p>当应用内部开始积累不同类型、不同作用域的业务认知之后，家长、学生、教师以及教学管理人员所需要了解的信息也会有所不同。如何根据不同业务参与者的实际需求，将这些认知组织和呈现为适合他们使用的信息，将成为下一章需要研究的问题。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-2-cognition/chapter-06/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第六章　业务认知的表达与管理</span>
+<span class="pager-kind">第二篇 · 第 6 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-2-cognition/chapter-08/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第八章　业务认知的呈现与投影</span>
+<span class="pager-kind">第二篇 · 第 8 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#71-为什么需要划分业务认知" data-toc-id="71-为什么需要划分业务认知">7.1 为什么需要划分业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不同业务对象具有独立的认知演进过程" data-toc-id="不同业务对象具有独立的认知演进过程">不同业务对象具有独立的认知演进过程</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知的划分并不总是与数据划分一致" data-toc-id="业务认知的划分并不总是与数据划分一致">业务认知的划分并不总是与数据划分一致</a></li>
+<li><a class="toc-link toc-l3" href="#认识认知作用域" data-toc-id="认识认知作用域">认识认知作用域</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#72-如何划分认知作用域" data-toc-id="72-如何划分认知作用域">7.2 如何划分认知作用域</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务对象出发划分认知" data-toc-id="从业务对象出发划分认知">从业务对象出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#从业务活动的目标出发划分认知" data-toc-id="从业务活动的目标出发划分认知">从业务活动的目标出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#从认知主体出发划分认知" data-toc-id="从认知主体出发划分认知">从认知主体出发划分认知</a></li>
+<li><a class="toc-link toc-l3" href="#如何确定认知作用域的管理粒度" data-toc-id="如何确定认知作用域的管理粒度">如何确定认知作用域的管理粒度</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#73-认知作用域的归属与演进" data-toc-id="73-认知作用域的归属与演进">7.3 认知作用域的归属与演进</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#认知的形成者与认知的归属" data-toc-id="认知的形成者与认知的归属">认知的形成者与认知的归属</a></li>
+<li><a class="toc-link toc-l3" href="#认知归属与认知使用" data-toc-id="认知归属与认知使用">认知归属与认知使用</a></li>
+<li><a class="toc-link toc-l3" href="#认知作用域也需要随着业务演进" data-toc-id="认知作用域也需要随着业务演进">认知作用域也需要随着业务演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#74-如何组合不同作用域的认知" data-toc-id="74-如何组合不同作用域的认知">7.4 如何组合不同作用域的认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从认知的独立管理走向组合利用" data-toc-id="从认知的独立管理走向组合利用">从认知的独立管理走向组合利用</a></li>
+<li><a class="toc-link toc-l3" href="#根据业务目标组织认知" data-toc-id="根据业务目标组织认知">根据业务目标组织认知</a></li>
+<li><a class="toc-link toc-l3" href="#认知组合需要保持原有的业务含义" data-toc-id="认知组合需要保持原有的业务含义">认知组合需要保持原有的业务含义</a></li>
+<li><a class="toc-link toc-l3" href="#在认知组合过程中保持管理边界" data-toc-id="在认知组合过程中保持管理边界">在认知组合过程中保持管理边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#75-从认知组合到认知涌现" data-toc-id="75-从认知组合到认知涌现">7.5 从认知组合到认知涌现</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从不同业务认知中发现新的关系" data-toc-id="从不同业务认知中发现新的关系">从不同业务认知中发现新的关系</a></li>
+<li><a class="toc-link toc-l3" href="#从多个业务实践中发现共性" data-toc-id="从多个业务实践中发现共性">从多个业务实践中发现共性</a></li>
+<li><a class="toc-link toc-l3" href="#认识认知涌现" data-toc-id="认识认知涌现">认识认知涌现</a></li>
+<li><a class="toc-link toc-l3" href="#为认知涌现创造条件" data-toc-id="为认知涌现创造条件">为认知涌现创造条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#76-组合产生的新认知如何管理" data-toc-id="76-组合产生的新认知如何管理">7.6 组合产生的新认知如何管理</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#为新认知寻找合适的管理边界" data-toc-id="为新认知寻找合适的管理边界">为新认知寻找合适的管理边界</a></li>
+<li><a class="toc-link toc-l3" href="#保留新认知与原有认知之间的联系" data-toc-id="保留新认知与原有认知之间的联系">保留新认知与原有认知之间的联系</a></li>
+<li><a class="toc-link toc-l3" href="#从认知上收到认知反馈" data-toc-id="从认知上收到认知反馈">从认知上收到认知反馈</a></li>
+<li><a class="toc-link toc-l3" href="#逐渐形成相互关联的认知资产" data-toc-id="逐渐形成相互关联的认知资产">逐渐形成相互关联的认知资产</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#77-为应用建立多作用域认知能力" data-toc-id="77-为应用建立多作用域认知能力">7.7 为应用建立多作用域认知能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据学习管理需求细分认知作用域" data-toc-id="根据学习管理需求细分认知作用域">根据学习管理需求细分认知作用域</a></li>
+<li><a class="toc-link toc-l3" href="#通过认知组合重新认识学生的学习特点" data-toc-id="通过认知组合重新认识学生的学习特点">通过认知组合重新认识学生的学习特点</a></li>
+<li><a class="toc-link toc-l3" href="#从学科学习认知走向综合学习认知" data-toc-id="从学科学习认知走向综合学习认知">从学科学习认知走向综合学习认知</a></li>
+<li><a class="toc-link toc-l3" href="#从学生的学习认知走向教学方法研究" data-toc-id="从学生的学习认知走向教学方法研究">从学生的学习认知走向教学方法研究</a></li>
+<li><a class="toc-link toc-l3" href="#让认知组织方式随着业务需求演进" data-toc-id="让认知组织方式随着业务需求演进">让认知组织方式随着业务需求演进</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

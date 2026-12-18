@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十二章　面向 AI 的业务能力接口 · AI Native 应用开发框架</title>
+<meta name="description" content="在上一章中，我们研究了专业业务应用的基础能力，以及如何通过相对稳定的业务能力支持不同的业务活动组织方式。">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十二章　面向 AI 的业务能力接口 · AI Native 应用开发框架">
+<meta property="og:description" content="在上一章中，我们研究了专业业务应用的基础能力，以及如何通过相对稳定的业务能力支持不同的业务活动组织方式。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a><span class="crumb-sep">/</span><span>第 12 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十二章　面向 AI 的业务能力接口</h1>
+        
+        <p class="doc-meta">约 6,391 字 · 阅读约 15 分钟 · 9 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#121-从程序调用到-ai-调用" data-toc-id="121-从程序调用到-ai-调用">12.1 从程序调用到 AI 调用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#传统应用接口的使用方式" data-toc-id="传统应用接口的使用方式">传统应用接口的使用方式</a></li>
+<li><a class="toc-link toc-l3" href="#ai-对业务能力的理解" data-toc-id="ai-对业务能力的理解">AI 对业务能力的理解</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#122-业务能力的表达" data-toc-id="122-业务能力的表达">12.2 业务能力的表达</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#能力描述的业务语义" data-toc-id="能力描述的业务语义">能力描述的业务语义</a></li>
+<li><a class="toc-link toc-l3" href="#区分能力描述与业务策略" data-toc-id="区分能力描述与业务策略">区分能力描述与业务策略</a></li>
+<li><a class="toc-link toc-l3" href="#描述信息的质量" data-toc-id="描述信息的质量">描述信息的质量</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#123-业务能力的发现与获取" data-toc-id="123-业务能力的发现与获取">12.3 业务能力的发现与获取</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从完整提供到按需获取" data-toc-id="从完整提供到按需获取">从完整提供到按需获取</a></li>
+<li><a class="toc-link toc-l3" href="#能力可见性与实际使用权限" data-toc-id="能力可见性与实际使用权限">能力可见性与实际使用权限</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#124-mcp-与标准化的业务能力接口" data-toc-id="124-mcp-与标准化的业务能力接口">12.4 MCP 与标准化的业务能力接口</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从专用集成到标准化连接" data-toc-id="从专用集成到标准化连接">从专用集成到标准化连接</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-的基本组成" data-toc-id="mcp-的基本组成">MCP 的基本组成</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-提供的主要能力类型" data-toc-id="mcp-提供的主要能力类型">MCP 提供的主要能力类型</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-的职责边界" data-toc-id="mcp-的职责边界">MCP 的职责边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#125-为持续业务活动设计能力使用机制" data-toc-id="125-为持续业务活动设计能力使用机制">12.5 为持续业务活动设计能力使用机制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#使业务对象能够被持续引用" data-toc-id="使业务对象能够被持续引用">使业务对象能够被持续引用</a></li>
+<li><a class="toc-link toc-l3" href="#提供业务活动所需要的操作条件" data-toc-id="提供业务活动所需要的操作条件">提供业务活动所需要的操作条件</a></li>
+<li><a class="toc-link toc-l3" href="#区分能力调用与业务活动完成" data-toc-id="区分能力调用与业务活动完成">区分能力调用与业务活动完成</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#126-学习管理应用的-mcp-能力设计" data-toc-id="126-学习管理应用的-mcp-能力设计">12.6 学习管理应用的 MCP 能力设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动确定能力集合" data-toc-id="从业务活动确定能力集合">从业务活动确定能力集合</a></li>
+<li><a class="toc-link toc-l3" href="#一个业务能力的表达示例" data-toc-id="一个业务能力的表达示例">一个业务能力的表达示例</a></li>
+<li><a class="toc-link toc-l3" href="#不同-ai-执行环境对同一应用的使用" data-toc-id="不同-ai-执行环境对同一应用的使用">不同 AI 执行环境对同一应用的使用</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在上一章中，我们研究了专业业务应用的基础能力，以及如何通过相对稳定的业务能力支持不同的业务活动组织方式。</p>
+<p>当这些能力需要被 AI 使用时，应用与调用方之间的关系发生了一些变化。在传统软件开发中，接口的使用方式通常由开发人员理解，并通过程序代码予以确定。而在 AI Native 应用中，AI 需要根据实际的业务目标，判断应该使用哪些能力、如何使用这些能力，以及如何根据执行结果组织后续的业务活动。</p>
+<p>因此，面向 AI 的业务能力接口不仅需要解决技术上的访问问题，还需要帮助 AI 建立对应用业务能力的认识。</p>
+<p>本章将从业务能力的表达、发现、调用及管理等方面展开研究，并进一步讨论如何利用 MCP 等技术机制，将专业业务应用的能力提供给不同的 AI 执行环境。</p>
+<h2 id="121-从程序调用到-ai-调用" tabindex="-1">12.1 从程序调用到 AI 调用<a class="heading-anchor" href="#121-从程序调用到-ai-调用" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="传统应用接口的使用方式" tabindex="-1">传统应用接口的使用方式<a class="heading-anchor" href="#传统应用接口的使用方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在传统的软件研发过程中，应用程序接口（Application Programming Interface，API）是实现软件组件及不同应用之间协作的重要机制。</p>
+<p>假设一个学习管理应用提供了查询学生学习任务的接口。开发人员在使用该接口之前，需要了解它所支持的查询条件、返回的数据结构及相关业务要求，并根据实际的软件功能编写相应的调用代码。</p>
+<p>接口本身并不需要知道调用方正在完成怎样的业务活动。开发人员已经在软件设计过程中完成了对接口的理解、选择及组织，并将相应的处理方式固化在程序代码中。</p>
+<p>因此，即使接口的名称及参数具有一定的技术特征，只要开发人员能够正确理解接口文档，并按照要求进行调用，就可以利用这些接口建设完整的软件功能。</p>
+<figure class="fig"><img src="../../assets/img/8f9ee8a2-ad4f-4382-807d-c284ddf04cda.svg" alt="传统应用接口的使用方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-1</span><span class="fig-txt">传统应用接口的使用方式</span></figcaption></figure>
+<h3 id="ai-对业务能力的理解" tabindex="-1">AI 对业务能力的理解<a class="heading-anchor" href="#ai-对业务能力的理解" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当 AI 成为业务能力的使用者之后，开发人员不再需要为所有可能出现的业务需求预先编写完整的接口调用程序。</p>
+<p>例如，当家长希望了解孩子近期的数学学习情况时，AI 可能需要查询学生最近完成的数学任务、获取相应的作答记录，并进一步读取已经积累的学习认知。</p>
+<p>为了组织这些活动，AI 首先需要知道应用能够提供哪些能力，以及这些能力分别适用于怎样的业务需求。</p>
+<p>如果应用只提供接口地址及参数结构，AI 虽然可能根据已有知识推测这些接口的用途，但在专业业务场景中，这种推测并不一定准确。</p>
+<p>例如，一个用于获取学习任务的接口，可能只返回当前尚未完成的任务，也可能返回包含历史记录的全部任务。一个用于更新认知的接口，可能只允许提交新的认知建议，也可能直接修改当前有效的认知快照。</p>
+<p>这些差异会直接影响 AI 所组织的业务活动。</p>
+<figure class="fig"><img src="../../assets/img/2a1de95a-fc0b-45e9-b692-62dd51edd6da.svg" alt="AI 对业务能力的理解及使用" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-2</span><span class="fig-txt">AI 对业务能力的理解及使用</span></figcaption></figure>
+<p>因此，面向 AI 的接口设计需要在传统技术接口的基础上，进一步提供足以帮助 AI 理解业务能力的信息。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表12-1</span><span class="fig-txt">传统程序调用与 AI 调用的比较</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>传统程序调用</th>
+<th>AI 调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力理解</td>
+<td>开发人员阅读文档</td>
+<td>AI 根据能力描述进行理解</td>
+</tr>
+<tr>
+<td>能力选择</td>
+<td>开发时确定</td>
+<td>可以在执行过程中确定</td>
+</tr>
+<tr>
+<td>参数组织</td>
+<td>由程序逻辑决定</td>
+<td>根据任务目标及已有信息形成</td>
+</tr>
+<tr>
+<td>调用顺序</td>
+<td>通常预先设计</td>
+<td>可以根据中间结果动态调整</td>
+</tr>
+<tr>
+<td>异常处理</td>
+<td>预定义处理逻辑</td>
+<td>可以结合业务信息调整方案</td>
+</tr>
+<tr>
+<td>业务约束</td>
+<td>由应用执行</td>
+<td>仍然需要由应用可靠执行</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这种变化使接口设计逐渐从单纯关注技术调用，扩展到对业务能力本身的表达。</p>
+<p>在专业业务应用中，开发人员对业务能力的理解及设计仍然十分重要，只是其中一部分过去通过程序代码体现的能力使用知识，现在需要通过适当的方式提供给 AI。</p>
+<h2 id="122-业务能力的表达" tabindex="-1">12.2 业务能力的表达<a class="heading-anchor" href="#122-业务能力的表达" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>对于 AI 而言，能够访问某个接口，并不意味着能够正确理解和使用这个接口。为了使应用的业务能力可以被有效利用，开发人员需要对能力的业务含义及使用条件进行适当表达。</p>
+<p>本书将专业业务应用用于表达、提供及管理其可访问业务能力的接口机制，称为 Business Capability Interface（业务能力接口）。</p>
+<p>业务能力接口在技术上可以采用不同的实现方式，其设计目标是使调用方能够理解应用所提供的业务能力，并在相应的业务条件下正确使用这些能力。</p>
+<h3 id="能力描述的业务语义" tabindex="-1">能力描述的业务语义<a class="heading-anchor" href="#能力描述的业务语义" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设学习管理应用需要提供获取学生学习认知的能力。开发人员可以将接口命名为 get_context，并提供 student_id 和 subject 两个参数。</p>
+<p>从技术角度来看，这已经构成了一个可以被调用的接口。但对于 AI 而言，仍然可能存在一些需要进一步理解的问题：该接口返回的是学生当前有效的学习认知，还是全部历史认知记录？是否包含已经失效的判断？需要获取多个学科的认知时，应该怎样使用该能力？</p>
+<p>通过提供适当的能力描述，可以使这些问题得到更加清晰的表达。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表12-2</span><span class="fig-txt">业务能力描述示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>描述内容</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力名称</td>
+<td>get_learning_context</td>
+</tr>
+<tr>
+<td>业务用途</td>
+<td>获取指定学生、指定学科当前有效的学习认知</td>
+</tr>
+<tr>
+<td>使用场景</td>
+<td>学习分析、后续任务设计及训练方案调整</td>
+</tr>
+<tr>
+<td>输入信息</td>
+<td>学生标识、学科</td>
+</tr>
+<tr>
+<td>返回信息</td>
+<td>当前认知快照、认知版本及相关证据引用</td>
+</tr>
+<tr>
+<td>业务边界</td>
+<td>不修改认知，不返回其他学生的认知</td>
+</tr>
+<tr>
+<td>后续使用</td>
+<td>需要历史版本时，使用相应的历史查询能力</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这样的描述并不要求 AI 了解应用内部的数据库结构，也不需要解释认知快照是通过文件、关系型数据库还是独立服务保存的。它所关注的是调用方需要了解的业务含义。</p>
+<h3 id="区分能力描述与业务策略" tabindex="-1">区分能力描述与业务策略<a class="heading-anchor" href="#区分能力描述与业务策略" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>开发人员在编写业务能力描述时，可能会发现一些有关能力使用的方法也适合通过自然语言进行表达。</p>
+<p>例如，在设计英语阅读训练之前，应当先获取学生当前的阅读能力认知，再获取适用的阅读训练策略，最后根据这些信息设计新的训练任务。</p>
+<p>这段说明虽然涉及多个接口的使用方式，但它主要表达的是一种业务活动的组织方法。</p>
+<p>如果将这类方法全部写入某一个工具的描述中，随着业务方法不断变化，工具描述就会逐渐承载大量与其自身职责无关的内容。同时，相同的业务方法也可能在多个工具描述中重复出现。</p>
+<p>因此，需要适当区分业务能力自身的语义，以及业务活动的组织方法。</p>
+<figure class="fig"><img src="../../assets/img/c1ce2ba9-bf09-4a82-9d4a-cfafa4c96594.svg" alt="业务能力描述、业务策略与执行约束" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-3</span><span class="fig-txt">业务能力描述、业务策略与执行约束</span></figcaption></figure>
+<p>业务能力描述主要解释能力本身是什么、适用于什么场景以及如何使用；业务策略可以进一步说明为了实现某个业务目标，应当怎样选择和组合这些能力；必须遵守的业务约束则需要由应用的软件机制予以保障。</p>
+<p>三者可以在 AI 的执行过程中共同发挥作用，并随着各自承担职责的不同而相对独立地演进。</p>
+<h3 id="描述信息的质量" tabindex="-1">描述信息的质量<a class="heading-anchor" href="#描述信息的质量" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>面向 AI 的业务能力描述并非越详细越好。</p>
+<p>过于简单的描述可能使 AI 无法准确区分多个能力之间的差异，而过于复杂的描述则可能增加信息理解及上下文处理的负担。</p>
+<p>比较合适的做法，是优先提供能够帮助 AI 正确选择和使用能力的信息，包括能力的业务目的、输入和输出的含义、重要使用条件及可能产生的业务影响。</p>
+<p>对于较为复杂的能力，可以通过相关文档、业务策略或其他资源提供进一步的信息，使 AI 根据实际任务需要进行获取。</p>
+<h2 id="123-业务能力的发现与获取" tabindex="-1">12.3 业务能力的发现与获取<a class="heading-anchor" href="#123-业务能力的发现与获取" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当一个应用只提供少量业务能力时，AI 可以在开始执行任务之前直接获得这些能力的完整描述。</p>
+<p>随着应用规模逐渐扩大，业务能力的数量可能不断增加。在企业环境中，AI 还可能同时访问多个专业业务应用，每个应用分别提供不同的业务能力。此时，如何使 AI 获得与当前任务相关的能力，就成为需要进一步考虑的架构问题。</p>
+<h3 id="从完整提供到按需获取" tabindex="-1">从完整提供到按需获取<a class="heading-anchor" href="#从完整提供到按需获取" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个企业管理系统同时提供客户管理、合同管理、财务管理及设备管理等方面的能力。</p>
+<p>当 AI 需要分析某台设备的运行异常时，客户联系记录及财务报表管理等能力通常并不具有直接的使用价值。如果将所有能力的详细描述同时提供给模型，不仅会增加上下文信息量，也可能使 AI 在众多相似能力之间进行不必要的选择。</p>
+<p>对于具有大量业务能力的系统，可以考虑根据当前业务目标、应用范围及用户授权，为 AI 提供相应的能力集合。</p>
+<p>当需要进一步使用其他能力时，AI 可以通过能力索引、查询机制或应用切换等方式，获得新的能力及其描述。</p>
+<figure class="fig"><img src="../../assets/img/c062178e-d471-459d-84cd-fc2a0b30a8cd.svg" alt="不同规模下的业务能力获取方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-4</span><span class="fig-txt">不同规模下的业务能力获取方式</span></figcaption></figure>
+<p>能力的按需获取与第二篇讨论的认知资产召回具有一定的相似性。两者都需要根据当前业务活动，从较大的信息集合中获得与实际需求相关的内容。</p>
+<p>但业务能力发现的结果是可供使用的操作及资源，认知资产召回的结果则是可以继承和利用的认知，两者承担着不同的职责。</p>
+<h3 id="能力可见性与实际使用权限" tabindex="-1">能力可见性与实际使用权限<a class="heading-anchor" href="#能力可见性与实际使用权限" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 能够发现某项能力，并不意味着一定具有执行该能力的权限。</p>
+<p>例如，设备管理系统可能提供设备重启能力，但普通设备巡检人员不一定具有执行重启的权限。即使 AI 已经知道存在这项能力，应用仍然需要根据实际调用身份、设备状态及审批情况，决定是否允许执行。</p>
+<p>在一些业务场景中，系统可以根据用户权限控制能够被发现的能力，从而减少无关信息及不适当的操作请求。但能力发现阶段的权限控制不能替代实际执行阶段的授权检查。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表12-3</span><span class="fig-txt">能力获取过程中的不同控制机制</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>控制机制</th>
+<th>主要目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力范围选择</td>
+<td>减少与当前业务无关的能力</td>
+</tr>
+<tr>
+<td>能力可见性控制</td>
+<td>限制可向调用方公开的能力信息</td>
+</tr>
+<tr>
+<td>执行权限控制</td>
+<td>判断调用方是否具有执行权限</td>
+</tr>
+<tr>
+<td>业务条件检查</td>
+<td>判断当前业务状态是否允许操作</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这种区分使应用可以在提高 AI 能力选择效率的同时，继续保持可靠的业务安全边界。</p>
+<p>对于能力数量较少的应用，没有必要一开始就建设复杂的能力索引及搜索系统。随着实际能力规模及跨应用使用需求的增加，再逐步引入相应的发现机制，通常是一种更加合理的演进方式。</p>
+<h2 id="124-mcp-与标准化的业务能力接口" tabindex="-1">12.4 MCP 与标准化的业务能力接口<a class="heading-anchor" href="#124-mcp-与标准化的业务能力接口" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第十章中，我们已经将 MCP 初步理解为一种面向 AI 的标准化应用能力访问机制。对于应用开发人员而言，MCP 的重要价值在于，它提供了一种相对统一的方式，使专业业务应用可以向不同的 AI 系统提供业务能力及相应的描述。</p>
+<h3 id="从专用集成到标准化连接" tabindex="-1">从专用集成到标准化连接<a class="heading-anchor" href="#从专用集成到标准化连接" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在没有统一连接机制的情况下，一个业务应用如果需要支持多个 AI 执行环境，可能需要分别了解各个环境所采用的工具定义、调用方式及结果表达机制，并建设相应的适配代码。</p>
+<p>当多个 AI 执行环境支持同一种连接协议时，应用就有机会通过相对统一的接口实现，向这些环境提供业务能力。</p>
+<figure class="fig"><img src="../../assets/img/c4295c8b-7b5e-4bb3-b2ab-1436aaa5d458.svg" alt="标准化连接对应用集成方式的影响" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-5</span><span class="fig-txt">标准化连接对应用集成方式的影响</span></figcaption></figure>
+<p>MCP 并没有消除所有的系统集成工作。不同 AI 产品在身份授权、协议功能支持、用户交互及工具管理方式等方面仍然可能存在差异。但统一的协议可以减少其中一部分重复的连接及接口适配工作。</p>
+<h3 id="mcp-的基本组成" tabindex="-1">MCP 的基本组成<a class="heading-anchor" href="#mcp-的基本组成" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在 MCP 的技术体系中，通常由 Host（宿主应用）组织 AI 相关活动，并通过 MCP Client（MCP 客户端）与 MCP Server（MCP 服务端）建立连接。</p>
+<p>专业业务应用可以通过 MCP Server 提供相应的业务能力。Host 则通过其 MCP Client 获取及使用这些能力，并将相关信息纳入 AI 的执行过程。</p>
+<figure class="fig"><img src="../../assets/img/deed03b9-2451-4379-b2e5-537822acda00.svg" alt="专业业务应用与 MCP 的连接关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-6</span><span class="fig-txt">专业业务应用与 MCP 的连接关系</span></figcaption></figure>
+<p>MCP Server 可以作为业务应用内部的一部分，也可以作为独立的适配服务运行。它不需要重新实现全部业务逻辑，而可以将相关的能力访问请求转换为对已有业务服务的调用。</p>
+<p>这里还需要区分第十章介绍的 AI Client 与 MCP Client。前者通常是面向用户的 AI 交互入口，后者是负责 MCP 协议连接的软件组件，两者并不是同一个概念。</p>
+<h3 id="mcp-提供的主要能力类型" tabindex="-1">MCP 提供的主要能力类型<a class="heading-anchor" href="#mcp-提供的主要能力类型" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>MCP 所提供的标准化能力访问机制，不仅包括可以执行操作的工具，也包括可获取的信息资源及可复用的提示模板。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表12-4</span><span class="fig-txt">MCP 的主要服务端能力类型</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力类型</th>
+<th>主要用途</th>
+<th>业务应用示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>提供可请求执行的操作</td>
+<td>创建学习任务、查询学习记录</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>提供可读取的信息资源</td>
+<td>学习认知、业务文档、参考资料</td>
+</tr>
+<tr>
+<td>Prompts</td>
+<td>提供可选择使用的提示模板</td>
+<td>学习评价模板、报告生成模板</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>上述能力类型具有不同的协议语义，但它们与应用内部业务对象之间并不存在必须遵守的一一对应关系。</p>
+<p>例如，业务认知既可以通过 Resources 提供，也可以通过具有明确查询条件的 Tools 获取。业务策略可以作为信息资源被读取，也可以通过资产检索工具进行召回。具体选择取决于业务访问方式及相关 AI 宿主对协议能力的支持情况。</p>
+<figure class="fig"><img src="../../assets/img/fd96d451-4d4b-4e4d-a44d-72b9e6d15e0d.svg" alt="应用业务能力与 MCP 能力类型之间的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-7</span><span class="fig-txt">应用业务能力与 MCP 能力类型之间的关系</span></figcaption></figure>
+<p>对于专业业务应用而言，需要首先确定自身应该提供怎样的业务能力，再选择适当的 MCP 表达及访问方式。如果反过来根据 MCP 的技术类型决定应用的业务模型，就可能使业务设计受到具体连接协议的不必要限制。</p>
+<h3 id="mcp-的职责边界" tabindex="-1">MCP 的职责边界<a class="heading-anchor" href="#mcp-的职责边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>MCP 主要解决能力连接、表达及访问方面的问题。它不负责决定 AI 应该开展怎样的业务活动，也不负责替代应用本身的业务逻辑及安全控制。</p>
+<p>应用通过 MCP 提供创建任务、更新认知及发布业务记录等能力时，相应的权限、业务状态及数据一致性仍然需要由专业业务应用负责。</p>
+<p>AI 如何根据任务目标组织这些能力，以及如何管理多轮执行过程，则需要由 AI Harness 等机制进一步支持。</p>
+<h2 id="125-为持续业务活动设计能力使用机制" tabindex="-1">12.5 为持续业务活动设计能力使用机制<a class="heading-anchor" href="#125-为持续业务活动设计能力使用机制" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI Native 应用中的一些业务活动，并不是通过一次接口调用就能够完成的。AI 可能需要在获得业务信息之后进行分析，再根据分析结果获取更多的信息，最终形成相应的业务操作请求。</p>
+<p>在这种情况下，业务能力接口的设计除了需要考虑单次操作，还需要考虑不同操作之间的业务关联。</p>
+<h3 id="使业务对象能够被持续引用" tabindex="-1">使业务对象能够被持续引用<a class="heading-anchor" href="#使业务对象能够被持续引用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 根据学生的学习认知创建了一份阅读训练草稿。在完成创建操作之后，AI 还可能需要检查草稿内容、调整训练要求，并在满足相关条件后正式发布。</p>
+<p>为了支持后续活动，应用需要提供相对稳定的业务对象标识，使 AI 能够准确找到此前所创建的对象。</p>
+<p>业务对象标识不仅可以用于连续的接口调用，还可以在不同的交互及执行活动之间进行传递。即使当前 AI 会话已经结束，后续的业务活动仍然可以根据相应的标识获取实际的业务状态。</p>
+<figure class="fig"><img src="../../assets/img/23d41fc0-800e-43c9-9d14-3687d282a749.svg" alt="通过业务对象标识支持连续业务活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-8</span><span class="fig-txt">通过业务对象标识支持连续业务活动</span></figcaption></figure>
+<p>这种设计具有重要的架构价值。AI 执行环境所保存的会话信息，可以帮助 AI 理解此前的活动，但业务对象及其当前状态仍然由专业业务应用可靠管理。</p>
+<h3 id="提供业务活动所需要的操作条件" tabindex="-1">提供业务活动所需要的操作条件<a class="heading-anchor" href="#提供业务活动所需要的操作条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在 AI 动态组织业务活动的过程中，仅仅知道某个业务对象的标识通常还不够。</p>
+<p>例如，AI 获取一份学习任务之后，还需要知道该任务当前处于草稿、已发布、已完成还是其他业务状态。不同的业务状态意味着不同的可执行操作。</p>
+<p>应用可以通过返回明确的业务状态、必要的前置条件及相应的操作要求，帮助 AI 了解接下来可以开展怎样的活动。</p>
+<p>对于较为复杂的业务系统，也可以考虑提供当前允许执行的操作信息。但这些信息仍然属于执行前的参考，实际调用时需要重新检查业务状态及授权条件。</p>
+<h3 id="区分能力调用与业务活动完成" tabindex="-1">区分能力调用与业务活动完成<a class="heading-anchor" href="#区分能力调用与业务活动完成" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一个接口执行成功，只能说明相应的业务操作已经按照应用的要求完成。</p>
+<p>例如，认知更新接口返回成功，意味着某一版本的认知快照已经保存，但并不能直接说明其中形成的学习判断一定正确。学习任务发布成功，也不能证明相应的教学目标已经实现。</p>
+<p>因此，业务能力接口需要保持执行结果的业务语义清晰，避免将技术执行成功、业务活动完成及业务目标实现混为一谈。</p>
+<p>对于具有多个执行阶段的活动，应用还可以提供阶段性业务状态，使 AI 能够根据实际情况继续执行、等待人工处理或者结束当前活动。</p>
+<p>这些能力使 AI 可以依托专业应用所提供的真实业务状态开展持续活动，而不必仅仅依赖自身的对话记录及推理结果来判断业务进度。</p>
+<h2 id="126-学习管理应用的-mcp-能力设计" tabindex="-1">12.6 学习管理应用的 MCP 能力设计<a class="heading-anchor" href="#126-学习管理应用的-mcp-能力设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在上一章中，我们已经根据学习管理应用所需要支持的业务活动，识别出学习任务管理、学习认知管理、认知资产管理及学习过程证据管理等基础能力。</p>
+<p>为了使这些能力能够被不同的 AI 执行环境使用，可以在已有业务服务的基础上，进一步建设相应的 MCP 接口。</p>
+<h3 id="从业务活动确定能力集合" tabindex="-1">从业务活动确定能力集合<a class="heading-anchor" href="#从业务活动确定能力集合" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在进行 MCP 接口设计时，不需要将应用内部的所有接口都直接暴露给 AI。开发人员可以优先考虑目前具有实际业务价值的使用场景，并根据这些场景确定需要提供的能力集合。</p>
+<p>例如，为了支持 AI 根据学生的学习情况设计新的训练任务，应用可以提供以下几类能力。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表12-5</span><span class="fig-txt">学习管理应用的候选 MCP 工具</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具名称</th>
+<th>业务用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list_learning_tasks</td>
+<td>获取指定范围内的学习任务</td>
+</tr>
+<tr>
+<td>get_learning_result</td>
+<td>获取任务结果及相关过程证据</td>
+</tr>
+<tr>
+<td>get_learning_context</td>
+<td>获取指定学科的当前学习认知</td>
+</tr>
+<tr>
+<td>search_cognitive_assets</td>
+<td>查询可能适用的学习策略及认知资产</td>
+</tr>
+<tr>
+<td>get_cognitive_asset</td>
+<td>获取指定认知资产的完整内容</td>
+</tr>
+<tr>
+<td>create_task_draft</td>
+<td>创建学习任务草稿</td>
+</tr>
+<tr>
+<td>update_task_draft</td>
+<td>修改已有任务草稿</td>
+</tr>
+<tr>
+<td>publish_task</td>
+<td>在满足业务条件后正式发布任务</td>
+</tr>
+<tr>
+<td>commit_learning_context</td>
+<td>提交新的学习认知版本</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些工具只是用于说明业务能力接口设计的候选示例，并不代表应用必须采用相应的名称及接口数量。</p>
+<p>其中，获取学习认知及认知资产的能力，可以支持 AI 继承此前形成的认识及学习方法；学习任务管理能力则使 AI 能够将设计结果转化为实际的业务对象。</p>
+<h3 id="一个业务能力的表达示例" tabindex="-1">一个业务能力的表达示例<a class="heading-anchor" href="#一个业务能力的表达示例" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>以创建学习任务草稿的能力为例，应用可以通过工具名称、业务描述及输入结构，使 AI 了解这一能力的使用方式。</p>
+<p>以下是简化的工具定义示例</p>
+<pre class="code-block"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;create_task_draft&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;为指定学生创建学习任务草稿。创建后尚未发布。&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;inputSchema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;student_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;subject&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;student_id&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;subject&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;content&quot;</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>这个定义使 AI 能够了解创建草稿需要提供哪些基本信息，以及执行这一操作所产生的业务效果。</p>
+<p>具体的任务内容结构、用户授权、请求幂等及业务校验等要求，仍然需要在实际接口设计及应用实现中得到完整处理。</p>
+<h3 id="不同-ai-执行环境对同一应用的使用" tabindex="-1">不同 AI 执行环境对同一应用的使用<a class="heading-anchor" href="#不同-ai-执行环境对同一应用的使用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在完成相应的 MCP 接口建设之后，学习管理应用可以根据实际的连接能力及授权机制，支持不同的 AI 执行环境。</p>
+<p>家长可以通过支持 MCP 的外部 AI 客户端开展学习分析及训练设计，也可以通过学习管理应用内部集成的 AI 交互界面使用相关能力。</p>
+<p>无论采用怎样的 AI 执行环境，学习任务、学习记录、学习认知及认知资产仍然由相应的专业应用进行管理。</p>
+<figure class="fig"><img src="../../assets/img/5ae591b1-1c2d-46f9-a2a6-1125709978f6.svg" alt="通过标准化接口支持不同的 AI 使用方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图12-9</span><span class="fig-txt">通过标准化接口支持不同的 AI 使用方式</span></figcaption></figure>
+<p>这种架构使专业业务应用能够在相对稳定的业务能力基础上，逐渐扩展 AI 的使用方式。</p>
+<p>对于开发人员而言，MCP 接口建设并不只是增加了一种新的技术访问方式。它还使应用原有的业务能力可以脱离某一个特定的 AI 客户端及执行环境，在满足相应业务及安全要求的条件下，被更多的业务活动所使用。</p>
+<p>在建立了这样的能力连接基础之后，我们还需要进一步研究，AI 执行环境如何利用应用所提供的能力，以及开发人员应该如何选择和建设相应的 AI Harness。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-3-architecture/chapter-11/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十一章　AI Native 应用的基础能力</span>
+<span class="pager-kind">第三篇 · 第 11 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/chapter-13/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第十三章　AI Harness 的架构与选型</span>
+<span class="pager-kind">第三篇 · 第 13 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#121-从程序调用到-ai-调用" data-toc-id="121-从程序调用到-ai-调用">12.1 从程序调用到 AI 调用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#传统应用接口的使用方式" data-toc-id="传统应用接口的使用方式">传统应用接口的使用方式</a></li>
+<li><a class="toc-link toc-l3" href="#ai-对业务能力的理解" data-toc-id="ai-对业务能力的理解">AI 对业务能力的理解</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#122-业务能力的表达" data-toc-id="122-业务能力的表达">12.2 业务能力的表达</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#能力描述的业务语义" data-toc-id="能力描述的业务语义">能力描述的业务语义</a></li>
+<li><a class="toc-link toc-l3" href="#区分能力描述与业务策略" data-toc-id="区分能力描述与业务策略">区分能力描述与业务策略</a></li>
+<li><a class="toc-link toc-l3" href="#描述信息的质量" data-toc-id="描述信息的质量">描述信息的质量</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#123-业务能力的发现与获取" data-toc-id="123-业务能力的发现与获取">12.3 业务能力的发现与获取</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从完整提供到按需获取" data-toc-id="从完整提供到按需获取">从完整提供到按需获取</a></li>
+<li><a class="toc-link toc-l3" href="#能力可见性与实际使用权限" data-toc-id="能力可见性与实际使用权限">能力可见性与实际使用权限</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#124-mcp-与标准化的业务能力接口" data-toc-id="124-mcp-与标准化的业务能力接口">12.4 MCP 与标准化的业务能力接口</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从专用集成到标准化连接" data-toc-id="从专用集成到标准化连接">从专用集成到标准化连接</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-的基本组成" data-toc-id="mcp-的基本组成">MCP 的基本组成</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-提供的主要能力类型" data-toc-id="mcp-提供的主要能力类型">MCP 提供的主要能力类型</a></li>
+<li><a class="toc-link toc-l3" href="#mcp-的职责边界" data-toc-id="mcp-的职责边界">MCP 的职责边界</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#125-为持续业务活动设计能力使用机制" data-toc-id="125-为持续业务活动设计能力使用机制">12.5 为持续业务活动设计能力使用机制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#使业务对象能够被持续引用" data-toc-id="使业务对象能够被持续引用">使业务对象能够被持续引用</a></li>
+<li><a class="toc-link toc-l3" href="#提供业务活动所需要的操作条件" data-toc-id="提供业务活动所需要的操作条件">提供业务活动所需要的操作条件</a></li>
+<li><a class="toc-link toc-l3" href="#区分能力调用与业务活动完成" data-toc-id="区分能力调用与业务活动完成">区分能力调用与业务活动完成</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#126-学习管理应用的-mcp-能力设计" data-toc-id="126-学习管理应用的-mcp-能力设计">12.6 学习管理应用的 MCP 能力设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务活动确定能力集合" data-toc-id="从业务活动确定能力集合">从业务活动确定能力集合</a></li>
+<li><a class="toc-link toc-l3" href="#一个业务能力的表达示例" data-toc-id="一个业务能力的表达示例">一个业务能力的表达示例</a></li>
+<li><a class="toc-link toc-l3" href="#不同-ai-执行环境对同一应用的使用" data-toc-id="不同-ai-执行环境对同一应用的使用">不同 AI 执行环境对同一应用的使用</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

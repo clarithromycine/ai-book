@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十三章　AI Harness 的架构与选型 · AI Native 应用开发框架</title>
+<meta name="description" content="通过前两章的研究，我们已经明确了专业业务应用需要建设的基础能力，以及如何通过业务能力接口将这些能力提供给 AI 使用。">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第十三章　AI Harness 的架构与选型 · AI Native 应用开发框架">
+<meta property="og:description" content="通过前两章的研究，我们已经明确了专业业务应用需要建设的基础能力，以及如何通过业务能力接口将这些能力提供给 AI 使用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a><span class="crumb-sep">/</span><span>第 13 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第十三章　AI Harness 的架构与选型</h1>
+        
+        <p class="doc-meta">约 7,639 字 · 阅读约 18 分钟 · 12 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#131-从模型能力到实际执行能力" data-toc-id="131-从模型能力到实际执行能力">13.1 从模型能力到实际执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#模型与执行环境的协作" data-toc-id="模型与执行环境的协作">模型与执行环境的协作</a></li>
+<li><a class="toc-link toc-l3" href="#harness-的基本职责" data-toc-id="harness-的基本职责">Harness 的基本职责</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#132-ai-执行循环及运行控制" data-toc-id="132-ai-执行循环及运行控制">13.2 AI 执行循环及运行控制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#动态组织业务活动" data-toc-id="动态组织业务活动">动态组织业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#任务执行的边界" data-toc-id="任务执行的边界">任务执行的边界</a></li>
+<li><a class="toc-link toc-l3" href="#区分运行控制与业务控制" data-toc-id="区分运行控制与业务控制">区分运行控制与业务控制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#133-harness-中的上下文组织" data-toc-id="133-harness-中的上下文组织">13.3 Harness 中的上下文组织</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#运行时上下文的组成" data-toc-id="运行时上下文的组成">运行时上下文的组成</a></li>
+<li><a class="toc-link toc-l3" href="#区分运行时上下文与持久化业务认知" data-toc-id="区分运行时上下文与持久化业务认知">区分运行时上下文与持久化业务认知</a></li>
+<li><a class="toc-link toc-l3" href="#认知管理能力与-harness-的关系" data-toc-id="认知管理能力与-harness-的关系">认知管理能力与 Harness 的关系</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#134-harness-与专业业务应用的职责边界" data-toc-id="134-harness-与专业业务应用的职责边界">13.4 Harness 与专业业务应用的职责边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#ai-执行状态与业务状态" data-toc-id="ai-执行状态与业务状态">AI 执行状态与业务状态</a></li>
+<li><a class="toc-link toc-l3" href="#通用执行能力与专业业务能力" data-toc-id="通用执行能力与专业业务能力">通用执行能力与专业业务能力</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#135-harness-的复用与扩展" data-toc-id="135-harness-的复用与扩展">13.5 Harness 的复用与扩展</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用已有的完整-ai-执行环境" data-toc-id="利用已有的完整-ai-执行环境">利用已有的完整 AI 执行环境</a></li>
+<li><a class="toc-link toc-l3" href="#基于已有-harness-进行扩展" data-toc-id="基于已有-harness-进行扩展">基于已有 Harness 进行扩展</a></li>
+<li><a class="toc-link toc-l3" href="#自主建设执行机制" data-toc-id="自主建设执行机制">自主建设执行机制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#136-harness-的选型与验证" data-toc-id="136-harness-的选型与验证">13.6 Harness 的选型与验证</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际业务需求识别选型条件" data-toc-id="从实际业务需求识别选型条件">从实际业务需求识别选型条件</a></li>
+<li><a class="toc-link toc-l3" href="#通过真实业务活动验证-harness" data-toc-id="通过真实业务活动验证-harness">通过真实业务活动验证 Harness</a></li>
+<li><a class="toc-link toc-l3" href="#保持合理的技术演进空间" data-toc-id="保持合理的技术演进空间">保持合理的技术演进空间</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#137-学习管理应用的-ai-执行能力" data-toc-id="137-学习管理应用的-ai-执行能力">13.7 学习管理应用的 AI 执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用外部-ai-执行环境开展业务活动" data-toc-id="利用外部-ai-执行环境开展业务活动">利用外部 AI 执行环境开展业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#在执行过程中继承及积累业务认知" data-toc-id="在执行过程中继承及积累业务认知">在执行过程中继承及积累业务认知</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际需求决定进一步的集成投入" data-toc-id="根据实际需求决定进一步的集成投入">根据实际需求决定进一步的集成投入</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>通过前两章的研究，我们已经明确了专业业务应用需要建设的基础能力，以及如何通过业务能力接口将这些能力提供给 AI 使用。</p>
+<p>接下来，需要从 AI 执行环境的角度研究这些能力是如何被利用的。</p>
+<p>在第十章中，我们曾将 AI Harness 初步理解为一种类似于传统 Runtime 的 AI 运行支撑环境。它围绕 AI Model 提供上下文组织、工具使用、执行控制及其他运行支持，使模型的分析、推理及生成能力可以进一步转化为持续的业务活动。</p>
+<p>对于 AI Native 应用的开发人员而言，Harness 的重要性不仅体现在其内部技术机制，还体现在开发人员可以通过复用已有的 Harness，减少在 AI 执行体系方面的重复建设。</p>
+<p>本章将从业务需求出发，研究 Harness 所承担的主要职责、与专业业务应用之间的架构边界，以及如何根据实际条件选择和扩展相应的执行环境。</p>
+<h2 id="131-从模型能力到实际执行能力" tabindex="-1">13.1 从模型能力到实际执行能力<a class="heading-anchor" href="#131-从模型能力到实际执行能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>假设一个软件开发人员希望利用 AI 为已有的应用增加一个新功能。如果只是将功能需求提供给大语言模型，模型可以生成相应的设计建议及程序代码。</p>
+<p>但如果希望 AI 能够直接在现有项目中开展开发工作，它还需要读取已有代码、了解项目结构、修改相关文件、执行测试，并根据测试结果继续调整实现方案。</p>
+<p>这些活动可能需要多次模型调用，并涉及不同的外部工具及运行资源。整个执行过程也不一定能够在一次模型调用中完成。</p>
+<h3 id="模型与执行环境的协作" tabindex="-1">模型与执行环境的协作<a class="heading-anchor" href="#模型与执行环境的协作" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这样的任务中，模型主要负责理解开发需求、分析已有信息及判断后续需要开展的活动。读取文件、执行测试及修改代码等操作，则需要相应的软件机制实际完成。</p>
+<p>当测试结果返回之后，系统还需要将有关信息提供给模型，使模型能够根据当前执行情况继续分析。</p>
+<p>这个过程中，模型与外部执行机制相互协作，逐渐形成完整的任务执行能力。</p>
+<figure class="fig"><img src="../../assets/img/ad5c5a78-1e71-45e9-88a2-dd92c5fd35fa.svg" alt="从模型生成到实际任务执行" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-1</span><span class="fig-txt">从模型生成到实际任务执行</span></figcaption></figure>
+<p>对于专业业务应用而言，这种执行关系具有普遍意义。无论 AI 需要开展软件开发、学习管理、客户分析还是设备诊断，都需要相应的机制组织模型调用、获取业务信息并执行外部操作。</p>
+<p>这些执行机制可以具有一定的通用性，并不需要针对每一个业务应用从头设计。</p>
+<h3 id="harness-的基本职责" tabindex="-1">Harness 的基本职责<a class="heading-anchor" href="#harness-的基本职责" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在本书中，AI Harness 是指围绕 AI Model 建设的，用于组织和支持 AI 任务执行的软件机制。</p>
+<p>它可以根据任务需要组织模型调用、管理模型所使用的上下文、提供外部工具、处理执行结果，并根据相应的运行规则控制任务执行过程。</p>
+<p>不同技术体系对于 Harness 的具体定义及实现范围可能存在差异。一个简单的 Harness 可能只需要提供基础的执行循环及工具管理能力，而具有复杂执行能力的 Harness 还可能包含任务管理、运行隔离、状态恢复、人工确认及执行观测等机制。</p>
+<figure class="fig"><img src="../../assets/img/3025ffac-0350-45e5-8727-f90ef1b3ad59.svg" alt="AI Harness 的基本职责" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-2</span><span class="fig-txt">AI Harness 的基本职责</span></figcaption></figure>
+<p>这里需要特别注意的是，Harness 所提供的任务执行能力与 AI 所参与的具体业务活动并不处于同一个层次。</p>
+<p>一个能够读取文件、执行工具及组织模型调用的 Harness，并不需要预先了解学习管理、客户管理或设备维护的全部业务逻辑。具体的业务信息及处理要求，可以在任务执行过程中通过专业业务应用及相应的业务认知获得。</p>
+<p>这种职责分离，为不同专业业务应用复用相同的 AI 执行环境提供了基础。</p>
+<h2 id="132-ai-执行循环及运行控制" tabindex="-1">13.2 AI 执行循环及运行控制<a class="heading-anchor" href="#132-ai-执行循环及运行控制" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>Agent Loop 是 Harness 支持 AI 持续开展任务的重要机制之一。</p>
+<p>在一次任务执行过程中，Harness 可以将当前任务信息及可用能力提供给模型，根据模型产生的工具调用请求执行相应操作，再将执行结果提供给模型。</p>
+<p>如果任务尚未完成，模型可以进一步分析并提出新的操作请求。如果已经获得足够的信息，则可以形成任务结果并结束当前执行过程。</p>
+<h3 id="动态组织业务活动" tabindex="-1">动态组织业务活动<a class="heading-anchor" href="#动态组织业务活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 需要分析某台服务器近期频繁出现的运行异常。</p>
+<p>模型可以首先请求获取服务器当前的运行状态。如果发现 CPU 使用率异常，则可能进一步获取相关进程信息；如果发现网络连接存在问题，则可能选择查询网络状态及近期网络变更记录。</p>
+<p>AI 在执行过程中获得的信息，可以影响它对后续活动的判断。这种动态执行方式不需要开发人员预先定义所有可能出现的问题及其完整处理路径。</p>
+<figure class="fig"><img src="../../assets/img/7da26b3d-c512-43f8-990c-a87ea41a495c.svg" alt="根据执行结果动态组织后续活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-3</span><span class="fig-txt">根据执行结果动态组织后续活动</span></figcaption></figure>
+<p>但这种执行能力并不意味着所有任务都应该采用完全开放的 Agent Loop。对于已经具有稳定处理方式的业务活动，Harness 可以支持 AI 使用完整的业务流程，或者通过相对确定的执行机制完成任务。</p>
+<h3 id="任务执行的边界" tabindex="-1">任务执行的边界<a class="heading-anchor" href="#任务执行的边界" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>为了使 AI 能够可靠地持续开展任务，Harness 通常还需要对执行过程设置适当的运行边界。</p>
+<p>例如，一项业务分析任务可以具有相应的模型调用次数、运行时间或资源消耗限制。当实际执行达到相应限制时，系统需要根据运行要求结束任务、暂停执行或请求进一步确认。</p>
+<p>对于具有外部影响的操作，Harness 也可以根据工具的性质及运行安全策略，要求获得用户确认之后再发起调用。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表13-1</span><span class="fig-txt">常见的 AI 执行控制机制</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>控制机制</th>
+<th>主要目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>执行时间限制</td>
+<td>避免任务长时间无法结束</td>
+</tr>
+<tr>
+<td>资源及 Token 预算</td>
+<td>控制执行成本</td>
+</tr>
+<tr>
+<td>工具使用范围</td>
+<td>限制当前任务可以使用的能力</td>
+</tr>
+<tr>
+<td>操作确认</td>
+<td>对特定外部影响进行人工确认</td>
+</tr>
+<tr>
+<td>中止及暂停</td>
+<td>支持用户或系统控制执行过程</td>
+</tr>
+<tr>
+<td>异常恢复</td>
+<td>在适当条件下恢复中断任务</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些控制机制所关注的是 AI 执行过程本身的可靠性及安全性，与专业应用所承担的业务约束存在一定区别。</p>
+<h3 id="区分运行控制与业务控制" tabindex="-1">区分运行控制与业务控制<a class="heading-anchor" href="#区分运行控制与业务控制" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>例如，当 AI 希望重启某台生产服务器时，Harness 可以根据其运行策略要求用户确认这次工具调用。</p>
+<p>但即使已经获得相应的用户确认，设备管理应用仍然需要检查当前调用身份是否具有设备管理权限，以及该服务器是否满足允许重启的业务条件。</p>
+<p>Harness 的操作确认不能自动替代专业应用的业务审批。</p>
+<figure class="fig"><img src="../../assets/img/72bcab35-1970-455b-a003-db7c645253e9.svg" alt="Harness 运行控制与应用业务控制" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-4</span><span class="fig-txt">Harness 运行控制与应用业务控制</span></figcaption></figure>
+<p>这种多层控制机制并非简单的重复检查。Harness 需要保障 AI 执行环境的安全及运行边界，专业业务应用则需要保障自身业务对象及业务活动的合法性。</p>
+<p>两者共同为 AI 参与业务活动提供可靠的执行基础。</p>
+<h2 id="133-harness-中的上下文组织" tabindex="-1">13.3 Harness 中的上下文组织<a class="heading-anchor" href="#133-harness-中的上下文组织" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>AI Model 在进行分析及决策时，需要利用当前任务相关的信息。Harness 的一项重要职责，就是组织这些信息，并在适当的执行阶段将其提供给模型。</p>
+<p>这里所说的上下文，与第二篇所讨论的持久化业务认知具有密切关系，但两者并不是同一个概念。</p>
+<h3 id="运行时上下文的组成" tabindex="-1">运行时上下文的组成<a class="heading-anchor" href="#运行时上下文的组成" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在一次学习分析任务中，AI 可能需要理解用户当前提出的问题、此前的交互信息、可用的业务能力，以及已经通过业务应用获取的学习记录及学习认知。</p>
+<p>这些信息共同构成模型在当前执行阶段可以利用的上下文。</p>
+<p>随着任务执行过程不断推进，新的工具调用结果、业务数据及分析结果也可能被加入相应的上下文中。</p>
+<figure class="fig"><img src="../../assets/img/82d1fb84-49f9-44c3-846b-2c64de400ae0.svg" alt="运行时上下文的信息来源" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-5</span><span class="fig-txt">运行时上下文的信息来源</span></figcaption></figure>
+<p>由于模型的上下文容量有限，而且信息处理本身具有一定的资源消耗，Harness 及相关应用机制需要根据实际情况，对上下文信息进行选择、组织及必要的压缩。</p>
+<p>对于短时间、信息量较小的业务活动，可能只需要维护简单的交互记录及工具调用结果。对于长时间执行或涉及大量业务信息的任务，则可能需要更加完善的上下文管理机制。</p>
+<h3 id="区分运行时上下文与持久化业务认知" tabindex="-1">区分运行时上下文与持久化业务认知<a class="heading-anchor" href="#区分运行时上下文与持久化业务认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 已经完成了对学生近期英语学习情况的分析，并在执行过程中形成了一系列阶段性判断。</p>
+<p>这些信息首先可以作为当前任务的运行时上下文，使 AI 能够继承此前的分析并继续开展活动。</p>
+<p>但如果其中某些认识对于学生后续的学习活动具有长期价值，就需要通过适当的业务认知管理机制进行提炼、检查及保存。</p>
+<figure class="fig"><img src="../../assets/img/19f1b97c-66ef-4343-b488-eb235c573b3e.svg" alt="运行时上下文与持久化业务认知之间的关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-6</span><span class="fig-txt">运行时上下文与持久化业务认知之间的关系</span></figcaption></figure>
+<p>Harness 可以支持 AI 获取及使用已有的业务认知，也可以通过相关工具支持 AI 提交认知更新。但业务认知的作用域、版本、证据关联及访问控制等要求，仍然需要由相应的业务认知管理能力予以保障。</p>
+<p>这种区分对于跨会话及跨执行环境的业务连续性具有重要意义。</p>
+<p>如果长期业务认知完全依赖某一个 Harness 所保存的会话历史，那么当执行环境发生变化时，应用可能难以有效继承此前积累的认知。</p>
+<p>通过相对独立的业务认知管理机制，不同 Harness 可以在满足授权及业务要求的条件下，获取和继承同一业务作用域中的认知。</p>
+<h3 id="认知管理能力与-harness-的关系" tabindex="-1">认知管理能力与 Harness 的关系<a class="heading-anchor" href="#认知管理能力与-harness-的关系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一些 Harness 或 AI 开发框架可能已经提供记忆、知识获取及长期信息管理等能力。开发人员可以根据实际情况利用这些已有机制，而不一定需要另外建设完整的认知管理体系。</p>
+<p>但在进行技术选型时，需要进一步判断这些能力是否能够满足应用对业务认知独立管理、作用域、版本及证据关联等方面的要求。</p>
+<p>真正需要关注的，是应用的业务认知能否在适当的业务活动中得到可靠的继承及演进，而不是某项能力在技术产品中被称为 Memory、Context 还是其他名称。</p>
+<h2 id="134-harness-与专业业务应用的职责边界" tabindex="-1">13.4 Harness 与专业业务应用的职责边界<a class="heading-anchor" href="#134-harness-与专业业务应用的职责边界" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>随着 AI 参与业务活动的能力不断增加，开发人员可能会发现，一些软件功能既可以通过专业业务应用实现，也可以通过 Harness 中的执行机制实现。</p>
+<p>例如，Harness 可以保存任务执行记录，也可以支持用户授权、工具使用及信息管理等能力。而专业业务应用本身同样需要业务活动记录、身份管理及数据管理能力。</p>
+<p>为了避免不同组件之间出现职责混乱，需要从业务语义及执行目的出发，进一步明确它们之间的关系。</p>
+<h3 id="ai-执行状态与业务状态" tabindex="-1">AI 执行状态与业务状态<a class="heading-anchor" href="#ai-执行状态与业务状态" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设 AI 正在为一位学生设计学习任务。</p>
+<p>从 Harness 的角度来看，这是一项正在执行的 AI 任务。系统可能需要记录当前执行步骤、已经使用的工具、模型调用情况，以及任务是否暂停或结束。</p>
+<p>从学习管理应用的角度来看，这项活动可能已经创建了一份学习任务草稿，也可能尚未形成任何正式的业务对象。草稿的内容、状态及版本都需要由专业应用进行管理。</p>
+<p>因此，同一次业务活动可能同时具有 AI 执行状态及专业业务状态。</p>
+<figure class="fig"><img src="../../assets/img/45ad1796-a36d-452b-88a5-8c0f15d05ab4.svg" alt="AI 执行状态与专业业务状态" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-7</span><span class="fig-txt">AI 执行状态与专业业务状态</span></figcaption></figure>
+<p>当 Harness 中的任务执行结束时，专业业务应用中的学习任务可能仍然处于草稿状态，并等待家长或教师进行进一步确认。</p>
+<p>反过来，即使 Harness 的执行过程由于异常而中断，应用已经成功创建的业务对象也不会因此自动消失。</p>
+<p>在进行恢复或后续处理时，系统需要根据实际业务状态判断哪些操作已经完成，而不能简单地根据 Harness 中的执行记录推测业务结果。</p>
+<h3 id="通用执行能力与专业业务能力" tabindex="-1">通用执行能力与专业业务能力<a class="heading-anchor" href="#通用执行能力与专业业务能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一个通用 Harness 可以具备文件操作、网络访问、模型调用及外部工具管理等能力。这些能力能够服务于不同类型的应用。</p>
+<p>专业业务应用则需要提供与自身业务对象及业务规则相关的能力。例如学习管理应用需要理解学习任务的状态及内容要求，设备管理应用需要了解设备的业务属性及维护条件。</p>
+<p>通过业务能力接口，两类能力可以共同参与 AI 的任务执行过程。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表13-2</span><span class="fig-txt">Harness 与专业业务应用的职责划分</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设计内容</th>
+<th>Harness 主要职责</th>
+<th>专业业务应用主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务执行</td>
+<td>组织模型调用及工具使用</td>
+<td>提供业务操作</td>
+</tr>
+<tr>
+<td>信息管理</td>
+<td>组织运行时上下文</td>
+<td>维护业务数据及认知</td>
+</tr>
+<tr>
+<td>状态管理</td>
+<td>管理 AI 执行过程</td>
+<td>维护业务对象状态</td>
+</tr>
+<tr>
+<td>权限管理</td>
+<td>控制运行资源及工具使用</td>
+<td>执行业务授权及数据访问控制</td>
+</tr>
+<tr>
+<td>异常处理</td>
+<td>调整、暂停或恢复执行</td>
+<td>维护业务完整性及真实结果</td>
+</tr>
+<tr>
+<td>运行记录</td>
+<td>记录 AI 执行情况</td>
+<td>保存必要的业务操作记录</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这种职责划分主要是为了帮助开发人员理解不同能力存在的目的，并不要求所有系统都采用完全相同的组件边界。</p>
+<p>例如，一个集成了 Harness 的专业应用可以在同一个服务中实现两类状态管理能力；也可以通过独立的运行环境和业务服务分别承担相应职责。</p>
+<p>重要的是，系统能够明确区分 AI 执行过程及专业业务事实，并使两者在相互协作的过程中得到可靠管理。</p>
+<h2 id="135-harness-的复用与扩展" tabindex="-1">13.5 Harness 的复用与扩展<a class="heading-anchor" href="#135-harness-的复用与扩展" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在传统软件研发过程中，开发人员通常不会为每一个应用重新建设数据库管理系统、程序运行环境及完整的通信框架，而是根据实际需要选择适当的基础技术，并在这些技术之上建设专业业务能力。</p>
+<p>AI Native 应用的研发也可以采用类似的设计思路。</p>
+<p>当模型调用、上下文组织、工具管理及持续任务执行等能力逐渐形成相对成熟的软件机制时，开发人员就有机会通过复用已有的 Harness，将更多的研发资源投入专业业务应用。</p>
+<h3 id="利用已有的完整-ai-执行环境" tabindex="-1">利用已有的完整 AI 执行环境<a class="heading-anchor" href="#利用已有的完整-ai-执行环境" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个学习管理应用已经具备较为完整的基础能力，并通过 MCP 等方式向外部提供业务接口。</p>
+<p>如果现有的 AI 执行环境能够连接该应用，并根据用户需求组织相关的业务能力，那么应用开发人员就不一定需要自行实现模型调用及 Agent Loop。</p>
+<p>这种方式可以使专业应用在较少改变现有架构的情况下，获得 AI 参与业务活动的能力。</p>
+<p>对于早期的 AI Native 应用验证，这往往是一种具有较低研发投入的实现方式。开发人员可以先观察用户如何使用业务能力，再根据实际发现的问题决定需要进一步完善哪些能力。</p>
+<figure class="fig"><img src="../../assets/img/4823c662-bb69-40e5-9555-6314631bdd3c.svg" alt="复用已有 Harness 的应用架构" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-8</span><span class="fig-txt">复用已有 Harness 的应用架构</span></figcaption></figure>
+<h3 id="基于已有-harness-进行扩展" tabindex="-1">基于已有 Harness 进行扩展<a class="heading-anchor" href="#基于已有-harness-进行扩展" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当应用需要更加紧密的用户交互、特殊的业务执行控制或特定运行资源时，可能需要在已有 Harness 的基础上进一步扩展。</p>
+<p>例如，专业业务应用可能需要将当前用户正在查看的业务对象提供给 AI，支持业务界面与 AI 执行过程联动，或者根据应用的安全要求限制相应的执行能力。</p>
+<p>如果已有 Harness 提供适当的集成及扩展机制，开发人员可以在保留其基础执行能力的情况下，增加满足应用需求的部分。</p>
+<figure class="fig"><img src="../../assets/img/24961c34-5528-43c6-a290-e7e4545719a6.svg" alt="基于已有 Harness 扩展应用能力" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-9</span><span class="fig-txt">基于已有 Harness 扩展应用能力</span></figcaption></figure>
+<p>这一方式的主要价值，是可以在一定程度上继承已有执行环境的能力及后续技术演进成果，同时使 AI 的使用方式更加符合专业应用的实际需求。</p>
+<h3 id="自主建设执行机制" tabindex="-1">自主建设执行机制<a class="heading-anchor" href="#自主建设执行机制" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在某些情况下，已有的 Harness 可能无法满足应用的特殊执行要求。</p>
+<p>例如，应用需要严格控制模型调用过程、采用特定的任务调度方式，或者必须在特殊的运行及安全环境中提供执行能力。</p>
+<p>此时，开发人员可以考虑利用已有的模型接口、Agent 框架及其他基础组件，建设符合实际要求的执行机制。</p>
+<p>自主建设并不一定意味着需要从头实现所有 Harness 能力。开发人员仍然可以根据实际情况复用工具管理、状态管理及其他相关组件。</p>
+<p>但与直接使用已有执行环境相比，这种方式通常需要承担更多的工程建设、运行维护及技术演进工作。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表13-3</span><span class="fig-txt">不同 Harness 建设方式的比较</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>建设方式</th>
+<th>主要特点</th>
+<th>研发关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接复用已有环境</td>
+<td>较少建设通用执行机制</td>
+<td>业务能力及连接接口</td>
+</tr>
+<tr>
+<td>基于已有环境扩展</td>
+<td>在已有能力上增加应用特性</td>
+<td>扩展机制及业务集成</td>
+</tr>
+<tr>
+<td>自主建设执行机制</td>
+<td>对执行过程具有更强控制能力</td>
+<td>执行架构及长期维护</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这三种方式可以理解为不同程度的工程投入选择，并不是必须依次经历的应用成熟度阶段。</p>
+<p>一个具有丰富业务能力的 AI Native 应用，完全可能长期使用外部提供的成熟执行环境；一个规模较小但具有特殊运行要求的应用，也可能需要自行建设部分执行机制。</p>
+<p>开发人员应根据实际业务需求判断哪些能力需要由自身掌握，哪些能力可以通过现有技术获得。</p>
+<h2 id="136-harness-的选型与验证" tabindex="-1">13.6 Harness 的选型与验证<a class="heading-anchor" href="#136-harness-的选型与验证" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>随着 AI 技术不断发展，开发人员可以选择的执行环境及相关开发框架也会不断增加。</p>
+<p>对于专业业务应用而言，Harness 选型不宜仅仅依据某个产品所提供的功能数量，或者其在某类 AI 任务中的表现。需要首先理解应用希望 AI 承担怎样的业务活动，并根据这些活动对执行环境提出的要求进行选择。</p>
+<h3 id="从实际业务需求识别选型条件" tabindex="-1">从实际业务需求识别选型条件<a class="heading-anchor" href="#从实际业务需求识别选型条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>例如，一个主要用于个人学习管理的应用，可能需要 AI 获取学习认知、设计训练任务，并通过业务接口保存结果。其任务规模及运行环境相对简单，已有的通用 AI 执行环境可能就能够满足主要需求。</p>
+<p>而一个需要持续开展设备异常诊断的应用，除了模型调用及业务工具之外，还可能需要异步执行、运行状态管理、资源访问隔离及异常恢复等机制。</p>
+<p>这两类应用对 Harness 的要求存在明显差异。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表13-4</span><span class="fig-txt">Harness 选型的主要考虑因素</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>选型维度</th>
+<th>需要考虑的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型支持</td>
+<td>是否支持应用需要使用的模型及模型能力</td>
+</tr>
+<tr>
+<td>业务能力连接</td>
+<td>是否能够使用应用提供的工具、MCP 等接口</td>
+</tr>
+<tr>
+<td>任务执行</td>
+<td>是否满足所需的执行方式及任务复杂度</td>
+</tr>
+<tr>
+<td>上下文管理</td>
+<td>是否支持必要的信息组织及上下文控制</td>
+</tr>
+<tr>
+<td>集成与扩展</td>
+<td>是否能够与专业应用形成所需的交互及业务协作</td>
+</tr>
+<tr>
+<td>安全与权限</td>
+<td>是否满足运行隔离、操作确认及资源访问要求</td>
+</tr>
+<tr>
+<td>执行观测</td>
+<td>是否能够了解执行过程、异常及资源消耗</td>
+</tr>
+<tr>
+<td>状态恢复</td>
+<td>是否满足长任务、中断及恢复等要求</td>
+</tr>
+<tr>
+<td>运行及维护成本</td>
+<td>是否具有合理的部署、开发及长期维护成本</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>并非所有应用都需要满足表中列出的全部要求。选型过程中可以首先确定必须满足的业务及安全条件，再比较其他能力所带来的实际价值。</p>
+<h3 id="通过真实业务活动验证-harness" tabindex="-1">通过真实业务活动验证 Harness<a class="heading-anchor" href="#通过真实业务活动验证-harness" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>由于 Harness 的执行能力需要与模型、业务接口、业务认知及运行环境共同发挥作用，仅仅通过产品功能说明，很难充分判断其在专业业务活动中的实际表现。</p>
+<p>开发人员可以选择一组具有代表性的业务任务，利用候选 Harness 进行实际验证。</p>
+<p>例如，对于学习管理应用，可以选择根据已有认知设计学习任务、创建草稿、处理业务操作异常及在后续交互中继续相关活动等任务。</p>
+<p>对于设备管理应用，可以选择获取设备运行信息、分析异常情况、请求受控的维护操作，以及处理执行中断等任务。</p>
+<p>通过这些任务，不仅可以观察模型能否理解业务目标，还可以检查 Harness 能否提供满足实际要求的执行机制。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表13-5</span><span class="fig-txt">Harness 业务验证示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>验证内容</th>
+<th>需要观察的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常任务</td>
+<td>能否获得满足业务要求的结果</td>
+</tr>
+<tr>
+<td>多步执行</td>
+<td>能否根据工具结果正确开展后续活动</td>
+</tr>
+<tr>
+<td>业务拒绝</td>
+<td>能否理解应用返回的异常并适当调整</td>
+</tr>
+<tr>
+<td>人工确认</td>
+<td>是否在需要确认时暂停并正确恢复</td>
+</tr>
+<tr>
+<td>执行中断</td>
+<td>是否能够避免重复或遗漏业务操作</td>
+</tr>
+<tr>
+<td>资源消耗</td>
+<td>执行时间及模型、工具使用成本是否合理</td>
+</tr>
+<tr>
+<td>运行观测</td>
+<td>能否定位执行过程中的主要问题</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在进行验证时，需要区分问题产生的不同原因。任务未能正确完成，可能是由于模型的理解能力不足，也可能是因为业务能力描述不清晰、应用返回结果不完整，或者 Harness 缺少必要的执行机制。</p>
+<p>只有对实际失败原因进行分析，才能判断应该更换 Harness，还是需要改善应用的业务能力及其他技术组成部分。</p>
+<figure class="fig"><img src="../../assets/img/290deb1c-3af3-46f1-9203-143963f03b91.svg" alt="通过业务任务验证 Harness 的适用性" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-10</span><span class="fig-txt">通过业务任务验证 Harness 的适用性</span></figcaption></figure>
+<h3 id="保持合理的技术演进空间" tabindex="-1">保持合理的技术演进空间<a class="heading-anchor" href="#保持合理的技术演进空间" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>Harness 本身也处于持续发展的过程中。一些目前需要应用自行实现的执行能力，未来可能成为通用执行环境所提供的基础能力。</p>
+<p>因此，在进行选型及应用集成时，需要关注专业业务能力与具体 Harness 之间的耦合程度。</p>
+<p>对于具有长期业务价值的数据、认知及操作能力，应当尽可能保持其业务语义及管理边界的独立性。对于确实需要利用特定 Harness 特性的部分，也可以根据业务价值进行适当集成，而不必为了形式上的可替换性建设过度复杂的抽象机制。</p>
+<p>通过这样的设计，应用可以在合理控制当前研发投入的同时，为后续 AI 执行环境的变化保留必要的演进空间。</p>
+<h2 id="137-学习管理应用的-ai-执行能力" tabindex="-1">13.7 学习管理应用的 AI 执行能力<a class="heading-anchor" href="#137-学习管理应用的-ai-执行能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>通过上一章的设计，学习管理应用已经能够通过 MCP 等方式，将学习任务管理、学习认知管理及认知资产管理等能力提供给 AI。</p>
+<p>接下来，可以根据不同的应用需求，研究如何利用已有的 Harness 开展这些业务活动。</p>
+<h3 id="利用外部-ai-执行环境开展业务活动" tabindex="-1">利用外部 AI 执行环境开展业务活动<a class="heading-anchor" href="#利用外部-ai-执行环境开展业务活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长已经拥有一个支持相应业务能力连接的 AI 执行环境，并希望通过该环境帮助孩子制定下一阶段的学习计划。</p>
+<p>学习管理应用可以首先提供相应的业务能力接口，使外部 AI 执行环境能够在获得适当授权之后，获取学生的学习记录、学习认知及相关业务策略。</p>
+<p>家长可以通过自然语言提出实际需求，例如希望在下一周减少英语阅读训练中的提示，并进一步观察孩子是否能够独立使用阅读方法。</p>
+<p>AI 可以通过已有的 Harness 组织模型调用及业务能力使用，获取相关学习认知及策略，形成适当的训练任务，并将设计结果保存为学习任务草稿。</p>
+<figure class="fig"><img src="../../assets/img/86879207-f3ee-4a8b-8093-ae3079d602cc.svg" alt="利用外部 Harness 组织学习管理活动" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-11</span><span class="fig-txt">利用外部 Harness 组织学习管理活动</span></figcaption></figure>
+<p>在这种实现方式下，学习管理应用并不需要自行建设完整的 AI 执行环境，也可以支持 AI 参与学习分析及任务设计。</p>
+<p>应用主要需要保证相关业务信息能够被正确访问，所提供的业务能力能够可靠执行，并使相应的业务结果得到持续保存。</p>
+<h3 id="在执行过程中继承及积累业务认知" tabindex="-1">在执行过程中继承及积累业务认知<a class="heading-anchor" href="#在执行过程中继承及积累业务认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>随着学习活动不断开展，AI 可能在不同的交互及执行过程中，分别承担学习任务设计、作答评价及后续学习认知分析等职责。</p>
+<p>这些活动不一定需要由同一个 Harness 实例持续执行，也不一定需要发生在同一个 AI 会话中。</p>
+<p>例如，家长可以在一个 AI 执行环境中完成学习任务设计，学生随后通过专业应用完成学习任务，教师则可以在另一个适当授权的 AI 执行环境中开展学习评价。</p>
+<p>通过相对独立的业务数据及认知管理能力，后续 AI 执行活动仍然可以获得此前形成的学习任务、学习证据及业务认知。</p>
+<figure class="fig"><img src="../../assets/img/db3bf7cc-dbf2-4ea2-9810-71499ec47b84.svg" alt="不同 AI 执行活动继承共同的业务基础" loading="lazy" decoding="async"><figcaption><span class="fig-no">图13-12</span><span class="fig-txt">不同 AI 执行活动继承共同的业务基础</span></figcaption></figure>
+<p>这里所形成的业务连续性，并不完全依赖某一个 AI 执行环境所维护的交互历史。</p>
+<p>对于具有持续业务活动的应用而言，这种设计使 AI 执行环境具有一定的选择及扩展空间，同时使应用能够保持相对稳定的业务认知基础。</p>
+<h3 id="根据实际需求决定进一步的集成投入" tabindex="-1">根据实际需求决定进一步的集成投入<a class="heading-anchor" href="#根据实际需求决定进一步的集成投入" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果使用外部 AI 执行环境已经能够满足家长及教师的大部分需求，应用可以继续完善自身的基础能力及业务接口，而不必立即建设独立的 AI 交互及执行体系。</p>
+<p>随着用户对学习管理交互体验的要求不断提高，可能会出现一些新的业务需求。例如，用户希望 AI 直接感知当前正在查看的学习任务，在任务编辑过程中提供分析建议，或者在专业应用界面中直接完成认知查看及学习计划调整。</p>
+<p>这些需求并不一定意味着现有 Harness 的执行能力不足，而可能是因为应用与 AI 执行环境之间还没有形成足够紧密的交互关系。</p>
+<p>此时，开发人员需要进一步考虑如何将 AI 交互及执行能力与专业应用进行集成。</p>
+<p>这也使我们能够将两个不同的问题加以区分：一个是 AI 是否具有开展业务活动所需要的执行能力，另一个是用户能否以符合业务需要的方式使用这些能力。</p>
+<p>关于后一个问题，我们将在下一章研究 AI Client 与专业应用之间的集成方式。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-3-architecture/chapter-12/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十二章　面向 AI 的业务能力接口</span>
+<span class="pager-kind">第三篇 · 第 12 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/chapter-14/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第十四章　AI Client 与应用集成</span>
+<span class="pager-kind">第三篇 · 第 14 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#131-从模型能力到实际执行能力" data-toc-id="131-从模型能力到实际执行能力">13.1 从模型能力到实际执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#模型与执行环境的协作" data-toc-id="模型与执行环境的协作">模型与执行环境的协作</a></li>
+<li><a class="toc-link toc-l3" href="#harness-的基本职责" data-toc-id="harness-的基本职责">Harness 的基本职责</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#132-ai-执行循环及运行控制" data-toc-id="132-ai-执行循环及运行控制">13.2 AI 执行循环及运行控制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#动态组织业务活动" data-toc-id="动态组织业务活动">动态组织业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#任务执行的边界" data-toc-id="任务执行的边界">任务执行的边界</a></li>
+<li><a class="toc-link toc-l3" href="#区分运行控制与业务控制" data-toc-id="区分运行控制与业务控制">区分运行控制与业务控制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#133-harness-中的上下文组织" data-toc-id="133-harness-中的上下文组织">13.3 Harness 中的上下文组织</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#运行时上下文的组成" data-toc-id="运行时上下文的组成">运行时上下文的组成</a></li>
+<li><a class="toc-link toc-l3" href="#区分运行时上下文与持久化业务认知" data-toc-id="区分运行时上下文与持久化业务认知">区分运行时上下文与持久化业务认知</a></li>
+<li><a class="toc-link toc-l3" href="#认知管理能力与-harness-的关系" data-toc-id="认知管理能力与-harness-的关系">认知管理能力与 Harness 的关系</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#134-harness-与专业业务应用的职责边界" data-toc-id="134-harness-与专业业务应用的职责边界">13.4 Harness 与专业业务应用的职责边界</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#ai-执行状态与业务状态" data-toc-id="ai-执行状态与业务状态">AI 执行状态与业务状态</a></li>
+<li><a class="toc-link toc-l3" href="#通用执行能力与专业业务能力" data-toc-id="通用执行能力与专业业务能力">通用执行能力与专业业务能力</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#135-harness-的复用与扩展" data-toc-id="135-harness-的复用与扩展">13.5 Harness 的复用与扩展</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用已有的完整-ai-执行环境" data-toc-id="利用已有的完整-ai-执行环境">利用已有的完整 AI 执行环境</a></li>
+<li><a class="toc-link toc-l3" href="#基于已有-harness-进行扩展" data-toc-id="基于已有-harness-进行扩展">基于已有 Harness 进行扩展</a></li>
+<li><a class="toc-link toc-l3" href="#自主建设执行机制" data-toc-id="自主建设执行机制">自主建设执行机制</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#136-harness-的选型与验证" data-toc-id="136-harness-的选型与验证">13.6 Harness 的选型与验证</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际业务需求识别选型条件" data-toc-id="从实际业务需求识别选型条件">从实际业务需求识别选型条件</a></li>
+<li><a class="toc-link toc-l3" href="#通过真实业务活动验证-harness" data-toc-id="通过真实业务活动验证-harness">通过真实业务活动验证 Harness</a></li>
+<li><a class="toc-link toc-l3" href="#保持合理的技术演进空间" data-toc-id="保持合理的技术演进空间">保持合理的技术演进空间</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#137-学习管理应用的-ai-执行能力" data-toc-id="137-学习管理应用的-ai-执行能力">13.7 学习管理应用的 AI 执行能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#利用外部-ai-执行环境开展业务活动" data-toc-id="利用外部-ai-执行环境开展业务活动">利用外部 AI 执行环境开展业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#在执行过程中继承及积累业务认知" data-toc-id="在执行过程中继承及积累业务认知">在执行过程中继承及积累业务认知</a></li>
+<li><a class="toc-link toc-l3" href="#根据实际需求决定进一步的集成投入" data-toc-id="根据实际需求决定进一步的集成投入">根据实际需求决定进一步的集成投入</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

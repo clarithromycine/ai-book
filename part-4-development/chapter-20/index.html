@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十章　Data、Scope 与 Context 设计 · AI Native 应用开发框架</title>
+<meta name="description" content="完成初步架构决策之后，研发团队需要进一步研究应用中的信息如何组织。传统的数据建模方法已经能够帮助我们建立相对稳定的业务对象、数据关系及状态管理机制。当 AI 参与业务活动时，除了需…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十章　Data、Scope 与 Context 设计 · AI Native 应用开发框架">
+<meta property="og:description" content="完成初步架构决策之后，研发团队需要进一步研究应用中的信息如何组织。传统的数据建模方法已经能够帮助我们建立相对稳定的业务对象、数据关系及状态管理机制。当 AI 参与业务活动时，除了需…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a><span class="crumb-sep">/</span><span>第 20 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十章　Data、Scope 与 Context 设计</h1>
+        
+        <p class="doc-meta">约 12,263 字 · 阅读约 29 分钟 · 6 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#201-从业务活动出发建立数据基础" data-toc-id="201-从业务活动出发建立数据基础">20.1 从业务活动出发建立数据基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从判断所需的证据推导数据要求" data-toc-id="从判断所需的证据推导数据要求">从判断所需的证据推导数据要求</a></li>
+<li><a class="toc-link toc-l3" href="#在业务模型中容纳可变化的学习活动" data-toc-id="在业务模型中容纳可变化的学习活动">在业务模型中容纳可变化的学习活动</a></li>
+<li><a class="toc-link toc-l3" href="#评价数据建设的实际价值" data-toc-id="评价数据建设的实际价值">评价数据建设的实际价值</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#202-确定业务事实与业务认知的管理方式" data-toc-id="202-确定业务事实与业务认知的管理方式">20.2 确定业务事实与业务认知的管理方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分信息语义而非区分存储技术" data-toc-id="区分信息语义而非区分存储技术">区分信息语义，而非区分存储技术</a></li>
+<li><a class="toc-link toc-l3" href="#保留从认知返回实际证据的路径" data-toc-id="保留从认知返回实际证据的路径">保留从认知返回实际证据的路径</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#203-根据业务活动设计-context-scope" data-toc-id="203-根据业务活动设计-context-scope">20.3 根据业务活动设计 Context Scope</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际业务活动识别认知范围" data-toc-id="从实际业务活动识别认知范围">从实际业务活动识别认知范围</a></li>
+<li><a class="toc-link toc-l3" href="#根据形成与使用方式选择粒度" data-toc-id="根据形成与使用方式选择粒度">根据形成与使用方式选择粒度</a></li>
+<li><a class="toc-link toc-l3" href="#将认知边界与访问权限分别设计" data-toc-id="将认知边界与访问权限分别设计">将认知边界与访问权限分别设计</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#204-选择-business-context-的表达方式" data-toc-id="204-选择-business-context-的表达方式">20.4 选择 Business Context 的表达方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际使用方式确定表达粒度" data-toc-id="从实际使用方式确定表达粒度">从实际使用方式确定表达粒度</a></li>
+<li><a class="toc-link toc-l3" href="#处理同一认知的不同表达" data-toc-id="处理同一认知的不同表达">处理同一认知的不同表达</a></li>
+<li><a class="toc-link toc-l3" href="#允许表达方式随业务需要演进" data-toc-id="允许表达方式随业务需要演进">允许表达方式随业务需要演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#205-设计业务认知的获取与组合方式" data-toc-id="205-设计业务认知的获取与组合方式">20.5 设计业务认知的获取与组合方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#建立从业务对象到相关认知的获取路径" data-toc-id="建立从业务对象到相关认知的获取路径">建立从业务对象到相关认知的获取路径</a></li>
+<li><a class="toc-link toc-l3" href="#让认知的组合服务于实际业务目标" data-toc-id="让认知的组合服务于实际业务目标">让认知的组合服务于实际业务目标</a></li>
+<li><a class="toc-link toc-l3" href="#评价认知获取的实际效果" data-toc-id="评价认知获取的实际效果">评价认知获取的实际效果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#206-设计认知更新与版本管理机制" data-toc-id="206-设计认知更新与版本管理机制">20.6 设计认知更新与版本管理机制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将认知变化与业务事件分开管理" data-toc-id="将认知变化与业务事件分开管理">将认知变化与业务事件分开管理</a></li>
+<li><a class="toc-link toc-l3" href="#设计能够处理并发修改的更新方式" data-toc-id="设计能够处理并发修改的更新方式">设计能够处理并发修改的更新方式</a></li>
+<li><a class="toc-link toc-l3" href="#检验认知更新是否保留了实际价值" data-toc-id="检验认知更新是否保留了实际价值">检验认知更新是否保留了实际价值</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#207-学习管理应用的信息设计" data-toc-id="207-学习管理应用的信息设计">20.7 学习管理应用的信息设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#通过一项学习活动检验信息设计" data-toc-id="通过一项学习活动检验信息设计">通过一项学习活动检验信息设计</a></li>
+<li><a class="toc-link toc-l3" href="#让研究认识与实际业务结果保持联系" data-toc-id="让研究认识与实际业务结果保持联系">让研究认识与实际业务结果保持联系</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>完成初步架构决策之后，研发团队需要进一步研究应用中的信息如何组织。传统的数据建模方法已经能够帮助我们建立相对稳定的业务对象、数据关系及状态管理机制。当 AI 参与业务活动时，除了需要保证这些信息的可靠性，还需要考虑它所使用的信息能否支撑实际判断，以及人和 AI 在业务活动中形成的认识怎样得到持续保存。业务数据与业务认知具有不同的语义及演进方式，但只有建立两者之间合理的联系，才能使新的认识不断建立在实际业务活动之上。</p>
+<p>第二篇已经研究了业务认知的形成、表达、划分、组合及策略演进。本章将重点讨论如何将这些设计思想落实到应用建设中：从真实业务活动推导数据要求，识别适合独立管理的认知作用域，选择合适的认知表达及获取方式，再建立可靠的更新机制。我们将继续使用学习管理应用作为主要设计示例，通过一些具体的工程选择及候选信息模型，说明在实际设计时应当考虑哪些问题，以及如何通过业务活动检验这些选择是否合理。</p>
+<h2 id="201-从业务活动出发建立数据基础" tabindex="-1">20.1 从业务活动出发建立数据基础<a class="heading-anchor" href="#201-从业务活动出发建立数据基础" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>传统软件通常从业务对象、业务关系及业务活动出发开展数据建模，这些方法仍然是建设 AI Native 应用的重要基础。与原来相比，研发团队需要进一步考虑软件所保存的信息是否能够支持 AI 在实际业务活动中进行理解及判断。例如，一个能够准确统计学生成绩的学习管理应用，未必能够支持对学生错误原因的深入分析。原因可能并不在于统计结果不准确，而在于过去只需要保存成绩的业务场景，并没有要求软件同时保存分析错误原因所依赖的信息。</p>
+<h3 id="从判断所需的证据推导数据要求" tabindex="-1">从判断所需的证据推导数据要求<a class="heading-anchor" href="#从判断所需的证据推导数据要求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长希望研究学生为什么连续几次在英语阅读练习中答错某类题目。如果软件只保存每次练习的总分及错题编号，即使这些数据完全准确，AI 也很难据此判断错误原因。为了理解学生实际遇到的问题，需要获取练习的文章及题目内容、学生所选择的答案、参考答案及其解释。在某些训练活动中，还可以记录学生认为支持答案的原文位置或简短作答说明。只有这样，后续分析才有机会区分词汇理解困难、题意理解错误及推断过程中的问题，而不只是依据分数变化进行猜测。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-1</span><span class="fig-txt">不同学习活动对数据的要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务活动</th>
+<th>主要数据要求</th>
+<th>信息不足时的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学习任务管理</td>
+<td>任务标识、学生、状态、发布时间</td>
+<td>无法确认任务是否已经落实</td>
+</tr>
+<tr>
+<td>成绩统计</td>
+<td>作答记录、参考答案、计分规则</td>
+<td>结果难以复核</td>
+</tr>
+<tr>
+<td>错误原因分析</td>
+<td>原始文章、题目、选项及实际答案</td>
+<td>难以区分不同错误原因</td>
+</tr>
+<tr>
+<td>训练计划调整</td>
+<td>历史任务、评测及当前学习进度</td>
+<td>容易重复训练或忽略已有安排</td>
+</tr>
+<tr>
+<td>学习效果评价</td>
+<td>不同时点的可比较证据及训练条件</td>
+<td>难以判断表现变化的含义</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>数据要求还需要考虑业务活动发生的时间及其对应的内容版本。假设学生完成一次练习之后，教师发现原来的参考答案存在问题，并对其进行修改。如果系统只能取得题目的最新内容，就可能无法解释学生当时究竟看到了什么，以及原来的评价为什么会发生变化。对于需要在后续业务活动中重新使用的学习记录，应当能够关联实际发布的题目内容、作答以及当时采用的评价依据。具体实现可以采用不可变的发布版本、内容快照或其他能够可靠恢复历史信息的方法，并不要求使用某种固定的数据模型。</p>
+<figure class="fig"><img src="../../assets/img/7f5aa6c9-2edd-56cf-be07-49ab53652080.svg" alt="学习业务事实及其证据关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-1</span><span class="fig-txt">学习业务事实及其证据关系</span></figcaption></figure>
+<h3 id="在业务模型中容纳可变化的学习活动" tabindex="-1">在业务模型中容纳可变化的学习活动<a class="heading-anchor" href="#在业务模型中容纳可变化的学习活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>学习管理应用还可能需要支持阅读、数学专项练习、词汇训练及其他尚未明确的任务形式。如果每一种形式都采用完全独立的任务管理机制，那么家长在查询学习进展时，就需要分别处理不同的任务状态及记录。如果将所有信息都存入一种完全自由的内容结构，则可能使任务管理、权限检查及统计计算变得困难。一个可选的设计起点，是为学习任务建立相对稳定的业务主体，并允许练习内容及评价记录根据实际任务类型采用适合的结构。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-2</span><span class="fig-txt">学习业务对象的候选设计</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务对象</th>
+<th>相对稳定的信息</th>
+<th>需要考虑的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学生</td>
+<td>标识、授权关系</td>
+<td>学习阶段及业务归属</td>
+</tr>
+<tr>
+<td>学习任务</td>
+<td>标识、对象、类型、状态、时间</td>
+<td>不同训练活动的内容形式</td>
+</tr>
+<tr>
+<td>发布内容</td>
+<td>任务关联、实际发布版本</td>
+<td>阅读文章、数学题目、专项素材</td>
+</tr>
+<tr>
+<td>作答记录</td>
+<td>学生、任务版本、提交时间</td>
+<td>选项、文字、解题过程或其他证据</td>
+</tr>
+<tr>
+<td>评价记录</td>
+<td>作答关联、评价者、依据及结果</td>
+<td>自动评分、教师判断、后续复评</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>上述设计使业务程序能够通过相对稳定的信息管理任务及实际状态，而不需要在每次出现新的训练方式时重新设计所有业务能力。对于具体练习内容，可以根据当前业务需要选择结构化字段、关联记录或具有明确语义的扩展内容。但可扩展的表达方式并不意味着可以不再校验数据。应用仍然需要确保某种任务所要求的必要内容已经具备，并能够准确识别实际作答对象及评价条件，否则 AI 也很难可靠地利用这些信息。</p>
+<h3 id="评价数据建设的实际价值" tabindex="-1">评价数据建设的实际价值<a class="heading-anchor" href="#评价数据建设的实际价值" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>新的业务活动可能需要记录更多信息，但研发团队不应因为未来的 AI 可能使用某些数据，就毫无选择地扩大记录范围。例如，记录学生每一次鼠标移动或阅读停留时间，未必能够提供可信的学习判断依据，还可能带来不必要的隐私和管理成本。可以先在具有明确教学目标的训练活动中引入少量额外证据，观察它们是否确实改善了错误原因分析及后续练习设计，再决定是否需要形成长期业务数据。</p>
+<p>在数据设计的验证阶段，研发人员可以选择一份具有代表性的学习记录，尝试从系统保存的信息中重新构造当时的业务活动：能否找到实际发布的内容，能否确认学生提交了什么，能否复核评价结果，以及是否能够为新的学习分析提供必要证据。这样的检查比单纯确认数据库表中包含了哪些字段更有价值。它可以帮助团队判断数据模型能否真正支持第十八章所识别的业务需要，并为后续认知设计建立可靠的事实基础。</p>
+<h2 id="202-确定业务事实与业务认知的管理方式" tabindex="-1">20.2 确定业务事实与业务认知的管理方式<a class="heading-anchor" href="#202-确定业务事实与业务认知的管理方式" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在建立学习业务数据模型之后，研发人员还需要研究哪些信息适合通过 Business Context 进行管理。以一次英语阅读练习为例，学生提交了哪些答案、按照指定规则获得怎样的成绩，都可以通过业务记录进行确认。而教师认为学生可能难以理解某种题型，或者 AI 判断他的错误可能与词汇掌握不足有关，则属于根据实际信息形成的认识。即使这种认识已经得到教师确认，也不能因此认为它一定能够准确描述学生在所有情境中的学习表现。</p>
+<p>这一语义区别会直接影响信息的工程设计。如果将某个学生的知识掌握情况简单地保存为一个固定等级，并允许 AI 在每次分析之后直接覆盖该等级，那么应用虽然很容易生成学习概览，却可能失去理解等级形成原因的能力。当新的学习表现与以前的评价不一致时，研发人员也难以判断究竟是学生情况发生了变化，还是此前的判断缺乏依据。因此，需要在信息设计中区分能够由业务操作确认的事实、按既定规则计算的结果，以及仍然依赖解释和判断的认识。</p>
+<figure class="fig"><img src="../../assets/img/18cf6b96-7646-5096-a71b-d71656997ea4.svg" alt="从学习事实到可演进的业务认知" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-2</span><span class="fig-txt">从学习事实到可演进的业务认知</span></figcaption></figure>
+<h3 id="区分信息语义而非区分存储技术" tabindex="-1">区分信息语义，而非区分存储技术<a class="heading-anchor" href="#区分信息语义而非区分存储技术" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>并非所有经过分析获得的信息都需要采用自然语言进行保存。如果系统已经具有明确的知识点评价规则，并且能够根据指定的题目及计分条件计算出某项指标，那么这个指标可以作为结构化结果保存或按需计算。对于指标本身能够准确说明的问题，没有必要再由 AI 生成一个内容相同的认知条目。但如果我们需要进一步解释为什么出现这样的学习表现，或者判断某种训练方式是否适合当前学生，就可能需要保存更加灵活、具有证据及适用条件的认识。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-3</span><span class="fig-txt">业务信息的语义及管理要求</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信息类别</th>
+<th>学习管理示例</th>
+<th>主要管理要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务事实</td>
+<td>学生提交了某个答案，任务已发布</td>
+<td>真实、可追溯、状态一致</td>
+</tr>
+<tr>
+<td>确定性派生结果</td>
+<td>按指定规则计算的成绩及完成率</td>
+<td>计算规则明确，结果可复核</td>
+</tr>
+<tr>
+<td>业务认知</td>
+<td>可能在区分事实与推断时存在困难</td>
+<td>证据、确认程度及适用条件</td>
+</tr>
+<tr>
+<td>业务策略</td>
+<td>下一次练习应优先验证相应困难</td>
+<td>适用范围、权限及效果评价</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些类别不一定需要分别采用不同的数据存储系统。学习记录、认知条目及训练策略完全可以保存在同一个数据库中，并通过不同的业务操作加以管理。设计的关键在于，当 AI 获取某项信息时，能否准确理解它的含义，以及它是否能够被当作确定的事实使用；当需要修改信息时，能否判断这种修改是纠正实际记录、改变计算规则、修正已有认识，还是调整未来的处理方法。不同语义的更新应当具有相应的依据及业务权限。</p>
+<h3 id="保留从认知返回实际证据的路径" tabindex="-1">保留从认知返回实际证据的路径<a class="heading-anchor" href="#保留从认知返回实际证据的路径" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于需要持续使用的业务认知，研发人员可以在设计中考虑怎样保留必要的证据关联。例如，教师认为学生在否定词相关题目中反复出现错误，可以将这一认识与几次具体的练习及题目关联起来。当 AI 下一次根据这一认识设计练习时，如果需要进一步理解错误的特点，就能够获取相应的实际记录，而不必完全依赖一段经过多次总结的文字。证据关联也使后续人员能够在必要时重新评价原来的判断，而不是无条件继承它。</p>
+<p>当某项证据本身发生变化时，系统还需要有适当的处理方式。假设教师复核之后发现原来的参考答案有误，先前对学生的错误评价就可能受到影响。业务程序可以纠正相应评测记录，并保留其变化依据；至于哪些已有学习认知需要修正，则可以通过关联信息进行识别，再由具备相应职责的人或 AI 开展重新评价。并非每次数据变化都需要立即重建全部认知，但对于可能影响后续业务判断的重要变化，应当具备发现及处理的能力。</p>
+<p>需要注意的是，证据关系不意味着只要提供若干引用就可以保证认知可靠。AI 可能使用正确的资料得出缺乏依据的判断，也可能忽略能够支持其他解释的信息。因此，认知条目中可以保留待验证问题及其他可能原因，使后续工作知道哪些认识仍然需要研究。对于仅在某一次分析中具有临时价值的推断，也没有必要全部进行持久化保存。研发人员应当根据未来的业务使用价值、重新获得相关认识的成本以及误用的风险，决定哪些信息值得长期管理。</p>
+<p>这样的信息设计能够为后续业务活动提供更加可靠的认识基础。应用可以通过确定性数据支持统计及状态管理，通过 Business Context 保存难以简单计算的业务认识，并让两类信息在实际工作中相互补充。其有效性可以通过一次跨会话的学习分析进行验证：新的会话是否能够正确理解已有结论、找到必要的证据、识别尚未确定的问题，并在发现新情况之后对原有认识进行合理修正。</p>
+<h2 id="203-根据业务活动设计-context-scope" tabindex="-1">20.3 根据业务活动设计 Context Scope<a class="heading-anchor" href="#203-根据业务活动设计-context-scope" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>随着应用使用时间的增加，关于业务对象的认识可能逐渐变得丰富。如果将一名学生的所有学习认识保存在同一个范围内，家长在开展数学学习分析时，AI 就可能同时取得大量与当前任务关系不大的英语学习内容；如果按照每一个知识点建立独立范围，又可能使跨知识点的综合认识难以得到表达。第七章提出的认知作用域概念，为我们研究这类问题提供了基本原则。在实际设计中，需要根据认识的形成、更新及使用方式选择合理的管理边界。</p>
+<h3 id="从实际业务活动识别认知范围" tabindex="-1">从实际业务活动识别认知范围<a class="heading-anchor" href="#从实际业务活动识别认知范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>研发团队可以先选取一组具有代表性的学习管理活动，研究每项活动通常需要哪些已有认识，执行之后又可能形成哪些新的认识。例如，安排英语阅读训练时，需要了解词汇及阅读能力方面的判断，并根据新的练习结果进行更新；研究数学解题习惯时，通常更关注知识掌握情况及计算错误的特点。两类认知具有相对独立的形成和演进过程，因此按照学生及学科建立候选作用域，可能比按照每次 AI 会话建立作用域更符合实际业务使用方式。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-4</span><span class="fig-txt">从业务活动推导候选认知范围</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务活动</th>
+<th>主要使用的认知</th>
+<th>可能需要补充的认知</th>
+<th>候选更新范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英语阅读训练</td>
+<td>英语学习认识</td>
+<td>整体学习习惯、训练策略</td>
+<td>英语学习 Scope</td>
+</tr>
+<tr>
+<td>数学专项练习</td>
+<td>数学学习认识</td>
+<td>整体学习习惯、训练策略</td>
+<td>数学学习 Scope</td>
+</tr>
+<tr>
+<td>学习时间安排</td>
+<td>整体学习目标及习惯</td>
+<td>各学科近期需要</td>
+<td>整体学习 Scope</td>
+</tr>
+<tr>
+<td>特定训练方法研究</td>
+<td>该方法的已有研究认识</td>
+<td>相关学科学习证据</td>
+<td>专项研究 Scope 或现有适用范围</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>假设学生在数学计算中经常出现草稿组织不规范的问题，而在英语阅读时也容易遗漏与答案判断有关的原文信息。教师可能希望进一步研究这两类问题是否与学习过程中缺乏必要的记录习惯有关。如果只按照学科独立管理认知，就需要在跨学科活动中组合有关认识，并决定新形成的判断应该保存在哪里。对于具有稳定跨学科价值的认识，可以考虑在整体学习 Scope 中管理；如果只是一次尚未获得验证的研究，则可以保留在相应研究活动中，而不急于建立新的长期作用域。</p>
+<figure class="fig"><img src="../../assets/img/e07ef3de-56f2-5ee8-a2ed-4b71097cc7f9.svg" alt="学习认知作用域及候选关联关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-3</span><span class="fig-txt">学习认知作用域及候选关联关系</span></figcaption></figure>
+<h3 id="根据形成与使用方式选择粒度" tabindex="-1">根据形成与使用方式选择粒度<a class="heading-anchor" href="#根据形成与使用方式选择粒度" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>作用域过大时，可能出现大量不相关认知同时被获取、不同业务判断相互混杂，以及修改一部分内容时影响其他认识等问题。作用域过小时，则可能增加获取及组合认知的成本，使本来属于同一个业务问题的认识被分散保存。研发人员可以观察几个实际信号：某部分认知是否经常被单独获取，是否具有相对独立的更新过程，是否存在独立的管理责任，以及不同活动是否需要反复组合相同的范围。这些信号可以帮助团队判断现有划分是否适合业务需要，而不必预先规定每一个学科或知识点都必须拥有独立作用域。</p>
+<p>对于初期规模较小的学习管理应用，可以采用相对简单的设计，通过稳定的学生标识及学科标识确定相应认知范围。如果未来某项学习研究具有独立的目标及长期使用需要，再考虑建立新的 Scope。相反，如果实际使用表明两个认知范围始终需要一起获取和更新，也可以评价是否有必要合并。无论采用怎样的划分方式，都应当尽量保留有效认知及其形成依据，避免因为改变软件的信息组织方式而造成认识丢失。</p>
+<h3 id="将认知边界与访问权限分别设计" tabindex="-1">将认知边界与访问权限分别设计<a class="heading-anchor" href="#将认知边界与访问权限分别设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>认知作用域所表达的是某一范围内认识的相对独立性，并不直接代表软件的访问权限。假设家长可以获取孩子的整体学习认识，但某位教师只具有数学学习活动的访问权限，教师就不应该因为数学 Scope 与整体学习 Scope 存在业务关联而自动获得其他学科的信息。应用仍然需要根据实际用户、业务对象、角色及授权条件判断是否允许访问。在跨作用域形成新的认识时，还要注意新认识是否包含来自受限信息的内容，以及哪些用户可以获得它。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-5</span><span class="fig-txt">认知作用域的候选设计记录</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设计事项</th>
+<th>需要说明的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作用域标识及对象</td>
+<td>这组认识涉及哪个学生、学科或研究对象</td>
+</tr>
+<tr>
+<td>认知管理范围</td>
+<td>哪些认识适合在这里形成和演进</td>
+</tr>
+<tr>
+<td>主要使用情境</td>
+<td>哪些业务活动通常需要这些认识</td>
+</tr>
+<tr>
+<td>关联范围</td>
+<td>哪些其他认知可以在适当条件下组合使用</td>
+</tr>
+<tr>
+<td>更新责任及权限</td>
+<td>谁可以提出、确认及保存认知变化</td>
+</tr>
+<tr>
+<td>调整条件</td>
+<td>什么现象提示需要拆分、合并或改变范围</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些设计记录并不一定要全部实现为数据库字段。它们首先是研发人员需要明确的业务关系，可以根据实际管理复杂性选择适当的实现方式。对于每一种候选作用域，团队应当选择具有代表性的业务活动进行推演，检查能否获得需要的认识、是否会获取大量无关内容，以及新形成的认识能否在明确的责任范围内得到保存。如果实际活动无法顺利进行，再根据观察调整划分方式，这比在建设初期追求一份覆盖所有可能情况的完整认知分类体系更加有效。</p>
+<h2 id="204-选择-business-context-的表达方式" tabindex="-1">20.4 选择 Business Context 的表达方式<a class="heading-anchor" href="#204-选择-business-context-的表达方式" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在确定认知的管理范围之后，研发团队需要研究怎样表达其中的具体认识。对于一项业务认知，选择自然语言、结构化信息或两者结合的方式，会直接影响软件的建设成本及未来的使用方式。例如，教师对于学生数学解题习惯的认识，可能包含多个相互关联的现象、不同条件下的表现及尚未解决的问题。如果为了方便数据库查询，将这些认识全部压缩为有限的评价等级，就可能失去后续分析需要的信息；如果完全采用没有任何组织方式的长篇文字，又可能不便于程序提供相对稳定的学习概览。</p>
+<h3 id="从实际使用方式确定表达粒度" tabindex="-1">从实际使用方式确定表达粒度<a class="heading-anchor" href="#从实际使用方式确定表达粒度" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设学生已经基本掌握有理数的运算方法，但在连续负号及复杂分数运算中仍然容易出现错误。对于需要根据当前认识设计新练习的 AI，一段能够描述典型错误、已有证据及可能原因的文字，可能已经足以提供有价值的业务支持。如果应用还需要在学习界面上按知识点展示当前评价，或者根据知识点标识查询有关认知，则可以考虑将部分信息采用结构化方式表达，使程序不必每次都从长篇内容中重新提取相同的信息。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-6</span><span class="fig-txt">Business Context 表达方式的选择依据</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>表达方式</th>
+<th>适用特点</th>
+<th>需要关注的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然语言</td>
+<td>认识复杂、频繁变化、需要完整说明</td>
+<td>查询及确定性处理可能较困难</td>
+</tr>
+<tr>
+<td>结构化表达</td>
+<td>语义较稳定、需要查询及比较</td>
+<td>过早固定结构可能损失认知信息</td>
+</tr>
+<tr>
+<td>混合表达</td>
+<td>既需要业务关联，又需要丰富语义</td>
+<td>需要保持不同表达之间的一致性</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>一种候选实现方式，是通过结构化信息标识业务对象、相关主题及必要的证据，再使用自然语言表达当前认识、适用条件及待研究问题。下面的示例保留了较少的字段，用于说明一种可能的混合表达方式。其中的标识及内容均为设计示例，不代表必须采用的接口或数据库结构。对于目前仍然处于研究阶段的认识，应当能够明确表达其尚未得到充分验证的状态，而不必强行将其转换为具有精确数值的评价结果。</p>
+<figure class="code-fig"><figcaption class="code-cap"><span class="fig-no">代码20-1</span><span class="fig-txt">学习认知的混合表达示例</span></figcaption><pre class="code-block"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;topic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;有理数运算&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cognition&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;基本掌握运算方法，复杂符号处理仍易出错。&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;assessment-023&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;assessment-029&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tentative&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;open_question&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;错误是否与草稿组织方式有关&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre></figure>
+<p>这个例子并不要求每一个认知条目都具有独立的固定字段。对于需要表达相互关联的认识，也可以采用整份 Markdown 或其他适合的认知载体，并在其中通过清晰的结构组织业务内容、证据及未决问题。在应用初期，如果主要由 AI 获取完整认知并进行理解，比较简单的文档式表达可能已经足够。只有在业务活动需要频繁获取其中的特定信息、程序需要进行稳定处理，或者多个参与者需要独立更新部分认识时，才有必要进一步研究结构化表达或更加细粒度的组织方式。</p>
+<h3 id="处理同一认知的不同表达" tabindex="-1">处理同一认知的不同表达<a class="heading-anchor" href="#处理同一认知的不同表达" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>实际应用可能同时需要面向 AI 的认知内容及面向人的学习概览。例如，在 Business Context 中保留学生错误原因的详细分析，同时在界面上展示简短的知识点评价。如果这两种表达都能够被独立修改，就需要研究如何处理它们之间可能出现的不一致。比较合理的做法之一，是明确哪一种表达承担当前认知的管理责任，哪一种属于基于认知形成的投影或派生结果，并在认知发生变化之后更新相应的展示内容。这样可以避免软件界面上仍然显示已经被修正的评价。</p>
+<p>同样的原则也适用于结构化字段与自然语言之间的关系。如果一个认知条目包含当前状态字段，而正文却描述了与状态不一致的内容，AI 和程序可能会获得不同的业务认识。因此，对于具有明确语义的字段，应用可以进行必要的格式及取值检查；对于更加复杂的语义一致性问题，则需要结合具体业务活动进行评价。随着认知规模的增加，团队可以根据实际需要建立相应的更新及审核机制，而不必在初期就设计能够自动理解所有自然语言认识的通用系统。</p>
+<h3 id="允许表达方式随业务需要演进" tabindex="-1">允许表达方式随业务需要演进<a class="heading-anchor" href="#允许表达方式随业务需要演进" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>认知内容的组织方式本身也是一项可以调整的设计决策。如果学习管理应用最初主要保存少量文字认识，后续又需要支持按知识点查询和比较，团队可以在保留原有认知的基础上逐渐增加稳定的主题标识及关联信息。迁移时需要注意，过去的文字中可能包含尚未被结构化字段充分表达的适用条件、其他解释及验证问题，不能为了形成统一数据格式而将这些认识丢弃。对于目前还不能可靠转换的内容，可以继续保留原有表达方式。</p>
+<p>在进行 Business Context 设计时，研发团队可以通过实际任务评价其表达能力：AI 能否从保存的内容中恢复此前形成的认识，能否正确理解其适用范围及不确定性，程序能否满足必要的查询和呈现需要，以及后续更新是否会丢失仍然有效的信息。通过这些验证，我们能够逐渐找到适合当前业务的认知表达方式，并在业务需要发生变化时对其进行完善，而不必事先为所有可能形成的认知建立完整的数据模型。</p>
+<h2 id="205-设计业务认知的获取与组合方式" tabindex="-1">20.5 设计业务认知的获取与组合方式<a class="heading-anchor" href="#205-设计业务认知的获取与组合方式" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>业务认知的持久化只有在后续业务活动能够合理利用这些认识时才具有实际价值。对于 AI Native 应用而言，研发人员需要研究怎样让 AI 发现适合当前任务的认知，并能够在必要时进一步取得相关业务证据及其他认知范围内的信息。这与传统的数据查询存在一定区别：程序可以根据预先定义的条件查询明确的数据对象，而 AI 在实际工作中需要使用哪些认识，有时只有在对问题开展进一步研究之后才能确定。</p>
+<p>假设家长希望为学生安排下一次数学专项练习。AI 首先需要明确当前学习对象及训练目标，然后获取学生的数学学习认知及适用的训练策略。如果已有认识指出学生在复杂符号运算中容易出错，AI 可以进一步取得相关练习记录，研究这类错误目前是否仍然存在。如果发现错误可能与草稿组织方式有关，还可以在授权条件允许的情况下，获取整体学习范围中的相关认识。这个过程并不要求在开始工作之前加载全部学习资料，而是让信息的获取随着业务问题的展开逐步进行。</p>
+<figure class="fig"><img src="../../assets/img/f8718e52-a63e-5d96-86df-36d4d26da3d7.svg" alt="业务任务驱动的认知获取与组合" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-4</span><span class="fig-txt">业务任务驱动的认知获取与组合</span></figcaption></figure>
+<h3 id="建立从业务对象到相关认知的获取路径" tabindex="-1">建立从业务对象到相关认知的获取路径<a class="heading-anchor" href="#建立从业务对象到相关认知的获取路径" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在应用建设初期，认知的获取可以从清晰的业务关系出发。例如，通过学生标识及学科标识取得对应的学习认知，对于已经明确属于某个范围的工作，这种方式通常比在所有认知内容中进行复杂检索更加直接。当应用逐渐积累较多的跨学科认识、训练方法及专项研究内容时，可以考虑提供认知目录或简要索引，帮助 AI 根据当前任务判断哪些内容值得进一步获取。目录所表达的适用情境，应当能够帮助 AI 作出这种判断，而不仅仅列出一些内容主题。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-7</span><span class="fig-txt">认知获取机制的候选选择</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>获取方式</th>
+<th>适用条件</th>
+<th>设计关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按业务对象直接获取</td>
+<td>对象及主要认知范围明确</td>
+<td>稳定标识、版本及授权</td>
+</tr>
+<tr>
+<td>获取认知概要或目录</td>
+<td>存在多个候选认知范围</td>
+<td>摘要能否表达使用条件</td>
+</tr>
+<tr>
+<td>根据内容检索</td>
+<td>信息规模较大，相关范围不明确</td>
+<td>召回覆盖、误匹配及进一步核实</td>
+</tr>
+<tr>
+<td>按证据引用获取</td>
+<td>已找到认识，需要复核依据</td>
+<td>实际来源、历史版本及访问权限</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些方式可以相互配合，不必一开始就建立完整的语义检索基础设施。假如应用只有少量学习认知，AI 可以通过业务标识及简要说明完成选择；如果后续出现大量可跨业务使用的训练方法，再研究如何通过相关性判断提高获取效率。对于检索返回的候选结果，仍然需要让 AI 或程序根据当前活动判断是否适用，特别是在结果涉及不同学习阶段、不同对象及不同确认程度时，不能仅凭文字上的相似性决定使用哪项认识。</p>
+<h3 id="让认知的组合服务于实际业务目标" tabindex="-1">让认知的组合服务于实际业务目标<a class="heading-anchor" href="#让认知的组合服务于实际业务目标" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当一项任务需要使用多个认知范围时，研发人员还需要考虑这些认知在当前工作中承担的不同作用。安排数学练习时，数学学习 Scope 通常是主要认知来源，整体学习认识可能只作为参考，而新形成的训练安排及数学学习判断可能需要分别进入不同的业务管理机制。AI 不应因为某一项认知被获取，就默认可以修改它。应用可以在业务操作及任务组织中明确当前主要对象、参考范围及可以进行更新的范围，并通过实际授权控制认知的访问与修改。</p>
+<p>这里还需要处理认知之间存在差异或冲突的情况。假设数学学习认知认为学生已经掌握某类运算方法，但最近一次练习又出现较多相关错误，AI 不能仅依据时间较新的信息直接否定此前的认识。新旧信息可能对应不同题目难度、不同作答条件或不同评价方式。对于影响业务决策的认识，应当进一步查询相关证据，必要时安排新的验证活动。如果当前任务无法解决这些差异，可以在结果中明确说明判断的限制，而不必为使输出看起来一致就消除有价值的不确定性。</p>
+<h3 id="评价认知获取的实际效果" tabindex="-1">评价认知获取的实际效果<a class="heading-anchor" href="#评价认知获取的实际效果" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>研发团队可以使用若干具有代表性的业务任务检查获取机制。例如，安排一次常规练习时是否能够直接取得适用策略，分析某类反复出现的错误时是否能够找到原始证据，开展跨学科研究时是否能够发现其他认知范围，以及在权限不允许时是否能拒绝相应访问。除了检查工具是否正确返回数据，还应当观察 AI 是否真正利用了这些信息，以及获得的认识是否改善了业务结果。只有读取记录并不能证明认知已经发挥作用，这需要通过实际输出及后续工作进行评价。</p>
+<p>在认知获取设计中，我们需要在信息充分性与实际使用成本之间寻找平衡。一次任务不一定需要得到全部已有认识，但应当具备在需要时进一步取得信息的能力；较为简洁的认知表达可以降低使用成本，但不能因为压缩信息而丢失影响判断的关键条件。在保持访问边界及业务责任的前提下，让 AI 根据任务需要逐步获取、理解及组合信息，才有可能使持续积累的认知真正成为业务活动可以利用的基础。</p>
+<h2 id="206-设计认知更新与版本管理机制" tabindex="-1">20.6 设计认知更新与版本管理机制<a class="heading-anchor" href="#206-设计认知更新与版本管理机制" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>与传统业务数据相比，业务认知的变化往往具有更加复杂的语义。新的学习记录可能支持此前的判断，也可能揭示原有认识的局限；某个业务人员提出的新解释，可能只是一个需要进一步研究的假设。研发团队需要建立相应的认知更新机制，使这些变化得到合理管理，同时避免有效认识在多次总结及修改过程中逐渐丢失。这项设计并不要求应用掌握所有认知变化的理论规律，但应当能够为实际使用中的读取、评价及保存提供可靠条件。</p>
+<h3 id="将认知变化与业务事件分开管理" tabindex="-1">将认知变化与业务事件分开管理<a class="heading-anchor" href="#将认知变化与业务事件分开管理" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设教师此前认为学生在复杂分数运算中出现错误可能与草稿组织方式有关。经过几次训练之后，学生在采用更加规范的草稿格式时表现有所改善，教师可以据此进一步研究原来的判断。不过，这些练习成绩的变化还可能受到题目难度、重复训练以及教师提示等因素的影响，因此不能仅依据改善现象直接确认草稿格式就是错误的唯一原因。程序应当保存真实的训练记录及作答结果，而 AI 和教师需要在这些证据的基础上评价原有认识是否应当得到补充或修正。</p>
+<figure class="fig"><img src="../../assets/img/d051eb5e-1bc6-588c-8f55-2efcb912076b.svg" alt="从业务证据到认知版本更新" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-5</span><span class="fig-txt">从业务证据到认知版本更新</span></figcaption></figure>
+<p>对于长期保存的认知内容，可以将认知更新设计为相对明确的业务操作。AI 首先获得当前有效的认识，根据新的业务信息形成候选更新，并说明有哪些认识发生了变化、相关依据是什么，以及是否存在尚未解决的问题。在满足相应的业务权限和确认要求之后，应用再负责保存新的内容及必要的版本信息。这样可以使认知的实际持久化结果得到可靠管理，而不只是依赖 AI 在会话中表示已经记住某项认识。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-8</span><span class="fig-txt">认知变化的候选处理方式</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>变化类型</th>
+<th>候选处理方式</th>
+<th>典型注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新认识形成</td>
+<td>增加内容及证据</td>
+<td>区分观察事实与研究假设</td>
+</tr>
+<tr>
+<td>认识得到完善</td>
+<td>补充依据、适用条件及细节</td>
+<td>保留仍然成立的原有内容</td>
+</tr>
+<tr>
+<td>原认识不再适用</td>
+<td>修正或撤回有关内容</td>
+<td>说明变化原因及影响</td>
+</tr>
+<tr>
+<td>多个判断存在冲突</td>
+<td>保留差异、组织验证</td>
+<td>不机械地以最新判断覆盖旧判断</td>
+</tr>
+<tr>
+<td>无实质认知变化</td>
+<td>不进行持久化更新</td>
+<td>避免重复积累无意义的版本</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="设计能够处理并发修改的更新方式" tabindex="-1">设计能够处理并发修改的更新方式<a class="heading-anchor" href="#设计能够处理并发修改的更新方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当家长及教师可能在不同的 AI 会话中同时开展学习管理时，还需要考虑认知更新所依据的内容是否仍然有效。假设两个会话都读取了同一份学习认知，其中一个根据新的英语练习修改了阅读能力判断，另一个则研究了学生的词汇学习问题。如果后一个会话直接保存基于旧内容形成的完整认识，就可能覆盖前一个会话已经完成的修改。虽然两个会话分别开展了有价值的工作，最终保存的认知却可能变得不完整。</p>
+<p>一种可选的工程实现是为认知内容维护版本标识，并要求更新操作说明它基于哪个版本进行修改。保存时，应用检查当前版本是否与修改所依据的版本一致；如果已经出现新的版本，则返回相应信息，使 AI 或其他参与者重新获取最新内容，并判断候选变化是否仍然适用。这类检查可以发现部分并发修改问题，但不能自动保证合并后的认知在语义上没有冲突，因此对于重要的认识变化仍然需要进行内容评价。</p>
+<figure class="code-fig"><figcaption class="code-cap"><span class="fig-no">代码20-2</span><span class="fig-txt">认知更新请求的概念性示例</span></figcaption><pre class="code-block"><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;scope_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;student-001:mathematics&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;base_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;candidate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;补充近期练习中的符号处理表现及证据……&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;assessment-031&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;change_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;新的练习提供了进一步观察&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre></figure>
+<p>这个示例只表达更新操作中的关键关系，并不要求采用特定的字段或完整快照更新方式。对于规模较小且只有一个主要管理者的应用，可以采用简单的版本及历史记录机制；对于多个参与者分别修改不同认知条目的系统，也可以研究更细粒度的更新方式。研发团队应当根据实际的并发情况、内容关联程度及管理成本选择实现，并明确发生版本冲突时不能直接覆盖仍然有效的认识。业务风险较高的更新还需要结合授权及必要确认进行处理。</p>
+<h3 id="检验认知更新是否保留了实际价值" tabindex="-1">检验认知更新是否保留了实际价值<a class="heading-anchor" href="#检验认知更新是否保留了实际价值" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>版本管理的目标并不只是保存每一次 AI 输出。更值得关注的是，经过多次更新之后，当前认知是否仍然完整表达已经形成的有效认识，以及重要变化能否找到相应依据。团队可以设计一些具有代表性的验证场景，例如增加一项新认识时是否遗漏原有内容，修改一项判断时是否保留仍然成立的部分，以及多个会话发生并发修改时是否能够恢复各自有价值的变化。对于被修正的认识，也可以检查其他依赖它的业务结果是否需要重新评价。</p>
+<p>在长期使用中，认知可能由于重复、过时内容及不合理的概括而逐渐降低质量。因此，研发团队还可以在适当的业务节点安排专门的认知回顾，评价当前内容是否准确、是否仍然适用、是否保留了必要的证据及未决问题。这与每次业务活动之后都保存完整会话记录有所不同。认知管理所需要保护的是有效认识及其重要变化，而不是所有产生过的文字。具体保留多少历史及何时进行回顾，可以根据业务风险、实际使用方式及管理成本逐渐形成合适的机制。</p>
+<h2 id="207-学习管理应用的信息设计" tabindex="-1">20.7 学习管理应用的信息设计<a class="heading-anchor" href="#207-学习管理应用的信息设计" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>结合前面各节的研究，我们可以为学习管理应用建立一套相对具体的信息设计。应用首先需要可靠管理学生、学习任务、发布内容、作答及评价结果等业务事实，并根据不同业务活动建立适合的认知作用域及 Business Context 管理方式。对于在学习管理过程中逐渐形成、具有长期复用价值的训练方法及评价原则，可以通过 Business Policy 或 Cognitive Asset 加以管理。以下设计用于说明这些信息如何在实际活动中共同发挥作用，而不是要求研发人员按照固定的数据表或软件组件进行建设。</p>
+<figure class="fig"><img src="../../assets/img/be20b8a4-1911-5730-8b8c-4704410ba276.svg" alt="学习管理应用的信息组织及业务使用关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图20-6</span><span class="fig-txt">学习管理应用的信息组织及业务使用关系</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-9</span><span class="fig-txt">学习管理应用的候选信息设计</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信息组成</th>
+<th>初期管理方式</th>
+<th>主要访问或修改依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business Data</td>
+<td>学生、任务、发布版本、作答及评价记录</td>
+<td>实际业务操作与有效纠正</td>
+</tr>
+<tr>
+<td>Context Scope</td>
+<td>学生整体、学科及按需建立的研究范围</td>
+<td>认知的形成、使用及更新需要</td>
+</tr>
+<tr>
+<td>Business Context</td>
+<td>学习认识、证据及待验证问题</td>
+<td>新证据及经过评价的认识变化</td>
+</tr>
+<tr>
+<td>Business Policy</td>
+<td>训练方法、出题要求及评价原则</td>
+<td>适用业务目标、策略确认及效果</td>
+</tr>
+<tr>
+<td>Cognitive Asset</td>
+<td>可复用经验、流程及参考实现</td>
+<td>长期复用价值、实践验证及适配</td>
+</tr>
+<tr>
+<td>版本与证据关联</td>
+<td>业务内容版本、认知变化及引用</td>
+<td>事实可恢复、认识可复核</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="通过一项学习活动检验信息设计" tabindex="-1">通过一项学习活动检验信息设计<a class="heading-anchor" href="#通过一项学习活动检验信息设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设家长希望安排一次英语阅读训练，目标是进一步确认学生是否能够区分文章已经表达的事实与根据文章作出的推断。在开始设计练习之前，AI 可以通过学生标识获得当前英语学习认知，了解此前有关错误的认识及其证据，并取得适用的阅读训练策略。如果已有证据不足以判断问题的原因，就可以将本次训练作为进一步研究的机会，而不是直接将某项困难写成确定的学习评价。这样的任务需要业务数据、认知及策略共同参与，但三类信息仍然保持各自的管理职责。</p>
+<p>AI 根据训练目标生成练习内容之后，可以利用软件提供的能力创建任务草稿，并将需要进一步检查的内容呈现给家长或教师。对于答案是否与文章内容一致、选项是否存在多个合理解释等问题，可以利用独立的内容评价活动进行检查。已经形成的出题及审核方法可以保存在认知资产中，其中能够通过程序准确处理的部分，也可以在具有实际复用价值时沉淀为参考脚本。但对于实际学习任务的发布状态及学生收到的内容，仍然需要由业务程序进行可靠管理。</p>
+<p>当学生完成练习之后，应用保存实际发布的题目版本及学生作答，并记录相应评价。后续 AI 会话可以重新获得这些事实及原有学习认知，分析本次训练是否提供了新的证据。例如，如果学生能够正确识别文章中的明确陈述，却仍然在涉及推断的选项中出现错误，这可以成为进一步研究有关阅读能力的依据。不过，单次表现还不足以证明问题具有稳定性，新的认知可以保留这一限制，并在后续练习中继续得到评价。</p>
+<h3 id="让研究认识与实际业务结果保持联系" tabindex="-1">让研究认识与实际业务结果保持联系<a class="heading-anchor" href="#让研究认识与实际业务结果保持联系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于整个学习过程，可以分别保存已经完成的业务活动、当前形成的学生学习认识及正在采用的训练方法。假如以后发现某种训练策略并没有产生预期效果，教师可以调整策略，并结合已有业务记录研究原因，而不需要修改过去实际发生的学习事实。如果某次分析存在错误，可以修正相应认知，并保留必要的依据。通过这种管理方式，我们能够在新的业务活动中利用此前积累的信息，同时避免将过去的分析结论及训练安排混同为已经发生的实际结果。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表20-10</span><span class="fig-txt">从业务活动反向检验信息设计</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需要检验的业务现象</th>
+<th>应当能够获得或确认的信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家长在新的会话中继续安排训练</td>
+<td>当前学习认识、适用策略及实际任务状态</td>
+</tr>
+<tr>
+<td>学生对一道题目的评价提出疑问</td>
+<td>当时发布的内容、实际作答及评价依据</td>
+</tr>
+<tr>
+<td>教师发现原来对错误原因的判断不准确</td>
+<td>认知的形成依据、新证据及候选修改</td>
+</tr>
+<tr>
+<td>多个参与者同时更新学习认识</td>
+<td>当前版本、各自的候选变化及授权范围</td>
+</tr>
+<tr>
+<td>某项训练策略实施后需要评价</td>
+<td>实际训练记录、策略及可比较的后续表现</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>上述设计可以首先通过一个相对简单的业务应用实现。研发团队不必在初期就建立独立认知服务、复杂的检索系统或完整的策略平台，但需要确认业务事实可以可靠恢复，认知具有适当的管理边界，业务策略能够在相应活动中被利用，以及认识的变化能够得到可靠保存。实际建设中，可以先采用已有数据库及相对简单的访问方式，通过代表性业务活动发现不足，再根据需要扩展信息管理能力。这样可以使研发投入与真实业务需求保持联系。</p>
+<p>到这里，我们已经将学习管理应用的需求探索和架构决策进一步落实为业务信息及认知管理的候选设计。下一步需要解决的是如何让人和 AI 实际利用这些能力开展工作。对于具有明确规则的业务操作，需要建立可靠的程序实现；对于根据实际情况组织的学习活动，需要提供能够被 AI 理解和组合的业务能力，并明确不同操作的条件及结果。下一章将研究如何从具体业务活动出发进行这种能力设计，以及如何利用 MCP 等机制建立 AI 与专业业务应用之间的联系。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-4-development/chapter-19/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第十九章　架构决策</span>
+<span class="pager-kind">第四篇 · 第 19 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-4-development/chapter-21/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十一章　AI 业务流程与 MCP</span>
+<span class="pager-kind">第四篇 · 第 21 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#201-从业务活动出发建立数据基础" data-toc-id="201-从业务活动出发建立数据基础">20.1 从业务活动出发建立数据基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从判断所需的证据推导数据要求" data-toc-id="从判断所需的证据推导数据要求">从判断所需的证据推导数据要求</a></li>
+<li><a class="toc-link toc-l3" href="#在业务模型中容纳可变化的学习活动" data-toc-id="在业务模型中容纳可变化的学习活动">在业务模型中容纳可变化的学习活动</a></li>
+<li><a class="toc-link toc-l3" href="#评价数据建设的实际价值" data-toc-id="评价数据建设的实际价值">评价数据建设的实际价值</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#202-确定业务事实与业务认知的管理方式" data-toc-id="202-确定业务事实与业务认知的管理方式">20.2 确定业务事实与业务认知的管理方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#区分信息语义而非区分存储技术" data-toc-id="区分信息语义而非区分存储技术">区分信息语义，而非区分存储技术</a></li>
+<li><a class="toc-link toc-l3" href="#保留从认知返回实际证据的路径" data-toc-id="保留从认知返回实际证据的路径">保留从认知返回实际证据的路径</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#203-根据业务活动设计-context-scope" data-toc-id="203-根据业务活动设计-context-scope">20.3 根据业务活动设计 Context Scope</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际业务活动识别认知范围" data-toc-id="从实际业务活动识别认知范围">从实际业务活动识别认知范围</a></li>
+<li><a class="toc-link toc-l3" href="#根据形成与使用方式选择粒度" data-toc-id="根据形成与使用方式选择粒度">根据形成与使用方式选择粒度</a></li>
+<li><a class="toc-link toc-l3" href="#将认知边界与访问权限分别设计" data-toc-id="将认知边界与访问权限分别设计">将认知边界与访问权限分别设计</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#204-选择-business-context-的表达方式" data-toc-id="204-选择-business-context-的表达方式">20.4 选择 Business Context 的表达方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从实际使用方式确定表达粒度" data-toc-id="从实际使用方式确定表达粒度">从实际使用方式确定表达粒度</a></li>
+<li><a class="toc-link toc-l3" href="#处理同一认知的不同表达" data-toc-id="处理同一认知的不同表达">处理同一认知的不同表达</a></li>
+<li><a class="toc-link toc-l3" href="#允许表达方式随业务需要演进" data-toc-id="允许表达方式随业务需要演进">允许表达方式随业务需要演进</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#205-设计业务认知的获取与组合方式" data-toc-id="205-设计业务认知的获取与组合方式">20.5 设计业务认知的获取与组合方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#建立从业务对象到相关认知的获取路径" data-toc-id="建立从业务对象到相关认知的获取路径">建立从业务对象到相关认知的获取路径</a></li>
+<li><a class="toc-link toc-l3" href="#让认知的组合服务于实际业务目标" data-toc-id="让认知的组合服务于实际业务目标">让认知的组合服务于实际业务目标</a></li>
+<li><a class="toc-link toc-l3" href="#评价认知获取的实际效果" data-toc-id="评价认知获取的实际效果">评价认知获取的实际效果</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#206-设计认知更新与版本管理机制" data-toc-id="206-设计认知更新与版本管理机制">20.6 设计认知更新与版本管理机制</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将认知变化与业务事件分开管理" data-toc-id="将认知变化与业务事件分开管理">将认知变化与业务事件分开管理</a></li>
+<li><a class="toc-link toc-l3" href="#设计能够处理并发修改的更新方式" data-toc-id="设计能够处理并发修改的更新方式">设计能够处理并发修改的更新方式</a></li>
+<li><a class="toc-link toc-l3" href="#检验认知更新是否保留了实际价值" data-toc-id="检验认知更新是否保留了实际价值">检验认知更新是否保留了实际价值</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#207-学习管理应用的信息设计" data-toc-id="207-学习管理应用的信息设计">20.7 学习管理应用的信息设计</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#通过一项学习活动检验信息设计" data-toc-id="通过一项学习活动检验信息设计">通过一项学习活动检验信息设计</a></li>
+<li><a class="toc-link toc-l3" href="#让研究认识与实际业务结果保持联系" data-toc-id="让研究认识与实际业务结果保持联系">让研究认识与实际业务结果保持联系</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

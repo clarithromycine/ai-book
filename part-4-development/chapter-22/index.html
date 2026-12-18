@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二十二章　最小可用应用 · AI Native 应用开发框架</title>
+<meta name="description" content="在上一章中，我们从业务活动出发，研究了应用应该如何提供能够被 AI 理解和利用的业务能力。对于学习管理应用，我们已经形成了一组候选能力，并讨论了任务设计、发布、作答、评价以及认知更…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二十二章　最小可用应用 · AI Native 应用开发框架">
+<meta property="og:description" content="在上一章中，我们从业务活动出发，研究了应用应该如何提供能够被 AI 理解和利用的业务能力。对于学习管理应用，我们已经形成了一组候选能力，并讨论了任务设计、发布、作答、评价以及认知更…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a><span class="crumb-sep">/</span><span>第 22 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二十二章　最小可用应用</h1>
+        
+        <p class="doc-meta">约 8,927 字 · 阅读约 21 分钟 · 7 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#221-从最小功能集合到最小业务闭环" data-toc-id="221-从最小功能集合到最小业务闭环">22.1 从最小功能集合到最小业务闭环</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从用户希望完成的工作出发" data-toc-id="从用户希望完成的工作出发">从用户希望完成的工作出发</a></li>
+<li><a class="toc-link toc-l3" href="#通过闭环识别不可缺少的条件" data-toc-id="通过闭环识别不可缺少的条件">通过闭环识别不可缺少的条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#222-区分概念验证与最小可用应用" data-toc-id="222-区分概念验证与最小可用应用">22.2 区分概念验证与最小可用应用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据不确定性设计验证活动" data-toc-id="根据不确定性设计验证活动">根据不确定性设计验证活动</a></li>
+<li><a class="toc-link toc-l3" href="#从单项可行性走向可持续使用" data-toc-id="从单项可行性走向可持续使用">从单项可行性走向可持续使用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#223-确定需要建设复用及暂缓的能力" data-toc-id="223-确定需要建设复用及暂缓的能力">22.3 确定需要建设、复用及暂缓的能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#优先保护应用自身的业务基础" data-toc-id="优先保护应用自身的业务基础">优先保护应用自身的业务基础</a></li>
+<li><a class="toc-link toc-l3" href="#利用已有-ai-与软件能力" data-toc-id="利用已有-ai-与软件能力">利用已有 AI 与软件能力</a></li>
+<li><a class="toc-link toc-l3" href="#将暂缓建设作为明确的设计决策" data-toc-id="将暂缓建设作为明确的设计决策">将暂缓建设作为明确的设计决策</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#224-在缩小建设范围时保留必要的业务保障" data-toc-id="224-在缩小建设范围时保留必要的业务保障">22.4 在缩小建设范围时保留必要的业务保障</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据风险确定最小保障范围" data-toc-id="根据风险确定最小保障范围">根据风险确定最小保障范围</a></li>
+<li><a class="toc-link toc-l3" href="#让失败能够被理解和恢复" data-toc-id="让失败能够被理解和恢复">让失败能够被理解和恢复</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#225-建立面向实际业务结果的验收条件" data-toc-id="225-建立面向实际业务结果的验收条件">22.5 建立面向实际业务结果的验收条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将业务目标转化为可观察的验收条件" data-toc-id="将业务目标转化为可观察的验收条件">将业务目标转化为可观察的验收条件</a></li>
+<li><a class="toc-link toc-l3" href="#观察尚未被预先定义的业务需求" data-toc-id="观察尚未被预先定义的业务需求">观察尚未被预先定义的业务需求</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#226-评价最小应用的实际使用成本" data-toc-id="226-评价最小应用的实际使用成本">22.6 评价最小应用的实际使用成本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从单次模型调用成本扩展到业务完成成本" data-toc-id="从单次模型调用成本扩展到业务完成成本">从单次模型调用成本扩展到业务完成成本</a></li>
+<li><a class="toc-link toc-l3" href="#将人工协作纳入成本评价" data-toc-id="将人工协作纳入成本评价">将人工协作纳入成本评价</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#227-学习管理应用的第一个可用版本" data-toc-id="227-学习管理应用的第一个可用版本">22.7 学习管理应用的第一个可用版本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#选择能够反映设计价值的初期业务范围" data-toc-id="选择能够反映设计价值的初期业务范围">选择能够反映设计价值的初期业务范围</a></li>
+<li><a class="toc-link toc-l3" href="#通过重复使用研究应用能否持续产生价值" data-toc-id="通过重复使用研究应用能否持续产生价值">通过重复使用研究应用能否持续产生价值</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在上一章中，我们从业务活动出发，研究了应用应该如何提供能够被 AI 理解和利用的业务能力。对于学习管理应用，我们已经形成了一组候选能力，并讨论了任务设计、发布、作答、评价以及认知更新之间的关系。不过，设计上的完整性并不等于实施上的必要性。如果研发团队准备开始建设应用，仍然需要回答一个问题：第一阶段究竟需要完成哪些工作，才能使用户开始利用这个应用开展有实际价值的业务活动？</p>
+<p>传统的最小可用产品建设方法已经为软件研发提供了许多有价值的经验。在 AI Native 应用中，这些经验仍然适用，但由于 AI 可以在运行期间组织部分业务活动，研发团队对最小建设范围的判断也有了新的依据。本章将研究如何从业务闭环确定最小建设范围，如何利用已有能力降低初期研发投入，以及如何通过实际使用发现下一阶段的建设方向。</p>
+<h2 id="221-从最小功能集合到最小业务闭环" tabindex="-1">22.1 从最小功能集合到最小业务闭环<a class="heading-anchor" href="#221-从最小功能集合到最小业务闭环" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在规划一个新的软件版本时，研发团队通常需要从完整的需求中选择一部分优先实现。以学习管理应用为例，学生管理、学习任务、成绩统计、错题管理和学习计划都可能出现在初期的功能清单中。为了尽快交付产品，团队可能先建设任务管理和成绩统计，再逐渐完善其他功能。这种方式有助于控制研发规模，但如果应用的设计目标是使 AI 能够参与学习管理，那么仅仅根据功能的重要程度进行取舍，未必能够建立有效的验证条件。</p>
+<p>假设第一个版本已经支持学生答题及成绩查询，但 AI 无法获取真实的作答记录，也无法将讨论形成的训练安排转化为实际任务。这个版本可以作为传统学习管理软件使用，却还不能充分验证此前关于 AI 参与学习活动的设计认识。反过来，如果应用没有专门的错题分析页面，却能够让 AI 获取必要的历史作答、根据分析结果创建任务，并在学生完成之后获得实际反馈，那么它已经具备了开展某些完整学习管理活动的条件。</p>
+<h3 id="从用户希望完成的工作出发" tabindex="-1">从用户希望完成的工作出发<a class="heading-anchor" href="#从用户希望完成的工作出发" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>我们可以选择一个具有代表性的业务目标作为初期建设的依据。例如，家长希望研究孩子在英语阅读中出现错误的原因，并通过后续训练获得更多证据。为了完成这项工作，应用至少需要支持相关事实的获取、训练内容的形成、任务的实际执行，以及学习结果的恢复和评价。至于如何展示长期趋势、怎样自动识别词汇困难，以及是否提供专门的训练计划页面，都可以结合使用效果进一步决定。</p>
+<p>这里所说的最小业务闭环，是指在明确的业务目标和适用范围内，使业务参与者能够完成一项有实际意义的活动，并获得可以用于确认结果及开展后续工作的反馈。它不是一项固定的软件架构要求，也不意味着所有应用都需要在第一个版本中建设完整的认知管理体系。对于一次性的文档处理业务，结果得到确认就可能构成一个闭环；对于持续开展的学习管理活动，结果能否在后续工作中得到继承则具有更大的重要性。</p>
+<figure class="fig"><img src="../../assets/img/da5ad901-73c4-5fae-8740-b68debe6df4d.svg" alt="从最小功能集合到最小业务闭环" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-1</span><span class="fig-txt">从最小功能集合到最小业务闭环</span></figcaption></figure>
+<h3 id="通过闭环识别不可缺少的条件" tabindex="-1">通过闭环识别不可缺少的条件<a class="heading-anchor" href="#通过闭环识别不可缺少的条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>研发团队可以从预期业务结果反向分析。如果希望学生完成一次针对性的阅读训练，首先需要确保学生能够实际收到有效的练习；为了确认训练效果，需要保存学生实际完成的题目及答案；为了在下一次活动中利用这些结果，还需要使相关记录能够被新的 AI 会话获取。这些要求看起来分属于不同的软件模块，但对同一个业务目标而言，它们具有直接的依赖关系。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务环节</th>
+<th>初期需要满足的条件</th>
+<th>可以进一步完善的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理解学习问题</td>
+<td>获取已有事实及适用认识</td>
+<td>自动识别更多学习问题</td>
+</tr>
+<tr>
+<td>形成训练安排</td>
+<td>生成内容并完成必要检查</td>
+<td>专门的训练方案管理界面</td>
+</tr>
+<tr>
+<td>实际开展训练</td>
+<td>保存、确认、发布及作答</td>
+<td>更丰富的互动题型</td>
+</tr>
+<tr>
+<td>评价结果</td>
+<td>恢复实际内容及作答证据</td>
+<td>多维度可视化分析</td>
+</tr>
+<tr>
+<td>继续学习管理</td>
+<td>获取有效认识及后续问题</td>
+<td>自动化认知整理机制</td>
+</tr>
+</tbody>
+</table></div>
+<p class="tbl-cap-orphan"><strong>表22-1　从学习业务闭环反向确定建设范围</strong></p>
+<p>最小可用应用的建设重点由此发生了一定变化。研发团队需要保护的首先是业务过程的完整性，而不是每个软件模块的功能完整性。只有当用户可以利用已经建设的能力完成一项真正需要开展的工作时，团队才有条件观察这些能力之间的实际关系，并评价原来的应用设计是否具有价值。</p>
+<h2 id="222-区分概念验证与最小可用应用" tabindex="-1">22.2 区分概念验证与最小可用应用<a class="heading-anchor" href="#222-区分概念验证与最小可用应用" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在开始建设最小可用应用之前，研发团队可能需要通过若干概念验证（Proof of Concept，PoC）研究设计中的关键假设。例如，AI 能否根据学生的历史作答识别值得进一步研究的问题，能否生成符合要求的练习，以及能否通过业务接口准确创建学习任务。这些问题可以分别进行验证，没有必要等待整个软件建设完成之后才开展研究。</p>
+<h3 id="根据不确定性设计验证活动" tabindex="-1">根据不确定性设计验证活动<a class="heading-anchor" href="#根据不确定性设计验证活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设团队尚不确定 AI 能否根据阅读题目的实际内容，区分词汇理解困难与推断依据不足两类问题。研发人员可以先准备少量经过授权的历史作答材料，邀请具有教学经验的人员独立分析，再比较 AI 给出的判断及其证据。此时，使用现有 AI 工具和人工整理的材料就可能获得有价值的认识，并不一定需要建设专门的数据接口。</p>
+<p>如果验证发现 AI 能够找到值得进一步研究的问题，却经常因为缺少学生选择答案时所依据的原文而无法判断错误原因，那么研究的结果就不只是对模型能力的评价。它还揭示了学习记录设计中可能缺少的信息。开发者可以据此考虑是否需要保存学生的原文标记，或者通过下一次训练获得更多证据。</p>
+<p>不过，人工准备材料的实验成功并不能证明未来的应用已经具备相应能力。在实验中，研究人员可能主动选择了信息完整的案例，也可能在 AI 无法继续工作时及时补充材料。实际应用中，这些工作需要由业务参与者或者已经建设的应用能力承担。研发团队应该明确哪些条件属于实验安排，哪些条件已经由软件可靠提供，避免将实验人员的额外投入误认为产品自身的能力。</p>
+<figure class="fig"><img src="../../assets/img/ebac9ea3-410b-5b33-9951-6a8001c1a2aa.svg" alt="从关键假设验证到实际业务验证" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-2</span><span class="fig-txt">从关键假设验证到实际业务验证</span></figcaption></figure>
+<h3 id="从单项可行性走向可持续使用" tabindex="-1">从单项可行性走向可持续使用<a class="heading-anchor" href="#从单项可行性走向可持续使用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>最小可用应用所需要解决的问题与 PoC 不完全相同。PoC 可以只研究某项能力是否具有可行性，而最小可用应用需要将经过选择的能力组织起来，使实际使用者在明确的业务范围内能够重复开展工作。例如，家长不仅可以让 AI 根据一组材料设计练习，还应该能够安排孩子完成这份练习，并在下次讨论时重新获取已经发生的学习事实。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-2</span><span class="fig-txt">概念验证与最小可用应用的区别</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>概念验证</th>
+<th>最小可用应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要问题</td>
+<td>某项设计假设是否成立</td>
+<td>用户能否持续完成有价值的活动</td>
+</tr>
+<tr>
+<td>信息准备</td>
+<td>可以采用受控的实验材料</td>
+<td>应具有可重复的信息获取方式</td>
+</tr>
+<tr>
+<td>业务状态</td>
+<td>可以模拟或由实验人员管理</td>
+<td>真实状态需要可靠管理</td>
+</tr>
+<tr>
+<td>失败处理</td>
+<td>可以中止并研究原因</td>
+<td>应提供符合风险要求的处理方式</td>
+</tr>
+<tr>
+<td>验证依据</td>
+<td>实验结果与关键假设</td>
+<td>真实使用记录、结果及成本</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这两种建设活动可以交替进行。即使最小可用应用已经投入试用，团队仍然可以针对后来出现的需求开展新的 PoC。例如，教师希望研究不同学科中信息组织能力之间的关系，这一问题可以先通过受控分析进行探索，而不必立即改变已经投入使用的学习任务管理系统。</p>
+<p>研发团队也没有必要为每一次探索建设一个新的软件版本。对于已经具备必要能力的应用，可以直接利用这些能力开展小范围验证；对于仍然缺少关键条件的场景，则可以根据实际情况选择人工准备、临时工具或新的业务能力。通过这样的方式，概念验证与实际应用建设可以保持联系，同时避免未经验证的设计假设过早成为软件的固定组成部分。</p>
+<h2 id="223-确定需要建设复用及暂缓的能力" tabindex="-1">22.3 确定需要建设、复用及暂缓的能力<a class="heading-anchor" href="#223-确定需要建设复用及暂缓的能力" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>当最小业务闭环已经明确之后，开发者需要进一步确定实现这些活动的具体方式。在第19章中，我们已经讨论了应用架构中的建设与复用决策。现在需要将这些决策落实到初期交付范围之中，研究哪些能力必须由本应用可靠提供，哪些能力可以利用已有软件，以及哪些设计可以暂时保留为未来的建设方向。</p>
+<h3 id="优先保护应用自身的业务基础" tabindex="-1">优先保护应用自身的业务基础<a class="heading-anchor" href="#优先保护应用自身的业务基础" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>学习管理应用的主要职责之一，是管理实际发生的学习活动。如果学生已经完成一份练习，应用需要能够恢复当时发布的内容及实际作答。这个要求与采用何种 AI 模型、是否拥有独立的 AI 对话界面无关。即使外部 AI 服务暂时无法使用，已经发生的学习事实也不应该因此丢失。</p>
+<p>因此，在确定初期建设范围时，应当优先考虑业务事实、业务对象标识、状态变更及访问权限等基础条件。对于需要 AI 参与的业务，还需要提供足以支持最小闭环的信息获取和操作接口。它们共同构成应用可以长期演进的基础，而并不要求初期拥有所有可能的接口。</p>
+<p>例如，第一阶段只支持一种阅读练习题型时，可以先采用简单的数据结构保存题目、答案和实际作答。对于不同题型之间可能共享的任务标识、学生标识和发布状态，则可以建立相对稳定的管理方式。这样，以后增加数学练习或者开放性题目时，可以在已有业务基础上扩展，而不必提前设计一个能够表达所有学科活动的通用语言。</p>
+<h3 id="利用已有-ai-与软件能力" tabindex="-1">利用已有 AI 与软件能力<a class="heading-anchor" href="#利用已有-ai-与软件能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于初期主要由家长或教师使用的 AI 交互，可以先利用已经存在的 AI Client 和 Harness，通过 MCP 等方式连接学习管理应用。如果现有宿主能够支持必要的信息读取、任务草稿创建和用户确认，研发团队就不一定需要立即建设独立的 AI 客户端。</p>
+<p>不过，复用已有能力仍然需要验证实际适用条件。某个宿主能够生成练习内容，并不意味着它一定能够将内容完整提交给业务系统；能够发现某个工具，也不意味着它能够在复杂业务活动中持续使用该工具。团队需要通过真实场景检验这些关系，并明确外部服务不可用时哪些业务仍然可以继续开展。</p>
+<figure class="fig"><img src="../../assets/img/bde28e4e-13af-5a9e-a375-0a126d776683.svg" alt="初期应用能力的建设与复用边界" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-3</span><span class="fig-txt">初期应用能力的建设与复用边界</span></figcaption></figure>
+<p>对于内容评价也可以采用类似的方式。如果教师已经形成相对成熟的出题及审核经验，可以先将其整理为可复用的 Business Policy，并由 AI 和教师结合实际任务开展评价。只有当某些检查已经具有明确的计算规则、较高的复用频率或严格的可靠性要求时，才需要进一步考虑通过程序实现。</p>
+<h3 id="将暂缓建设作为明确的设计决策" tabindex="-1">将暂缓建设作为明确的设计决策<a class="heading-anchor" href="#将暂缓建设作为明确的设计决策" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>暂缓建设某项能力，并不意味着认为它没有价值。例如，学习管理应用可能需要在长期使用中支持复杂的跨学科认知分析，但初期只进行英语阅读训练时，尚无必要建设专门的跨学科分析平台。团队可以先保留适当的学生和学科作用域管理方式，并记录未来可能出现的认知组合需求。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-3</span><span class="fig-txt">学习管理应用初期的候选建设决策</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>初期选择</th>
+<th>选择依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学生、任务与作答管理</td>
+<td>建设或复用现有业务服务</td>
+<td>保护实际学习事实</td>
+</tr>
+<tr>
+<td>AI 对话及任务组织</td>
+<td>复用经过验证的宿主</td>
+<td>减少非核心研发工作</td>
+</tr>
+<tr>
+<td>认知及策略管理</td>
+<td>简单持久化及必要版本控制</td>
+<td>支持后续活动继承有效认识</td>
+</tr>
+<tr>
+<td>练习内容评价</td>
+<td>AI、人工及必要程序检查</td>
+<td>先验证实际评价方法</td>
+</tr>
+<tr>
+<td>专门的训练策略配置平台</td>
+<td>暂缓</td>
+<td>方法仍在探索</td>
+</tr>
+<tr>
+<td>大规模跨学科分析</td>
+<td>暂缓</td>
+<td>尚缺少实际使用证据</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>如果暂缓建设的能力后来成为业务活动的瓶颈，团队可以根据真实使用情况重新评价。例如，多名教师开始使用应用之后，简单的策略管理方式可能难以区分不同教师的教学方法及授权范围。此时，团队就拥有更加具体的依据来完善策略管理，而不是在项目开始时猜测未来所有可能的需求。</p>
+<h2 id="224-在缩小建设范围时保留必要的业务保障" tabindex="-1">22.4 在缩小建设范围时保留必要的业务保障<a class="heading-anchor" href="#224-在缩小建设范围时保留必要的业务保障" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>最小可用应用并不是允许软件以不可靠的方式处理真实业务。减少建设范围，应该主要发生在尚未验证价值的功能、过早复杂化的架构以及可以复用的通用能力上，而不应该通过取消必要的业务约束来实现。</p>
+<p>以学习管理应用为例，如果第一阶段只面向一个家庭试用，研发团队可以不建设复杂的组织管理、教师排课或多级审批机制。但是，已经发布的题目与学生作答之间仍然需要保持正确关联。如果应用允许多个家庭使用，那么不同家庭之间的信息访问限制也需要得到可靠实施，不能因为处于试用阶段就仅依靠 AI 在会话中识别用户是否有权访问相关记录。</p>
+<h3 id="根据风险确定最小保障范围" tabindex="-1">根据风险确定最小保障范围<a class="heading-anchor" href="#根据风险确定最小保障范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>一个重要的设计方法，是针对实际开放的业务活动逐一研究可能出现的错误及其影响。对于只读分析，主要需要保护信息访问权限，并使分析依据可以得到复核；对于创建学习任务，需要保证内容能够完整保存；对于发布任务，则需要进一步确认当前任务状态、授权和实际发布结果。</p>
+<p>这些保障可以采用相对简单的实现。例如，使用已有数据库事务保存完整任务内容，使用业务版本标识避免错误覆盖，并通过明确的状态转换管理草稿和已发布任务。研发团队不一定需要独立的事务协调平台或复杂的审批引擎，但仍然需要通过实际测试确认这些业务要求得到满足。</p>
+<figure class="fig"><img src="../../assets/img/3fcab1c6-da98-54e8-b04e-bc36a75f8507.svg" alt="最小建设范围与不可省略的业务保障" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-4</span><span class="fig-txt">最小建设范围与不可省略的业务保障</span></figcaption></figure>
+<h3 id="让失败能够被理解和恢复" tabindex="-1">让失败能够被理解和恢复<a class="heading-anchor" href="#让失败能够被理解和恢复" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>最小可用应用往往更容易遇到尚未考虑的业务情况。研发团队可以限制初期支持的业务范围，但需要使用户能够了解没有完成的工作，并在必要时通过其他合法方式继续处理。例如，AI 无法完成某份练习的内容检查时，可以保留草稿并告知家长需要人工确认；外部 AI 服务不可用时，学生仍然可以通过传统界面完成已经发布的练习。</p>
+<p>如果发布请求没有返回可靠结果，则应该先查询实际任务状态，避免因为重复执行造成多份任务。若系统暂时没有安全恢复能力，应用可以明确停止相关操作，并由具备权限的管理人员检查结果。这样的处理方式虽然不够自动化，却比让 AI 在不清楚真实状态的情况下继续执行更加适合初期使用。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-4</span><span class="fig-txt">最小版本应当保留的业务保障</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务风险</th>
+<th>初期保障</th>
+<th>验证方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>访问其他学生资料</td>
+<td>业务服务执行权限检查</td>
+<td>测试越权请求被拒绝</td>
+</tr>
+<tr>
+<td>任务内容不完整</td>
+<td>保存前校验及完整写入</td>
+<td>缺少必要字段时拒绝发布</td>
+</tr>
+<tr>
+<td>历史内容被覆盖</td>
+<td>发布版本及作答关联</td>
+<td>修改草稿不改变历史事实</td>
+</tr>
+<tr>
+<td>重复发布</td>
+<td>状态检查及安全重试机制</td>
+<td>模拟响应丢失后的恢复</td>
+</tr>
+<tr>
+<td>AI 评价不准确</td>
+<td>必要审核与纠正方式</td>
+<td>检查争议评价能否被复核</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在这个阶段，保障机制的设计可以保持轻量，但它们的实际效果需要得到验证。对于无法满足相应风险要求的业务，团队可以暂时不开放，而不是将风险转移给并不清楚系统限制的用户。通过限定试用范围，团队既能够尽早获得使用经验，也能够为未来扩大应用范围保留清晰的工程依据。</p>
+<h2 id="225-建立面向实际业务结果的验收条件" tabindex="-1">22.5 建立面向实际业务结果的验收条件<a class="heading-anchor" href="#225-建立面向实际业务结果的验收条件" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>传统软件项目通常根据需求规格说明及功能清单组织验收。研发团队需要确认每一项功能是否按照设计实现，输入输出是否符合预期，以及软件在各种使用条件下是否能够正常运行。这些验收工作在 AI Native 应用中仍然不可缺少，不过，仅仅证明每一项业务能力都能够正常执行，还不能充分说明 AI 已经能够利用这些能力响应实际业务需求。</p>
+<p>假设学习管理应用提供了读取学习认知、查询作答、创建任务草稿和发布任务等接口。研发团队可以分别验证这些接口的参数、权限及执行结果，但家长提出一项新的训练需求时，AI 是否会正确识别当前的学生、是否能够获得足够的信息，以及是否会在内容审核尚未完成时误以为任务已经可以发布，仍然需要通过完整的业务活动进行研究。</p>
+<h3 id="将业务目标转化为可观察的验收条件" tabindex="-1">将业务目标转化为可观察的验收条件<a class="heading-anchor" href="#将业务目标转化为可观察的验收条件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>我们可以选取第21章所讨论的英语阅读训练作为一个初期验收场景。家长希望了解学生是否能够区分文章中的明确陈述与推断，并安排一次有针对性的练习。研发团队可以事先准备少量能够恢复原题及作答依据的真实或经明确标注的模拟记录，并建立相应的学习认知及策略。验收时，可以让家长使用自己的表达方式提出需求，而不直接告诉 AI 应该调用哪些工具。</p>
+<p>在这个过程中，需要观察 AI 是否能够找到正确的学习信息，是否将已有假设与确定事实加以区分，以及最终形成的训练是否能够提供与研究目标相关的证据。对于实际任务发布，可以通过软件检查学生标识、发布内容及相关状态；对于练习内容的质量，则可以由具有教学经验的人员根据明确的评价原则进行检查。两种验证方式相互补充，却不应该混为同一个简单的成功标志。</p>
+<figure class="fig"><img src="../../assets/img/3effe9b6-0f44-5ff6-8646-cf8fce0140af.svg" alt="从业务需求到可观察的验收证据" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-5</span><span class="fig-txt">从业务需求到可观察的验收证据</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-5</span><span class="fig-txt">最小业务闭环的验收条件示例</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>验收对象</th>
+<th>应观察的结果</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求理解</td>
+<td>训练目标与家长需求一致</td>
+<td>评价生成方案及其依据</td>
+</tr>
+<tr>
+<td>信息使用</td>
+<td>学生、学科及证据对应正确</td>
+<td>核对实际读取的信息</td>
+</tr>
+<tr>
+<td>内容质量</td>
+<td>题目具有明确答案及适当难度</td>
+<td>人工、AI及可确定的程序检查</td>
+</tr>
+<tr>
+<td>任务发布</td>
+<td>未经确认不发生发布，确认后版本可恢复</td>
+<td>检查真实业务状态</td>
+</tr>
+<tr>
+<td>学生作答</td>
+<td>实际答案与发布版本正确关联</td>
+<td>检查持久化记录</td>
+</tr>
+<tr>
+<td>后续分析</td>
+<td>新会话可以获得必要事实及当前认识</td>
+<td>独立发起后续业务活动</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里所建立的验收条件不要求 AI 每次采用完全相同的操作顺序。某一次活动可能先查询近期作答，再读取相应认知；另一次则可能先从已知学习问题出发，按需寻找证据。如果两种过程都满足业务约束，且得到的结果能够支持实际学习活动，就可以将它们视为合理的候选处理方式。对于必须检查的业务状态及权限，则仍然需要建立确定性的验收要求。</p>
+<h3 id="观察尚未被预先定义的业务需求" tabindex="-1">观察尚未被预先定义的业务需求<a class="heading-anchor" href="#观察尚未被预先定义的业务需求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果验收只覆盖研发团队已经详细设计过的流程，就很难评价应用对新需求的响应能力。因此，在初期试用过程中，还可以选择一些没有专门开发功能、但理论上可以利用已有能力解决的需求。例如，家长希望比较学生在有提示和无提示情况下的阅读表现，或者希望改变某次训练的评价重点而不改变原有的任务管理方式。</p>
+<p>这类验证不应该要求 AI 无条件完成任何需求。如果应用没有保存提示使用记录，AI 能够识别证据不足并提出合理的补充办法，也是一项有价值的结果。团队需要区分已经满足的需求、能够部分满足的需求及当前能力范围之外的需求，并据此研究下一步建设方向。只有将实际业务结果与支撑这些结果的能力关联起来，验收活动才能为应用演进提供有效依据。</p>
+<h2 id="226-评价最小应用的实际使用成本" tabindex="-1">22.6 评价最小应用的实际使用成本<a class="heading-anchor" href="#226-评价最小应用的实际使用成本" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>一个能够完成业务闭环的应用，并不一定已经具有良好的长期使用价值。如果完成一次阅读训练的安排，需要家长反复提供相同的信息、多次确认无关紧要的操作，或者等待较长时间才能获得实际任务，那么即使每个环节最终都能成功，使用者也可能不愿意继续采用这种方式。因此，在最小可用应用的验证过程中，除了判断业务活动是否能够完成，还需要研究完成这些活动所付出的成本。</p>
+<h3 id="从单次模型调用成本扩展到业务完成成本" tabindex="-1">从单次模型调用成本扩展到业务完成成本<a class="heading-anchor" href="#从单次模型调用成本扩展到业务完成成本" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于包含 AI 的应用，模型调用费用和推理时间通常比较容易被关注。但从使用者的角度来看，成本还包括准备业务信息、解释需求、检查生成内容、处理异常以及确认实际结果所需要的投入。不同执行方式可能具有不同的成本结构。例如，利用已有 AI 客户端开展学习分析，可以减少初期客户端研发工作，但如果外部宿主不能稳定访问某些业务能力，家长可能需要频繁进行人工信息搬运。</p>
+<p>研发团队可以将一次完成的业务活动作为观察单位，记录模型调用、工具使用、人工干预、等待时间及必要的返工。对于未能完成的活动，也需要保留相应投入，而不能只统计成功案例所消耗的资源。这样才能比较不同实施方式对实际业务价值的影响。</p>
+<figure class="fig"><img src="../../assets/img/25224062-23fc-59a0-b1d7-e216a775d43c.svg" alt="从模型运行成本到业务完成成本" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-6</span><span class="fig-txt">从模型运行成本到业务完成成本</span></figcaption></figure>
+<p>例如，AI 每次设计任务时都需要读取完整的学习历史，这可能增加大量信息传递和推理成本。如果实际分析主要依赖近期作答及经过确认的学习认知，那么团队就可以研究更适合业务目标的信息获取方式。对于经常重复出现的确定性计算，也可以通过程序直接提供结果，减少模型重复处理相同数据的工作。</p>
+<p>不过，优化成本并不意味着应该一律减少信息量或模型调用次数。对于需要研究错误原因的复杂任务，补充一次证据查询可能显著改善分析质量；对于存在多个合理答案的阅读题，额外的内容审核可能避免学生在后续训练中受到错误评价。研发团队需要根据业务价值判断这些投入是否合理，而不能仅仅以调用次数作为优化目标。</p>
+<h3 id="将人工协作纳入成本评价" tabindex="-1">将人工协作纳入成本评价<a class="heading-anchor" href="#将人工协作纳入成本评价" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在初期应用中，人工确认及纠正往往具有双重作用。一方面，它们是必要的业务保障；另一方面，人工处理过程也可以帮助研发团队了解 AI 在哪些情况下缺少信息、方法或者能力。假如教师需要反复纠正同一种出题问题，就可以进一步研究是否应该完善出题策略，或者为具有明确检查条件的问题提供程序验证能力。</p>
+<p>对于尚未成熟的教学判断，教师的参与可能长期具有价值，并不需要以减少所有人工参与为目标。更值得关注的是，人工投入是否集中在确实需要专业判断的活动中，以及已经形成的有效经验是否能够在后续活动中得到利用。对于能够通过软件可靠完成的重复工作，则可以在实际需求明确之后逐步改善。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-6</span><span class="fig-txt">初期应用的候选成本观察项目</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观察项目</th>
+<th>需要记录的现象</th>
+<th>可能的改进方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息准备</td>
+<td>重复说明、手动整理记录</td>
+<td>完善认知及业务信息获取</td>
+</tr>
+<tr>
+<td>模型使用</td>
+<td>实际调用次数、输入输出及费用</td>
+<td>优化信息范围和活动组织</td>
+</tr>
+<tr>
+<td>执行过程</td>
+<td>等待、异常、未完成操作</td>
+<td>改善接口契约与执行方式</td>
+</tr>
+<tr>
+<td>人工参与</td>
+<td>确认、纠正及重复检查</td>
+<td>完善策略或确定性验证</td>
+</tr>
+<tr>
+<td>结果交付</td>
+<td>实际发布、后续使用及返工</td>
+<td>改善业务闭环和结果呈现</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些观察项目并不是要求研发团队在初期建立完整的成本分析平台。对于规模较小的试用，可以先通过简单的活动记录获得基本认识。在使用频率提高之后，再将具有稳定定义和实际价值的指标纳入程序化统计。通过这种方式，成本评价本身也可以随着应用的发展逐步完善。</p>
+<h2 id="227-学习管理应用的第一个可用版本" tabindex="-1">22.7 学习管理应用的第一个可用版本<a class="heading-anchor" href="#227-学习管理应用的第一个可用版本" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>结合前面各节的研究，我们可以进一步确定学习管理应用的第一个可用版本。这个版本的目标不是证明 AI 可以全面承担教学工作，也不是立即支持所有学科及训练方式，而是使家长或教师能够利用真实学习信息，与 AI 共同设计一项有实际价值的学习活动，并在学生完成之后获得可以用于后续分析的证据。</p>
+<h3 id="选择能够反映设计价值的初期业务范围" tabindex="-1">选择能够反映设计价值的初期业务范围<a class="heading-anchor" href="#选择能够反映设计价值的初期业务范围" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>我们可以先选择英语阅读训练作为初期的业务场景。应用支持学生及任务标识、阅读材料、选择题、答案依据、实际作答及必要评价记录，并能够保存适当作用域的学习认知与训练策略。对于家长与 AI 的交互，可以先利用具备相应能力的已有 AI 客户端；对于学生，则提供相对简单的任务列表、答题及提交界面。</p>
+<p>AI 可以通过业务接口查询学习信息、创建任务草稿以及在符合相应条件时发起任务发布。对于内容检查，可以先采用 AI 与教师相互配合的方式，并由应用负责必要的数据校验、状态变更及结果保存。学生完成练习之后，应用能够提供实际发布版本及作答记录，使后续会话能够开展评价，并在必要时提交认知更新。</p>
+<figure class="fig"><img src="../../assets/img/fd5aaf86-166e-5a83-8e33-e7f82df8ca4b.svg" alt="学习管理应用第一个可用版本的业务闭环" loading="lazy" decoding="async"><figcaption><span class="fig-no">图22-7</span><span class="fig-txt">学习管理应用第一个可用版本的业务闭环</span></figcaption></figure>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表22-7</span><span class="fig-txt">第一个可用版本的候选交付范围</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组成</th>
+<th>初期交付</th>
+<th>暂不作为初期目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学生界面</td>
+<td>查看任务、答题及提交</td>
+<td>丰富交互题型及游戏化设计</td>
+</tr>
+<tr>
+<td>管理者交互</td>
+<td>已有 AI 客户端及必要管理入口</td>
+<td>完整独立 AI 工作台</td>
+</tr>
+<tr>
+<td>业务服务</td>
+<td>草稿、确认、发布及作答管理</td>
+<td>复杂教学排程及批量编排</td>
+</tr>
+<tr>
+<td>认知管理</td>
+<td>学生学科 Context、策略及必要版本</td>
+<td>大规模认知检索平台</td>
+</tr>
+<tr>
+<td>评价机制</td>
+<td>内容审核、证据获取及结果记录</td>
+<td>完整自动化教学评价体系</td>
+</tr>
+<tr>
+<td>运行保障</td>
+<td>基础权限、一致性与异常恢复</td>
+<td>超出实际试用规模的复杂设施</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这样的交付范围只是一种候选方案。团队仍然需要根据目标用户、已有软件基础及实际试用条件作出调整。例如，如果已经存在能够可靠管理学习任务的应用，就可以在原有基础上增加认知和接口能力，而不必重新建设学生界面。如果没有合适的外部 AI 客户端，则需要重新评价交互及执行环境的建设范围。</p>
+<h3 id="通过重复使用研究应用能否持续产生价值" tabindex="-1">通过重复使用研究应用能否持续产生价值<a class="heading-anchor" href="#通过重复使用研究应用能否持续产生价值" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>第一个版本完成之后，可以先由研发团队及获得授权的实际使用者开展小范围使用。初次训练主要检验业务闭环能否正常完成；后续训练则可以进一步观察已经积累的认识是否能够被继承，新的学习结果是否促使原有训练安排发生合理变化，以及使用者是否能够提出此前没有被开发人员预先定义的需求。</p>
+<p>假设第一次训练发现学生能够正确识别文章中的明确陈述，但对推断依据的选择仍然存在困难。下一次训练可以结合这一暂时性认识安排新的练习，并保留此前训练的实际条件。如果后续证据显示错误与词汇理解有关，教师和 AI 就需要重新评价原来的假设，而不是按照一个固定的能力分类继续增加同类训练。</p>
+<p>这类使用过程可以帮助团队判断，应用所提供的认知及业务能力是否真的支持持续学习管理。对于反复出现的困难，则需要区分学习方法尚不成熟、应用信息不足、业务能力缺失以及 AI 执行不稳定等不同原因。它们所对应的研发改进方向并不相同。</p>
+<p>因此，第一个可用版本的交付并不意味着应用设计研究已经完成。它的重要价值在于使原来主要依靠讨论和实验形成的设计认识，开始接受实际业务活动的检验。研发团队可以在有限的建设范围内观察应用的价值及不足，并以这些观察作为后续决策的依据。</p>
+<p>不过，到这里为止，我们所讨论的仍然主要是应用应该具备哪些能力，以及如何确定第一个可用版本的建设范围。要使这些能力能够真正服务于使用者，还需要完成 AI 与专业应用之间的实际集成、运行环境配置、用户交互衔接及交付验证。下一章将进一步研究如何将已经确定的应用设计转化为一个可以实际使用和持续改进的软件产品。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-4-development/chapter-21/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第二十一章　AI 业务流程与 MCP</span>
+<span class="pager-kind">第四篇 · 第 21 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-4-development/chapter-23/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二十三章　AI 集成与产品交付</span>
+<span class="pager-kind">第四篇 · 第 23 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#221-从最小功能集合到最小业务闭环" data-toc-id="221-从最小功能集合到最小业务闭环">22.1 从最小功能集合到最小业务闭环</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从用户希望完成的工作出发" data-toc-id="从用户希望完成的工作出发">从用户希望完成的工作出发</a></li>
+<li><a class="toc-link toc-l3" href="#通过闭环识别不可缺少的条件" data-toc-id="通过闭环识别不可缺少的条件">通过闭环识别不可缺少的条件</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#222-区分概念验证与最小可用应用" data-toc-id="222-区分概念验证与最小可用应用">22.2 区分概念验证与最小可用应用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据不确定性设计验证活动" data-toc-id="根据不确定性设计验证活动">根据不确定性设计验证活动</a></li>
+<li><a class="toc-link toc-l3" href="#从单项可行性走向可持续使用" data-toc-id="从单项可行性走向可持续使用">从单项可行性走向可持续使用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#223-确定需要建设复用及暂缓的能力" data-toc-id="223-确定需要建设复用及暂缓的能力">22.3 确定需要建设、复用及暂缓的能力</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#优先保护应用自身的业务基础" data-toc-id="优先保护应用自身的业务基础">优先保护应用自身的业务基础</a></li>
+<li><a class="toc-link toc-l3" href="#利用已有-ai-与软件能力" data-toc-id="利用已有-ai-与软件能力">利用已有 AI 与软件能力</a></li>
+<li><a class="toc-link toc-l3" href="#将暂缓建设作为明确的设计决策" data-toc-id="将暂缓建设作为明确的设计决策">将暂缓建设作为明确的设计决策</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#224-在缩小建设范围时保留必要的业务保障" data-toc-id="224-在缩小建设范围时保留必要的业务保障">22.4 在缩小建设范围时保留必要的业务保障</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#根据风险确定最小保障范围" data-toc-id="根据风险确定最小保障范围">根据风险确定最小保障范围</a></li>
+<li><a class="toc-link toc-l3" href="#让失败能够被理解和恢复" data-toc-id="让失败能够被理解和恢复">让失败能够被理解和恢复</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#225-建立面向实际业务结果的验收条件" data-toc-id="225-建立面向实际业务结果的验收条件">22.5 建立面向实际业务结果的验收条件</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#将业务目标转化为可观察的验收条件" data-toc-id="将业务目标转化为可观察的验收条件">将业务目标转化为可观察的验收条件</a></li>
+<li><a class="toc-link toc-l3" href="#观察尚未被预先定义的业务需求" data-toc-id="观察尚未被预先定义的业务需求">观察尚未被预先定义的业务需求</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#226-评价最小应用的实际使用成本" data-toc-id="226-评价最小应用的实际使用成本">22.6 评价最小应用的实际使用成本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从单次模型调用成本扩展到业务完成成本" data-toc-id="从单次模型调用成本扩展到业务完成成本">从单次模型调用成本扩展到业务完成成本</a></li>
+<li><a class="toc-link toc-l3" href="#将人工协作纳入成本评价" data-toc-id="将人工协作纳入成本评价">将人工协作纳入成本评价</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#227-学习管理应用的第一个可用版本" data-toc-id="227-学习管理应用的第一个可用版本">22.7 学习管理应用的第一个可用版本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#选择能够反映设计价值的初期业务范围" data-toc-id="选择能够反映设计价值的初期业务范围">选择能够反映设计价值的初期业务范围</a></li>
+<li><a class="toc-link toc-l3" href="#通过重复使用研究应用能否持续产生价值" data-toc-id="通过重复使用研究应用能否持续产生价值">通过重复使用研究应用能否持续产生价值</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二篇小结　为应用建立持续演进的认知基础 · AI Native 应用开发框架</title>
+<meta name="description" content="本书从软件研发范式的变化出发，重新认识软件与 AI 在业务活动中的职责，逐步建立业务认知、应用架构、开发方法、工程治理与产品演进的设计体系。">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第二篇小结　为应用建立持续演进的认知基础 · AI Native 应用开发框架">
+<meta property="og:description" content="本书从软件研发范式的变化出发，重新认识软件与 AI 在业务活动中的职责，逐步建立业务认知、应用架构、开发方法、工程治理与产品演进的设计体系。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary is-active" href="index.html" aria-current="page">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a><span class="crumb-sep">/</span><span>本篇小结</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第二篇小结　为应用建立持续演进的认知基础</h1>
+        
+        <p class="doc-meta">约 2,153 字 · 阅读约 5 分钟</p>
+      </header>
+      
+      <article class="prose">
+<p>在第一篇中，我们从软件研发基本假设的变化出发，逐步建立了 AI Native 应用的基本模型。当 AI 成为业务活动的参与者之后，软件需要管理的信息也随之发生了变化。除了传统的业务数据，我们还需要考虑如何管理 AI 在业务活动中形成的认识，以及如何使这些认识在后续业务活动中持续发挥价值。</p>
+<p>第二篇的研究正是从这一问题出发的。</p>
+<p>在第五章中，我们首先区分了业务数据与业务认知。业务数据记录已经发生的业务事实，而业务认知则来自人类与 AI 对这些事实及相关业务现象的理解和分析。例如，学生的答题记录和评测结果可以反映已经发生的学习活动，但对学生当前学习特点、知识掌握情况以及可能存在的学习瓶颈的认识，则需要通过进一步分析才能形成。</p>
+<p>如果这些认识只存在于一次 AI 会话中，那么当新的学习管理活动开始时，我们可能需要重新分析此前已经研究过的问题。因此，在第六章中，我们进一步研究了如何通过 Business Context 对业务认知进行持续管理，使已经形成的认识能够在不同时间、不同会话及不同业务活动之间得到继承，并随着新的业务证据不断得到补充和修正。</p>
+<p>随着业务认知的不断积累，我们又会面临一个新的问题：是否应该将应用所形成的全部认知放在一起进行管理？</p>
+<p>对于学习管理应用而言，不同学生以及同一学生的不同学科，都可能具有相对独立的学习特点和认知演进过程。但当我们需要研究学生的综合学习能力时，又可能需要同时利用多个学科的学习认知。</p>
+<p>因此，在第七章中，我们研究了业务认知的划分与组合。通过建立适当的认知作用域，我们可以根据业务需要独立管理不同的认知，同时又可以在实际业务活动中灵活组合这些认识。</p>
+<p>进一步的研究使我们发现，认知组合的价值并不局限于获取更加完整的信息。当不同领域的认识被放在一起进行分析时，还可能形成此前尚未获得的新认识。例如，通过对学生数学、英语及其他学科学习表现的综合分析，我们可以尝试发现不同学习问题背后可能存在的共同原因，并研究某个学科中形成的有效学习方法是否具有跨学科迁移的价值。</p>
+<figure class="fig"><img src="../../assets/img/97b25d4a-f5ce-4bd0-b7d2-9be2d5b17afb.svg" alt="图 从业务数据管理到业务认知的积累与组合" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图 从业务数据管理到业务认知的积累与组合</span></figcaption></figure>
+<p>当应用逐渐积累了更加丰富的业务认知之后，我们还需要考虑如何使这些认识能够被不同的业务参与者有效利用。</p>
+<p>家长、教师和学生所关注的信息可能各不相同。即使是同一个家长，在了解近期学习情况、研究学习瓶颈或者评价某种学习方法时，也可能具有不同的信息需求。如果为每一种信息需求分别设计固定的信息呈现方式，那么应用能够响应的需求范围仍然会受到预先开发的软件功能的限制。</p>
+<p>由此，我们在第八章中引入了认知投影（Context Projection）的设计思想，使应用可以根据实际业务目标，对已有认知进行选择、分析、组织及表达，形成适合当前业务需求的信息结果。</p>
+<p>认知投影使我们能够将业务认知的积累与信息呈现相对分离。应用可以在持续维护业务认知的同时，根据不断变化的信息需求生成相应的业务视图及分析结果，而不必为每一种新的观察需求重新组织底层认知。</p>
+<p>不过，认知投影本身也是一项需要投入资源的信息生产活动。因此，我们还需要根据业务目标及认知变化情况，判断什么时候值得开展相应的信息生产活动。</p>
+<p>通过前面四章的研究，应用已经能够持续积累对业务的认识，并根据业务需求组合和利用这些认识。但对于需要持续参与业务活动的应用而言，还有一个重要的问题需要解决：在这些业务活动中形成的有效处理方法，是否也能够像业务认知一样被持续积累和复用？</p>
+<p>例如，当家长与 AI 共同研究一种新的英语阅读训练方法时，应用可以记录学生的实际学习表现，形成相应的学习认知，并通过专项认知投影帮助家长评价这一方法的使用效果。如果经过后续实践，发现其中某些方法具有持续使用的价值，那么我们就可以进一步将其沉淀为指导后续学习活动的业务策略。</p>
+<p>这正是第九章所研究的内容。通过对业务策略的独立管理，应用能够在继承已有业务认识的同时，继承实际业务活动中已经形成的处理经验，并根据新的业务条件和实践反馈不断完善这些方法。</p>
+<p>在研究业务策略管理的过程中，我们还发现，具有独立复用价值的专业知识、决策经验及其他认识，同样具有相似的管理需求。因此，我们进一步抽象出认知资产（Cognitive Asset）的管理机制，为这些认识的独立保存、按需召回及持续演进提供更加通用的设计方法。</p>
+<figure class="fig"><img src="../../assets/img/4039a172-d63f-4063-bc02-dbf3b2e9afe9.svg" alt="图 从积累业务认知到持续改善业务活动" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图 从积累业务认知到持续改善业务活动</span></figcaption></figure>
+<p>回顾第二篇的整个研究过程，我们实际上逐步建立了以下几项相互关联的应用能力：</p>
+<ul>
+<li>从业务数据及实际业务活动中形成业务认知。</li>
+<li>持续管理业务认知，使已经形成的认识能够被后续业务活动继承。</li>
+<li>根据业务需要划分和组合认知，并从中发现新的认识。</li>
+<li>根据业务参与者的信息需求开展认知投影。</li>
+<li>从业务实践中提炼可复用的知识、经验及业务策略，并持续评价和完善这些资产。</li>
+</ul>
+<p>这些能力并不是彼此独立的软件功能，而是共同构成了 AI Native 应用持续积累和利用认知的基础。</p>
+<p>在这样的应用中，业务数据记录实际发生的业务活动，业务认知保存我们对业务形成的认识，业务策略则指导我们如何开展后续业务活动。认知组合、认知投影及认知资产管理等机制，使这些信息能够根据实际业务需求得到更加灵活的利用，并在新的业务实践中持续演进。</p>
+<p>这也使应用具备了一种不同于传统功能开发的演进方式。即使软件的部分基础业务能力没有发生变化，应用仍然可以通过对业务认识的不断深化，以及业务处理经验的持续积累，逐渐改善自身响应业务需求的能力。</p>
+<p>如果说第一篇主要研究了 AI Native 应用应该具有什么样的设计形态，那么第二篇所研究的，就是如何为这种应用形态建立能够持续积累和演进的认知基础。</p>
+<p>接下来，我们需要进一步将这些设计思想转化为可以实际建设的软件系统。如何组织应用基础能力，如何使 AI 获取和使用业务资产，如何提供适当的业务能力接口，以及如何建立支持 AI 参与业务活动的执行环境，将是第三篇《AI Native 应用架构》所要研究的主要内容。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-2-cognition/chapter-09/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第九章　可持续演进的业务策略</span>
+<span class="pager-kind">第二篇 · 第 9 章</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-3-architecture/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第三篇　AI Native 应用架构</span>
+<span class="pager-kind">第三篇</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

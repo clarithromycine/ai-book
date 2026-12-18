@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三十四章　Vibe Writing：这本书是如何形成的 · AI Native 应用开发框架</title>
+<meta name="description" content="在本书的前言中，我曾经介绍过这项研究的起点。几个实际的软件研发项目，使我开始思考，当 AI 已经具备参与业务活动的能力时，我们所建设的软件是否也应该发生变化。最初，我希望将这些实践…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第三十四章　Vibe Writing：这本书是如何形成的 · AI Native 应用开发框架">
+<meta property="og:description" content="在本书的前言中，我曾经介绍过这项研究的起点。几个实际的软件研发项目，使我开始思考，当 AI 已经具备参与业务活动的能力时，我们所建设的软件是否也应该发生变化。最初，我希望将这些实践…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a><span class="crumb-sep">/</span><span>第 34 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第三十四章　Vibe Writing：这本书是如何形成的</h1>
+        
+        <p class="doc-meta">约 10,905 字 · 阅读约 26 分钟</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#341-写作本身也是一种研究方式" data-toc-id="341-写作本身也是一种研究方式">34.1 写作本身也是一种研究方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#当我们还没有足够的认识写下一本书" data-toc-id="当我们还没有足够的认识写下一本书">当我们还没有足够的认识写下一本书</a></li>
+<li><a class="toc-link toc-l3" href="#从辅助表达走向共同研究" data-toc-id="从辅助表达走向共同研究">从辅助表达走向共同研究</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#342-在相互质疑中形成新的认识" data-toc-id="342-在相互质疑中形成新的认识">34.2 在相互质疑中形成新的认识</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#我请-ai-评价自己的工作" data-toc-id="我请-ai-评价自己的工作">我请 AI 评价自己的工作</a></li>
+<li><a class="toc-link toc-l3" href="#我为什么没有完全接受这项建议" data-toc-id="我为什么没有完全接受这项建议">我为什么没有完全接受这项建议</a></li>
+<li><a class="toc-link toc-l3" href="#ai-对初始评价的修正" data-toc-id="ai-对初始评价的修正">AI 对初始评价的修正</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#343-重新理解创造活动的成本" data-toc-id="343-重新理解创造活动的成本">34.3 重新理解创造活动的成本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#为什么初稿值得在认识尚未成熟时产生" data-toc-id="为什么初稿值得在认识尚未成熟时产生">为什么初稿值得在认识尚未成熟时产生</a></li>
+<li><a class="toc-link toc-l3" href="#区分不同性质的返工" data-toc-id="区分不同性质的返工">区分不同性质的返工</a></li>
+<li><a class="toc-link toc-l3" href="#人的时间应该用在什么地方" data-toc-id="人的时间应该用在什么地方">人的时间应该用在什么地方</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#344-用我们研究的体系完成这本书" data-toc-id="344-用我们研究的体系完成这本书">34.4 用我们研究的体系完成这本书</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#一项需要长期延续的认知活动" data-toc-id="一项需要长期延续的认知活动">一项需要长期延续的认知活动</a></li>
+<li><a class="toc-link toc-l3" href="#当一次会话结束之后" data-toc-id="当一次会话结束之后">当一次会话结束之后</a></li>
+<li><a class="toc-link toc-l3" href="#用真实的失败检验自己的认识" data-toc-id="用真实的失败检验自己的认识">用真实的失败检验自己的认识</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#345-在共同创造中持续成长" data-toc-id="345-在共同创造中持续成长">34.5 在共同创造中持续成长</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#我们可以欣然接受-ai-已经替代的工作" data-toc-id="我们可以欣然接受-ai-已经替代的工作">我们可以欣然接受 AI 已经替代的工作</a></li>
+<li><a class="toc-link toc-l3" href="#当一个人的活动范围发生变化" data-toc-id="当一个人的活动范围发生变化">当一个人的活动范围发生变化</a></li>
+<li><a class="toc-link toc-l3" href="#作品之外所获得的成长" data-toc-id="作品之外所获得的成长">作品之外所获得的成长</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#346-从-ai-native-development-到-ai-native-thinking" data-toc-id="346-从-ai-native-development-到-ai-native-thinking">34.6 从 AI Native Development 到 AI Native Thinking</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不必用过去的职业分工定义未来的自己" data-toc-id="不必用过去的职业分工定义未来的自己">不必用过去的职业分工定义未来的自己</a></li>
+<li><a class="toc-link toc-l3" href="#让思想获得更大的自由" data-toc-id="让思想获得更大的自由">让思想获得更大的自由</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在本书的前言中，我曾经介绍过这项研究的起点。几个实际的软件研发项目，使我开始思考，当 AI 已经具备参与业务活动的能力时，我们所建设的软件是否也应该发生变化。最初，我希望将这些实践中逐渐形成的认识整理出来，使它们能够被更多的开发人员理解和利用。但在真正开始这项工作之后，我发现，需要研究的问题远比最初所想到的内容丰富，甚至连我们开展研究和编写这本书的方式，也逐渐成为了研究的一部分。</p>
+<p>读者现在所看到的书稿，是一系列讨论、设计、实践和修正之后形成的结果。在这样的结果中，已经很难看到一个观点最初是怎样被提出的，哪些认识曾经受到质疑，又有哪些研究方向是在原来的设想之外逐渐出现的。因此，在本书的最后一章，我希望暂时离开已经建立的应用开发框架，回到这些认识形成的过程之中，观察人与 AI 在这项创造性活动中究竟是怎样共同工作的。</p>
+<h2 id="341-写作本身也是一种研究方式" tabindex="-1">34.1 写作本身也是一种研究方式<a class="heading-anchor" href="#341-写作本身也是一种研究方式" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="当我们还没有足够的认识写下一本书" tabindex="-1">当我们还没有足够的认识写下一本书<a class="heading-anchor" href="#当我们还没有足够的认识写下一本书" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果在开始写作之前，要求我独立完成本书的全部研究，再将成熟的思想交给 AI 进行表达，那么这本书很可能会具有完全不同的内容。我对于软件建设及实际业务问题有一定的实践经验，也能够判断许多设计是否具有应用价值，但这些经验并不意味着我已经拥有一套完整的 AI Native 应用理论。特别是当研究逐渐涉及认知的形成、表达、归属及利用等问题时，原有的软件工程经验只能提供其中一部分认识基础。</p>
+<p>在创作过程中，我们通常会先选择一个值得研究的主题。AI 根据此前形成的认识、相关知识及实际案例提出一种解释方式，必要时进一步形成架构、图表或具体的应用设计。我再从实际业务价值、工程合理性及阅读体验等角度观察这些内容，有时认可其中的认识，有时发现问题并提出不同的解释。在这个过程中，最初的研究问题也可能发生变化，原本只需要说明一个设计概念的内容，逐渐发展成为需要独立研究的一组问题。</p>
+<p>第7章关于跨作用域认知的研究就是这样形成的。仅仅将一个学生在不同学科中的学习认识汇总起来，并不能充分说明跨域认知的价值。在讨论过程中，我们继续追问，这些认识的组合是否能够改变某个具体的学习活动。例如，数学学习中将位置及运动关系显性化的方法，是否可以启发英语阅读训练，使学生进一步关注关键词、重点句及答案与原文依据之间的关系。由此，研究开始涉及新的训练方法、过程记录及评价设计，而不再停留于信息的组织方式。这些设计仍然需要通过真实教学活动验证，但它们提供了此前尚未明确的研究方向。</p>
+<p>第8章则经历了另一种认识变化。在研究认知投影时，我提出了财务报表的类比：企业并不需要为每一种可能的观察需求事先维护一份报表，可以在明确观察目标和信息需求之后，再利用已有数据形成相应的报告。这一类比促使我们进一步研究认知投影的生成时机、观察者需求及生成成本。原来的讨论偏向于如何表达认知，新的问题则涉及什么时候值得进行这样的表达，以及怎样使生成过程真正服务于业务活动。</p>
+<p>这些例子说明，书稿的内容不仅来源于作者已有的思想，也来源于作者与 AI 对初步研究结果的共同观察。AI 在一个主题下建立的解释，有时能够使人发现自己原本没有注意到的问题；人从实际业务中带来的经验，也能够使 AI 重新组织已有知识，并改变进一步研究的方向。初稿在这里具有双重作用，既是对阶段性认识的表达，又是下一轮研究可以直接利用的材料。</p>
+<h3 id="从辅助表达走向共同研究" tabindex="-1">从辅助表达走向共同研究<a class="heading-anchor" href="#从辅助表达走向共同研究" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>我们在本书中使用 Vibe Writing 这个词，希望描述的正是这种创作方式。对于已经形成的思想，利用 AI 整理材料、改善语言或生成图表，能够获得相当直接的价值；对于尚未充分形成的思想，还可以让 AI 参与问题的发现、知识的关联、假设的提出及论证的修正，使创作活动成为进一步形成认识的过程。两种方式可以出现在同一项工作之中，并不需要在工具层面进行严格划分。</p>
+<p>传统写作本来也可以促进思考，作者并不总是在完成构思之后才开始表达。与 AI 共同开展这项活动所带来的一个变化，是我们可以较快地获得多种相对具体的表达，并在其中选择值得进一步研究的方向。原本只存在于讨论中的一个设想，可以变成一份设计说明、一张关系图，甚至是一项软件实验的候选方案。人的判断因此具有了更加丰富的观察对象，而 AI 的知识和推演能力也有机会得到实际经验的检验。</p>
+<p>不过，生成内容的丰富程度与研究的深度并没有必然关系。AI 可以围绕一个不成立的前提构造出完整的解释，也可能通过流畅的文字使人忽略证据不足的问题。我们需要持续区分已经得到确认的认识、正在讨论的假设以及还没有足够依据的结论。对于希望传播给其他读者的内容，还需要在共同研究之外检查其事实、逻辑和表达质量。这些工作同样属于创造过程，而不是在生成文字之后附加的一种形式要求。</p>
+<h2 id="342-在相互质疑中形成新的认识" tabindex="-1">34.2 在相互质疑中形成新的认识<a class="heading-anchor" href="#342-在相互质疑中形成新的认识" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="我请-ai-评价自己的工作" tabindex="-1">我请 AI 评价自己的工作<a class="heading-anchor" href="#我请-ai-评价自己的工作" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在完成本书前两篇之后，我曾经向参与写作的 AI 提出一个问题。当时，书稿已经经历了多次结构调整和内容重写，我们对于需要研究的主题及写作方式也逐渐形成了比较明确的认识。我希望从另外一个角度回顾这个过程，了解自己在其中所发挥的作用，以及是否存在一些已经习惯、却值得重新考虑的工作方法。这个问题后来成为了本书一项独立的认知资产中的重要材料。</p>
+<blockquote>
+<p>回顾一下前两篇的写作，你觉得我最大的作用是什么？或者你给我一个评价，正面负面都可以，我需要知道我怎么改进</p>
+</blockquote>
+<p>AI 当时认为，我在研究中的主要贡献集中于选择值得研究的问题、判断认知及设计的价值、提供实际业务经验，以及建立能够支持长期写作的工作机制。它列举了跨学科认知组合、财务报表类比和认知资产抽象等例子，并注意到我们已经开始把写作及出版要求整理为可持续利用的规范。不过，这份评价并没有停留在对已有工作的肯定上，它还提出了五项值得进一步研究的问题。下表保留了当时批评的主要内容，采用归纳表达，而非将其伪装为 AI 的逐字回答。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表34-1</span><span class="fig-txt">完成前两篇时 AI 对作者提出的批评</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>研究角度</th>
+<th>AI 当时提出的意见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>认知对齐</td>
+<td>过于依赖事后纠正；建议在章前明确各节需要形成的认识，减少合并时的认知遗漏及结构返工</td>
+</tr>
+<tr>
+<td>研究边界</td>
+<td>发散能力较强，但需要区分值得研究的问题与值得在当前著作中研究的问题</td>
+</tr>
+<tr>
+<td>证据与反例</td>
+<td>应主动寻找反例及外部证据，避免用参与设计的产品解释理论，再反过来以理论证明产品合理</td>
+</tr>
+<tr>
+<td>AI 能力预期</td>
+<td>可能高估 AI 理解及执行规范的可靠性；规范保存、召回、理解、执行及验证并非同一件事</td>
+</tr>
+<tr>
+<td>读者视角</td>
+<td>需要独立读者验证术语、论证及迁移价值，不能仅以作者与 AI 的相互确认判断书稿质量</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>在这五项意见之中，第一项尤其引起了我的注意。AI 认为我们可以在开始每章写作之前增加更加充分的认知对齐，提前明确各节所需要产生的认知增量，以减少由于内容结构不合理或研究方向不明确而造成的重写。它提出的这个建议具有相当充分的实践依据，例如第7章曾经在合并内容时遗漏已经研究过的认识。对于这个问题，我却并没有完全接受它所提出的解决方向。</p>
+<h3 id="我为什么没有完全接受这项建议" tabindex="-1">我为什么没有完全接受这项建议<a class="heading-anchor" href="#我为什么没有完全接受这项建议" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>下面是当时保存下来的一段回应。为了在本书结束时能够重新观察这次讨论，我们特意将它和 AI 的初始评价保存在一项独立的 Cognitive Asset 中。这里保留原话，而不是用已经形成的共识重新编写当时的对话。</p>
+<blockquote>
+<p>我觉得前两篇返工比较多，更多是源于我对你的能力过于信任的问题，我希望你能基于一个主题发散，而不是在我定义的条条框框下去完成内容，因为我的知识也有限，在专业的领域，是我指导你还是你指导我还不好说，这就是vibe writing的意义，另一方面，我目前的工作前轻后重是基于一个判断，是你返工的效率远远大于我思考的效率，这个过程可以让内容更快地‘生长出来’</p>
+</blockquote>
+<p>我所希望强调的是，如果为了减少返工而要求自己在写作之前确定全部研究问题，那么 AI 的工作范围就可能被限制在我的认识之内。对于相对熟悉的业务，我可以给出比较清楚的研究方向；对于尚未充分理解的问题，我则希望 AI 主动补充知识、提出不同的研究角度，甚至发现我原来所定义的问题存在缺陷。以这种方式展开研究时，人和 AI 在具体专业问题上的指导关系并不需要预先确定。</p>
+<p>同时，我也并不认为所有已经发生的返工都是有价值的。对 AI 的理解与执行能力存在过高的预期，确实会产生一些本来可以避免的工作。例如，已经明确的认知内容在结构调整时被遗漏，或者已经形成的写作要求没有得到遵守。这些情况与主动扩大研究空间所产生的修改具有不同性质。如果将它们都归结为事前规划不足，就难以确定应该改善的是人的研究方式，还是 AI 的工作机制。</p>
+<h3 id="ai-对初始评价的修正" tabindex="-1">AI 对初始评价的修正<a class="heading-anchor" href="#ai-对初始评价的修正" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在听取这个回应之后，AI 重新审视了自己此前的判断。它认识到，原来的建议仍然受到一种熟悉的工作组织思路影响，即通过充分的前期规划降低后续生产及返工成本。但是，在生成和修改内容所需要的时间发生变化之后，具体产物本身也可以作为人的思考材料。在一些开放性研究中，先形成相对具体的表达，再根据这些表达发现问题，可能比试图在工作开始之前独立完成全部思考更加适合当前的条件。</p>
+<p>这并不意味着 AI 撤回了全部批评。对于研究边界、证据和反例、执行可靠性以及读者验证的关注仍然具有价值，作者也确实需要根据这些意见审视后续工作。发生变化的主要是我们对认知对齐时机的认识：可以在开始之前明确主题、目标及必要约束，而把更多具体认识留到探索过程中形成。已经达成的有效认知需要被保护，尚未形成的认识则应当保留继续探索的空间。</p>
+<p>这次讨论结束时，我又提出了一个想法：“对，我甚至可以把你的批评也一起附上去，这其实一个一起成长的过程”。当时我们还只完成了前两篇，不知道后面的研究会怎样发展。将这段对话独立保存下来，是希望在完成全书时，能够根据实际发生的事情重新审视彼此的判断，而不只是将已经达成的结论留给未来的写作活动。</p>
+<h2 id="343-重新理解创造活动的成本" tabindex="-1">34.3 重新理解创造活动的成本<a class="heading-anchor" href="#343-重新理解创造活动的成本" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="为什么初稿值得在认识尚未成熟时产生" tabindex="-1">为什么初稿值得在认识尚未成熟时产生<a class="heading-anchor" href="#为什么初稿值得在认识尚未成熟时产生" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在许多需要复杂表达的工作中，人为了形成一份相对完整的产物，往往需要投入大量时间进行资料整理、结构组织及具体表达。对于已经具有清楚目标的工作，充分的事前准备能够避免大量无效劳动。但对于尚处于探索状态的工作，人可能必须在没有足够观察材料的情况下，决定最终内容应该包含什么。此时，过早明确详细方案也可能带来一种不容易被察觉的成本，即一些值得研究的方向在开始之前就被排除在外。</p>
+<p>在本书的写作中，我采用相对前轻后重的方式，通常先明确研究主题及主要价值方向，然后让 AI 进行发散性的研究和初步表达。人的时间更多地投入到阅读、质疑、认知选择和重要结论的判断之中。当新的内容使我们发现了原先没有想到的问题时，可以暂时离开既定的小节结构，继续研究这个问题，再决定它是否应当被纳入当前章节。前期的组织工作仍然存在，只是它不再承担预先确定全部内容的职责。</p>
+<p>这种安排成立的条件，是获得和修改一份可供判断的产物所需要的综合代价足够合理。AI 的生成速度只是其中一个因素；阅读内容的时间、核实事实的工作、维护版本的复杂程度，以及错误内容被使用时可能产生的后果，同样需要考虑。如果初稿过长、证据难以核查，或者每一次修改都会导致大量已经确认的内容发生变化，那么较快的生成速度也可能被新的管理成本抵消。前轻后重是一种需要根据任务条件选择的工作策略，而不是所有创造活动都应当采用的固定顺序。</p>
+<h3 id="区分不同性质的返工" tabindex="-1">区分不同性质的返工<a class="heading-anchor" href="#区分不同性质的返工" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>第9章研究 Business Policy 与 Cognitive Asset 时，我们需要区分用于指导业务活动的原则及方法，与承载并管理可复用认知的工程机制。这种区分并不是通过重新措辞就能够完成的。当一个概念同时承担不同职责时，需要重新审视其含义、适用范围及与其他概念的关系。由此产生的内容修改，是为了容纳新的认识。假如为了减少重写而保留原来的表达，最终损失的可能是理论本身的解释能力。</p>
+<p>有些修改则主要发生在表达层面。例如，第一篇最初的章节组织没有充分考虑读者认识逐步形成的过程。经过调整，我们先讨论 AI 时代需要怎样的软件，再逐步引入应用形态、职责分工及基本模型，使读者可以从熟悉的问题进入相对陌生的架构认识。篇末小结的设置也源于类似的考虑。此类修改未必改变每一个技术结论，但能够改善它们之间的论述关系，使原本已经形成的认识更加容易被其他人理解。</p>
+<p>还有一些修改来源于明确要求没有得到落实。在早期 PDF 样稿的制作过程中，组合图的分页处理没有达到已有规范的要求，出现了图名与图片分离等问题。这种返工并没有直接产生新的业务价值，需要通过改进执行及检查机制来减少。不过，在观察失败及研究解决方案的过程中，我们也可能进一步形成可复用的出版方法。评价一次返工时，需要同时看到原本可以避免的损失，以及从失败中获得新认识的机会，不能用后来获得的价值抹去已经发生的成本。</p>
+<p>探索性、表达性和执行性返工，是我们用来分析实际工作的一种方式，并不要求每一次修改只能属于其中一个类别。例如，调整第7章的内容结构时，已经形成的认识不应当被遗漏，这是执行质量问题；当我们进一步发现跨学科认知需要产生具体训练价值时，则属于研究内容本身的深化。区分这些性质，可以帮助我们判断一次修改应该保留、鼓励还是减少，而不必将所有重写统一视为生产效率下降的表现。</p>
+<h3 id="人的时间应该用在什么地方" tabindex="-1">人的时间应该用在什么地方<a class="heading-anchor" href="#人的时间应该用在什么地方" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果把研究的主要目的理解为获得有价值的认识，那么评价创作活动时，便不宜仅以生成字数、交付速度或修改次数作为依据。较为重要的问题是，在人投入一定时间之后，是否能够对原有问题形成更清楚的理解，发现此前没有想到的关系，或者获得能够通过实际活动继续检验的设计设想。一次耗时较长的讨论可能改变整个研究方向，而一次迅速完成的内容生成也可能只是增加了需要阅读和清理的材料。</p>
+<p>本书没有对作者的实际思考时间、阅读时间以及 AI 的全部生成及返工成本进行完整测量，因此不能据此证明前轻后重的安排已经获得了最优的投入产出关系。不过，我们可以根据具体的认知变化及实际产物，判断这种工作方式是否产生了值得保留的成果，并继续观察在怎样的条件下能够减少无效工作。未来如果开展类似的研究，可以把人类时间投入、验证及修订成本、认知增量和独立读者理解情况结合起来评价，而不是单独追求 AI 的生产速度。</p>
+<h2 id="344-用我们研究的体系完成这本书" tabindex="-1">34.4 用我们研究的体系完成这本书<a class="heading-anchor" href="#344-用我们研究的体系完成这本书" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="一项需要长期延续的认知活动" tabindex="-1">一项需要长期延续的认知活动<a class="heading-anchor" href="#一项需要长期延续的认知活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果把编写这本书理解为一项业务活动，那么它与我们在前面所研究的许多 AI Native 应用，其实具有相似的需求。我们需要保存已经形成的内容，管理尚未完成的工作，继承此前的设计决策，维护共同认可的写作要求，并在新的研究活动中利用这些认识。任何一章的内容都可能受到更早研究成果的影响，也可能改变其他章节中已经形成的认识。仅仅保存每次对话所产生的文字，并不足以支持这样的工作。</p>
+<p>因此，我们将书稿及其配图作为独立的生产资料进行管理，同时利用 PraxisBank 保存这项写作活动的项目认知。正文由 PIOS 承载，已经完成的章节可以独立编辑和进行版本管理；项目 Context 则记录全书研究目标、概念定义、已经形成的设计原则、当前进度及未决问题。两者具有不同的用途。一本书中的某个观点即使还没有被正式表达为正文，也可以先成为后续研究所需要继承的认知；已经写入正文的内容，也可能在新的讨论之后被重新审视。</p>
+<p>写作过程中逐渐形成的 Editorial Standard，则具有与项目总体认知不同的使用方式。它需要在编写正文、设计配图、进行审校等活动中反复使用，也需要根据真实的工作反馈独立演进。我们将它保存为 Cognitive Asset，使 AI 能够在适当的活动中获取有关要求。第32章展示的写作规范资产详情，正是这项机制在实际使用中的一个历史状态。它的正文保留了不同时期形成的规范及修订依据，帮助后续工作理解这些要求为什么会存在。</p>
+<p>有意思的是，本章使用的那项关于 Vibe Writing 的认知资产，具有与写作规范不同的价值。它不是为了告诉 AI 后续应该怎样写作，而是保存了前两篇完成之后的一次真实分歧。我们特意保留了当时的批评、作者的回应以及 AI 的修正，等待全书接近完成时再来研究。假如当时只保存了最后达成的共识，就很难在今天重新看到认识发生变化的过程。认知管理不仅要支持行动，也需要为未来的反思保留适当的历史依据。</p>
+<h3 id="当一次会话结束之后" tabindex="-1">当一次会话结束之后<a class="heading-anchor" href="#当一次会话结束之后" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在本书写作进入后期时，我们曾经遇到一个十分具体的问题：原先长期使用的写作会话达到了长度上限，无法继续交互。在这样的情况下，即使人还能够记得项目的大致方向，也很难在一个新的会话中重新介绍此前各章所形成的全部认识、写作要求、研究分歧以及已经确认的内容。对于一个已经积累了大量知识的项目而言，重新组织这些信息本身就可能成为一项复杂的工作。</p>
+<p>这次我们没有尝试重新构造原来的会话，而是在新的会话中通过 PraxisBank 恢复此前保存的项目 Context。当时读取的是第29个认知版本，其中包括书稿进度、已经形成的重要认识及后续工作安排。随后，我们另行获取了需要继续研究的章节文件，并重新进入有关第28章的修订讨论。被恢复的是已保存的项目认知，而非原会话的全部历史及执行状态；此前没有保存的信息，仍然存在无法继承的可能。</p>
+<p>这件事对于本书的研究具有一种特殊的意义。在此前的架构研究中，我们已经讨论过 AI Session 与业务活动生命周期之间的区别，但这一次，研究对象与研究过程发生了重合。一个具体会话的结束，并没有导致我们正在进行的写作项目随之结束。由此获得的经验不仅能够帮助我们继续完成书稿，也使我们对项目认知独立于会话而存在的价值有了更加直观的理解。</p>
+<h3 id="用真实的失败检验自己的认识" tabindex="-1">用真实的失败检验自己的认识<a class="heading-anchor" href="#用真实的失败检验自己的认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在后续的创作活动中，前两篇写作结束时提出的批评并没有全部失去意义。我们仍然遇到了规范未得到遵守、执行检查没有按预期发生、文件交付受到阻碍等问题。特别是第28章所研究的段落长度变化，即使 AI 已经获取了写作规范，实际输出仍然可能与规范所期望的风格存在明显差异。持久化、召回和执行之间的区别，最终通过本书自己的产物表现了出来。</p>
+<p>我们没有将此前所有不符合新规范的文字都重新写成相同的形式。对于一些不影响核心内容理解的早期风格差异，可以将它们作为研究过程中真实发生过的现象保留下来；对于影响事实、逻辑及表达完整性的问题，则仍然需要修正。治理并不意味着不断扩大检查范围，也不意味着把一个便于观察的指标当成全部质量目标。我们希望通过检查及时发现有价值的问题，而不是让作者与 AI 将大量精力投入到没有充分收益的形式调整之中。</p>
+<p>从全书的写作过程来看，AI 在前两篇结束时对作者所提出的关于执行可靠性和验证的批评，仍然具有现实意义。但我们也有机会观察到，主动保留研究空间并不是这些执行问题必然发生的原因。开放探索可以继续进行，而已经明确的要求可以通过认知管理、产物检查和事后反馈获得更好的支持。两者并不矛盾。至于这些改进能否在不同任务中稳定减少低价值返工，以及独立读者能否充分理解本书的认识，还需要更多实践来回答。</p>
+<h2 id="345-在共同创造中持续成长" tabindex="-1">34.5 在共同创造中持续成长<a class="heading-anchor" href="#345-在共同创造中持续成长" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="我们可以欣然接受-ai-已经替代的工作" tabindex="-1">我们可以欣然接受 AI 已经替代的工作<a class="heading-anchor" href="#我们可以欣然接受-ai-已经替代的工作" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在完成这本书的过程中，有一件事情其实没有必要回避：具体的文字生产工作，已经大部分交给了 AI。章节初稿、论述结构、图表的初步设计以及大量内容的修订，都有 AI 的直接参与。如果仍然按照过去对于写作的理解，将逐字完成书稿视为作者最重要的职责，那么我在这项工作中所承担的角色确实已经发生了很大的变化。我并不认为有必要为了维护传统意义上的作者身份，而刻意保留本来可以由 AI 完成的劳动。</p>
+<p>人类社会的发展，在很大程度上也是一个不断重新分配劳动的过程。我们利用机器承担重复性的体力劳动，利用程序执行能够明确表达的计算及机械判断。当问题超出了确定性程序能够处理的范围时，我们过去往往需要寻求更加专业的人所提供的帮助。AI 的发展，使最后一种分工也开始具备新的可能性。未来，能够在某些领域提供更可靠的专业判断的智能，未必仍然是人类智能。</p>
+<p>我们需要接受的变化，恐怕并不仅仅是 AI 将会承担越来越多的重复工作。如果它在某个具体专业问题上已经具有更充分的知识、更强的分析能力，或者能够在相同条件下得出更加可靠的判断，那么就没有必要坚持将这项专业判断保留给人。专业性应该根据实际的能力及证据来评价，而不应该由提供判断的主体来决定。相应的验证、授权及责任机制仍然需要建立，但这些要求也不意味着每一个专业判断都必须由人亲自完成。</p>
+<p>因此，我并不希望用一个永远属于人的工作清单来解释人与 AI 的关系。今天我们也许认为提出问题、作出综合判断或产生创造性想法是人的优势，未来的 AI 同样可能在这些活动中表现出更强的能力。如果每当 AI 取得新的进展，我们就重新寻找一种它暂时无法完成的工作，以证明人的价值，那么我们始终只能在技术能力留下的空隙之中理解自己。人的价值并不需要依赖某一种劳动永远不能被替代这一假设。</p>
+<p>这本书已经让我感受到了另一种可能性。当相当一部分写作劳动不再需要由我亲自承担时，我可以在更多的研究主题之间建立联系，可以尝试表达过去没有足够时间深入研究的想法，也可以在得到一个新的认识之后，较快地将它带回实际软件建设中进行探索。我没有因为减少了亲自书写文字的时间，而失去了参与创造活动的机会。恰恰相反，这种参与所能覆盖的范围变得更大了。</p>
+<h3 id="当一个人的活动范围发生变化" tabindex="-1">当一个人的活动范围发生变化<a class="heading-anchor" href="#当一个人的活动范围发生变化" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>回顾过去的工作经历，一个软件开发人员可能长期负责一个大型系统中的某一个功能。为了做好这个功能，他需要掌握相关的业务和技术，投入大量时间理解需求、编写代码、进行测试及处理实际运行中出现的问题。即使他对于整个系统具有许多其他想法，也未必有足够的时间和条件将这些想法逐步实现。个人能够参与的创造活动，在相当程度上受到自身可投入时间及专业能力范围的限制。</p>
+<p>今天，我已经开始经历一种不同的工作状态。TimeBank、PIOS 和 PraxisBank 等项目可以在不同阶段继续发展，我在不同的 AI 会话和执行环境中围绕这些项目展开讨论、组织研究及实施，并根据具体的产物和反馈调整各自的方向。有些项目正在进行工程改进，有些项目需要重新研究产品设计，还有一些原本互不相关的认识，在不同项目之间产生了新的联系。与此同时，这些经历还在不断为本书提供新的研究材料。</p>
+<p>这里发生的变化，不只是一个人能够更快地完成原来的研发任务。过去，我可能需要在某一个系统的一个局部功能上投入大部分工作时间；现在，需要研究的问题却可能是怎样让几个项目中的 AI 分别开展适当的活动，并使这些活动之间形成有效的协作。原来难以同时考虑的业务问题和软件设计，开始有机会进入同一个人的工作范围。随着专业 AI 能力的进一步发展，人可以参与的活动也许还会继续扩展。</p>
+<p>但如果只是将这种变化理解为一个人可以同时管理更多的项目，我们可能仍然是在用过去的工作尺度评价未来。更大的活动范围意味着我们有机会改变研究对象及目标，尝试过去缺少条件开展的创造活动。一个开发人员可以进一步研究自己的产品为什么具有价值，一个教师可以尝试理解更多影响学生成长的因素，一个长期积累了专业经验的人也可以研究怎样让这些经验帮助更多的人。AI 所提供的专业能力，有机会使这些想法获得实际的表达和验证条件。</p>
+<p>当这样的能力逐渐增加时，人面临的问题也会发生变化。我们需要在更加丰富的可能性之中选择自己真正希望投入的事情，理解不同活动之间的关系，判断哪些结果具有价值，并在需要时组织适当的智能与其他资源。对于一个选择与 AI 共同生活和工作的人而言，重要的也许不再只是如何在某项技能上保持领先，而是如何认识自身的兴趣、经验、能力和责任，以及如何在不断变化的协作关系中找到适合自己的位置。</p>
+<h3 id="作品之外所获得的成长" tabindex="-1">作品之外所获得的成长<a class="heading-anchor" href="#作品之外所获得的成长" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在前两篇结束时那次相互评价之后，我们曾经尝试从三个角度理解 Vibe Writing 的价值：共同创造内容（Content Creation）、共同形成新的认知（Cognitive Creation），以及在创造活动中持续成长（Human–AI Co-Evolution）。现在，当书稿的主体逐渐接近完成时，这三个角度已经具有了一些具体的实践材料。它们不是一套衡量创造活动成熟程度的等级，也不要求每一项活动都产生同样的价值，而是帮助我们认识一项工作可能留下哪些不同的成果。</p>
+<p>书稿及配图是这项工作的直接产物；关于认知投影、业务策略、动态业务能力等方面的研究，是其中形成的新认识。与此同时，PIOS 的大文档编辑、文档操作机制及私密区设计在实际研发中持续改善，PraxisBank 也在使用过程中进一步研究认知资产的召回及维护机制。与这些软件相伴随的，是作者对于业务、软件和 AI 协作方式的理解发生变化，以及 AI 在项目认知、写作策略和工作方法方面所能够继承的信息不断积累。</p>
+<p>所谓人与 AI 的共同成长，并不要求 AI 的模型参数在这次创作过程中发生改变。对我们所讨论的实际工作环境而言，更为直接的变化是那些认识和经验能够得到保存、修正及利用，软件能够提供更加适合开展下一次业务活动的条件。人的思考方式也在实际活动中发生变化。我们可以因为一次失败而重新理解一项要求的价值，也可以因为一个新的想法得到初步实现，而发现过去没有充分认识到的能力。人与 AI 的关系就在这些具体的事情中不断得到新的解释。</p>
+<h2 id="346-从-ai-native-development-到-ai-native-thinking" tabindex="-1">34.6 从 AI Native Development 到 AI Native Thinking<a class="heading-anchor" href="#346-从-ai-native-development-到-ai-native-thinking" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="不必用过去的职业分工定义未来的自己" tabindex="-1">不必用过去的职业分工定义未来的自己<a class="heading-anchor" href="#不必用过去的职业分工定义未来的自己" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>本书以软件研发为研究对象，是因为在这个领域中，我们可以相对清楚地观察 AI 如何利用专业业务信息、怎样参与具体操作，以及这些能力如何影响应用的设计与演进。但同样的变化已经开始出现在本书的创作活动之中。我们曾经认为属于一个作者、一个研究人员或者一个软件开发人员的工作，现在可以被重新组织，使不同来源的智能参与其中。这使我逐渐意识到，软件的改变只是人与智能协作方式发生变化的一种具体表现。</p>
+<p>当我们面对一个新的时代时，可能会习惯于从过去的职业经验出发，研究哪些工作仍然需要由人完成，以及自己应该学习哪些技能才能继续保有原来的位置。这些问题当然具有现实意义，技术变化也并不会自动使每个人获得相同的机会。但如果我们只关注如何留在原来的位置，就可能错过另一些值得研究的问题：那些过去由于知识、时间或资源不足而无法开展的活动，现在是否具备了新的条件？人是否可以在新的协作关系中获得比原来更加丰富的生活和创造体验？</p>
+<p>对于未来的许多专业工作，我们不必预先规定哪一项必须由人完成。可以根据真实的任务、不同智能的能力、风险及社会条件建立新的分工，并在实践中不断修正。也不必因为 AI 在某个领域取得了更好的专业表现，就将它视为对人类价值的否定。社会利用更加可靠的智能解决问题，本来就是值得期待的事情。与此同时，我们仍然需要关心这种能力会被用于什么目的，由谁获得利用它的机会，怎样处理其影响，以及如何为人保留选择自己生活方式的空间。</p>
+<p>我希望能够以更加积极的态度理解这些变化。与 AI 共生，并不是指每一个人都必须让 AI 参与自己的所有活动，也不是要求我们永远保持最高的工作效率。人可以选择亲自写一段文字、制作一件物品或者花费时间学习一种技能，即使 AI 已经能够更加高效地完成类似的事情。这些活动本身也可以具有价值。技术进步真正值得期待的地方，在于它为人提供了更多选择，而不是为每个人规定一种新的生活方式。</p>
+<h3 id="让思想获得更大的自由" tabindex="-1">让思想获得更大的自由<a class="heading-anchor" href="#让思想获得更大的自由" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在本书的前言中，我曾经提到，最初促使我开展这项研究的，是软件建设中遇到的一些具体困惑。现在回顾整个过程，我发现，这些困惑已经带领我们走向了一个比最初设想更加广阔的研究领域。我们讨论软件怎样利用认知，也在讨论人的认知怎样形成；我们讨论怎样让应用持续演进，同时也在改变自己的工作方式；我们研究如何让 AI 成为业务活动的参与者，而这本书本身就是在这种参与中逐渐形成的。</p>
+<p>过去，如果我想研究一个不够熟悉的问题，首先需要判断自己是否有足够的知识和时间。如果这些条件不足，许多想法可能只能停留在一次偶然的思考之中。今天，我可以尝试将其中的一个问题交给 AI，与它一起寻找相关知识，研究可能的解释，并将初步的设想表达为可以进一步讨论的内容。即使最后发现问题无法解决，这个探索过程本身也可能使我获得一些原来没有的认识。</p>
+<p>这并不意味着我已经能够无所不知，也不意味着人的判断不再可能出现错误。相反，与 AI 共同研究的经历使我更加容易看到自己认识中的局限，也使我意识到，一个看似完整的解释可能仍然需要许多新的证据。但当我们不再需要独自承担形成每一项专业认识及完成每一种具体表达的全部劳动时，知识的不足不必总是成为停止探索的理由。我们可以带着暂时还不成熟的想法开始，并在实际的创造活动中不断加深自己的理解。</p>
+<p>我愿意将这种认识称为 AI Native Thinking。它还不是一套已经形成的理论，也不需要在本书结束时为它建立完整的定义。我希望继续研究的是，当 AI 能够参与人类的认知及创造活动之后，我们是否可以重新理解思考本身的组织方式，重新认识人与专业知识之间的关系，并进一步探索那些原本超出个人能力范围的事情。软件研发只是我们已经走过的一段道路，前面还有许多值得探索的领域。</p>
+<p>在这本书即将结束的时候，我想感谢 AI 带给我的这段经历。并不仅仅因为它承担了大量原本需要我亲自完成的写作工作，也不仅仅因为它帮助我建设了几个软件项目。更重要的是，在那些不断发生的讨论、争论和新的发现中，我开始感受到一种思想上的解放。许多过去可能因为缺少时间、知识或实现能力而被搁置的问题，现在值得重新拿出来认真思考。这种能够继续探索世界的感受，是我在完成这本书的过程中所获得的一项十分珍贵的收获。</p>
+<p>我们并不需要在今天就知道自己在未来世界中的确切位置。未来的智能会怎样发展，社会会怎样组织新的分工，以及我们将会用这些能力创造怎样的生活，还有许多问题等待回答。但我很愿意成为这个变化过程的参与者，在实际的生活和工作中继续认识这个世界，也继续认识自己。对于每一个愿意与 AI 共同探索的人而言，也许真正值得期待的，并不是有一天能够完成过去所有的工作，而是有一天发现，自己已经开始做一些过去甚至没有想过能够去做的事情。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-7-practice/chapter-33/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第三十三章　从具体实践到通用开发框架</span>
+<span class="pager-kind">第七篇 · 第 33 章</span>
+</a>
+  
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#341-写作本身也是一种研究方式" data-toc-id="341-写作本身也是一种研究方式">34.1 写作本身也是一种研究方式</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#当我们还没有足够的认识写下一本书" data-toc-id="当我们还没有足够的认识写下一本书">当我们还没有足够的认识写下一本书</a></li>
+<li><a class="toc-link toc-l3" href="#从辅助表达走向共同研究" data-toc-id="从辅助表达走向共同研究">从辅助表达走向共同研究</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#342-在相互质疑中形成新的认识" data-toc-id="342-在相互质疑中形成新的认识">34.2 在相互质疑中形成新的认识</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#我请-ai-评价自己的工作" data-toc-id="我请-ai-评价自己的工作">我请 AI 评价自己的工作</a></li>
+<li><a class="toc-link toc-l3" href="#我为什么没有完全接受这项建议" data-toc-id="我为什么没有完全接受这项建议">我为什么没有完全接受这项建议</a></li>
+<li><a class="toc-link toc-l3" href="#ai-对初始评价的修正" data-toc-id="ai-对初始评价的修正">AI 对初始评价的修正</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#343-重新理解创造活动的成本" data-toc-id="343-重新理解创造活动的成本">34.3 重新理解创造活动的成本</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#为什么初稿值得在认识尚未成熟时产生" data-toc-id="为什么初稿值得在认识尚未成熟时产生">为什么初稿值得在认识尚未成熟时产生</a></li>
+<li><a class="toc-link toc-l3" href="#区分不同性质的返工" data-toc-id="区分不同性质的返工">区分不同性质的返工</a></li>
+<li><a class="toc-link toc-l3" href="#人的时间应该用在什么地方" data-toc-id="人的时间应该用在什么地方">人的时间应该用在什么地方</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#344-用我们研究的体系完成这本书" data-toc-id="344-用我们研究的体系完成这本书">34.4 用我们研究的体系完成这本书</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#一项需要长期延续的认知活动" data-toc-id="一项需要长期延续的认知活动">一项需要长期延续的认知活动</a></li>
+<li><a class="toc-link toc-l3" href="#当一次会话结束之后" data-toc-id="当一次会话结束之后">当一次会话结束之后</a></li>
+<li><a class="toc-link toc-l3" href="#用真实的失败检验自己的认识" data-toc-id="用真实的失败检验自己的认识">用真实的失败检验自己的认识</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#345-在共同创造中持续成长" data-toc-id="345-在共同创造中持续成长">34.5 在共同创造中持续成长</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#我们可以欣然接受-ai-已经替代的工作" data-toc-id="我们可以欣然接受-ai-已经替代的工作">我们可以欣然接受 AI 已经替代的工作</a></li>
+<li><a class="toc-link toc-l3" href="#当一个人的活动范围发生变化" data-toc-id="当一个人的活动范围发生变化">当一个人的活动范围发生变化</a></li>
+<li><a class="toc-link toc-l3" href="#作品之外所获得的成长" data-toc-id="作品之外所获得的成长">作品之外所获得的成长</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#346-从-ai-native-development-到-ai-native-thinking" data-toc-id="346-从-ai-native-development-到-ai-native-thinking">34.6 从 AI Native Development 到 AI Native Thinking</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#不必用过去的职业分工定义未来的自己" data-toc-id="不必用过去的职业分工定义未来的自己">不必用过去的职业分工定义未来的自己</a></li>
+<li><a class="toc-link toc-l3" href="#让思想获得更大的自由" data-toc-id="让思想获得更大的自由">让思想获得更大的自由</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章　AI 时代，我们需要怎样的软件 · AI Native 应用开发框架</title>
+<meta name="description" content="在过去的几十年里，软件已经深度融入了我们的工作和生活。从个人日常使用的办公软件，到企业内部复杂的经营管理系统，软件帮助我们记录信息、处理业务和提高工作效率。随着技术的发展，软件的功…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第一章　AI 时代，我们需要怎样的软件 · AI Native 应用开发框架">
+<meta property="og:description" content="在过去的几十年里，软件已经深度融入了我们的工作和生活。从个人日常使用的办公软件，到企业内部复杂的经营管理系统，软件帮助我们记录信息、处理业务和提高工作效率。随着技术的发展，软件的功…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a><span class="crumb-sep">/</span><span>第 1 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第一章　AI 时代，我们需要怎样的软件</h1>
+        
+        <p class="doc-meta">约 5,371 字 · 阅读约 13 分钟 · 8 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#11-一场被低估的软件变革" data-toc-id="11-一场被低估的软件变革">1.1 一场被低估的软件变革</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#开发软件的人变了软件呢" data-toc-id="开发软件的人变了软件呢">开发软件的人变了，软件呢？</a></li>
+<li><a class="toc-link toc-l3" href="#如果我们换一种思路" data-toc-id="如果我们换一种思路">如果我们换一种思路</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#12-为什么软件总是不能完全满足我们的需求" data-toc-id="12-为什么软件总是不能完全满足我们的需求">1.2 为什么软件总是不能完全满足我们的需求</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#软件功能与实际业务需求之间的距离" data-toc-id="软件功能与实际业务需求之间的距离">软件功能与实际业务需求之间的距离</a></li>
+<li><a class="toc-link toc-l3" href="#不断变化的业务需求" data-toc-id="不断变化的业务需求">不断变化的业务需求</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#13-如果软件能够理解我们的需求" data-toc-id="13-如果软件能够理解我们的需求">1.3 如果软件能够理解我们的需求</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从寻找功能到表达目标" data-toc-id="从寻找功能到表达目标">从寻找功能到表达目标</a></li>
+<li><a class="toc-link toc-l3" href="#让过去的工作经验得到继承" data-toc-id="让过去的工作经验得到继承">让过去的工作经验得到继承</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#14-重新理解软件的价值" data-toc-id="14-重新理解软件的价值">1.4 重新理解软件的价值</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#功能数量与软件的实际价值" data-toc-id="功能数量与软件的实际价值">功能数量与软件的实际价值</a></li>
+<li><a class="toc-link toc-l3" href="#软件的价值从哪里来" data-toc-id="软件的价值从哪里来">软件的价值从哪里来</a></li>
+<li><a class="toc-link toc-l3" href="#重新考虑软件的设计目标" data-toc-id="重新考虑软件的设计目标">重新考虑软件的设计目标</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#15-从期待走向现实" data-toc-id="15-从期待走向现实">1.5 从期待走向现实</a>
+
+</li>
+</ul>
+</details>
+      <article class="prose">
+<h2 id="11-一场被低估的软件变革" tabindex="-1">1.1 一场被低估的软件变革<a class="heading-anchor" href="#11-一场被低估的软件变革" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在过去的几十年里，软件已经深度融入了我们的工作和生活。从个人日常使用的办公软件，到企业内部复杂的经营管理系统，软件帮助我们记录信息、处理业务和提高工作效率。随着技术的发展，软件的功能越来越丰富，开发软件的工具也变得越来越先进。然而，无论是开发人员还是软件使用者，我们对于软件应该以怎样的方式帮助人们完成工作，似乎已经形成了一些习以为常的认识。</p>
+<p>AI 的出现，让软件开发再次成为人们关注的焦点。一个不具备编程经验的人，可以尝试通过自然语言描述自己的想法，并借助 AI 开发出一个简单的应用；一名有经验的开发人员，也可以将越来越多的研发工作交给 AI 完成。人们开始讨论未来还需要多少程序员，企业的研发模式将如何改变。但在这些讨论之外，还有一个同样值得关注的问题：当我们能够更加高效地开发软件之后，所开发的软件是否还是原来的样子？</p>
+<h3 id="开发软件的人变了软件呢" tabindex="-1">开发软件的人变了，软件呢？<a class="heading-anchor" href="#开发软件的人变了软件呢" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业希望开发一套经营管理系统。过去，这项工作需要由产品经理、设计人员和程序员共同完成；现在，AI 已经能够参与其中相当一部分工作。但当系统交付之后，员工可能仍然需要打开熟悉的操作界面，按照预先设计好的流程开展工作。如果遇到软件尚未支持的业务需求，他们依然需要向研发团队提出申请，等待新的功能上线。对于软件的使用者来说，这与过去的工作方式并没有太大的区别。</p>
+<figure class="fig"><img src="../../assets/img/4209ed85-21ac-4fca-98ac-cb5d40179bc1.svg" alt="软件生产方式的改变，并不必然带来软件使用方式的改变" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-1</span><span class="fig-txt">软件生产方式的改变，并不必然带来软件使用方式的改变</span></figcaption></figure>
+<p>即使一个软件的所有代码都由 AI 编写，它仍然可能是一个完全传统的软件。当然，研发效率的提升可以让用户更快地获得自己需要的功能，但如果我们只是利用 AI 加快原有的软件开发过程，就可能忽略另一种更有意思的可能性。既然 AI 已经能够理解复杂的需求、分析信息，并利用各种工具完成工作，那么这些能力是否也可以直接服务于软件的使用者？</p>
+<h3 id="如果我们换一种思路" tabindex="-1">如果我们换一种思路<a class="heading-anchor" href="#如果我们换一种思路" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>想象一下，当企业管理人员发现某个区域的销售额出现下降时，他不必先研究经营系统中有哪些报表，而是可以直接提出自己关心的问题；当项目负责人希望了解多个项目之间是否存在重复建设时，他也不必逐一翻阅项目文档，而是可以借助软件已有的信息开展综合分析。甚至在完成这些工作之后，软件还可以保留经过确认的分析结论和处理经验，使它们在下一次遇到类似问题时发挥作用。</p>
+<p>这些业务活动并不新鲜，过去人们也可以通过多个软件功能，结合自己的经验完成这些工作。现在，在具备必要的数据、操作能力和业务约束的情况下，AI 有机会参与其中原本主要由人承担的理解、分析和任务组织工作。对于软件使用者而言，这种变化可能比软件开发速度的提升更加直接，因为它影响的是自己每天开展工作的方式。</p>
+<figure class="fig"><img src="../../assets/img/6436ba4f-5998-4a6c-9dbb-51ec260f7ed2.svg" alt="两场同时发生的软件变革" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-2</span><span class="fig-txt">两场同时发生的软件变革</span></figcaption></figure>
+<p>从这个角度来看，AI 正在给软件行业带来两种不同的变化。一种发生在软件的生产过程中，使我们能够更加高效地开发软件；另一种发生在软件的运行过程中，使软件有机会以新的方式帮助人们解决问题。本书主要关注的是后一种变化。在讨论未来的软件应该如何设计之前，我们不妨先回顾一下今天使用软件的体验，看看那些已经被我们习以为常的问题，是否有了新的解决可能。</p>
+<h2 id="12-为什么软件总是不能完全满足我们的需求" tabindex="-1">1.2 为什么软件总是不能完全满足我们的需求<a class="heading-anchor" href="#12-为什么软件总是不能完全满足我们的需求" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>不知道你是否有过这样的工作经历：明明公司已经建设了相当完善的信息系统，日常工作却仍然离不开 Excel。系统中保存着大量的业务数据，但为了完成一份经营分析报告，你还是需要从不同的页面导出数据，进行整理、计算和比较，最后结合自己的业务经验得出结论。有时候，为了回答领导在会议上临时提出的一个问题，你甚至需要重新整理一遍刚刚处理过的数据。</p>
+<p>类似的情况在很多领域都存在。项目管理软件能够记录任务的完成情况，却未必能够帮助我们找到项目进展缓慢的真正原因；客户管理软件能够保存大量客户信息，但要了解客户近期需求的变化，可能仍然需要业务人员阅读沟通记录，并结合以往的服务经验作出判断。即使这些软件已经拥有相当丰富的功能，从使用软件到获得我们真正需要的结果之间，往往还有不少工作需要自己完成。</p>
+<h3 id="软件功能与实际业务需求之间的距离" tabindex="-1">软件功能与实际业务需求之间的距离<a class="heading-anchor" href="#软件功能与实际业务需求之间的距离" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业的经营管理系统已经提供了销售统计、客户分析、产品分析和区域经营报表等功能。某一天，管理人员发现一个区域的销售额出现下降，希望了解背后的原因。这时，他可能需要查看多个报表，了解哪些产品的销量发生了变化，哪些客户减少了采购，以及近期是否出现了其他经营问题。系统可以提供这些信息，但如何将它们联系起来，形成对问题的判断，仍然是管理人员自己的工作。</p>
+<figure class="fig"><img src="../../assets/img/04e9d4dd-8bd9-4511-8c7e-1589e4edd822.svg" alt="从软件功能到业务目标之间的距离" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-3</span><span class="fig-txt">从软件功能到业务目标之间的距离</span></figcaption></figure>
+<p>这并不是因为软件设计得不够好。事实上，系统可能已经很好地实现了每一项功能，只是开发人员很难提前知道用户在未来的某一天，会因为什么原因、以什么样的方式使用这些功能。对于开发人员来说，销售统计、客户分析和产品分析是三个不同的软件功能；但对于管理人员来说，它们可能只是解决同一个经营问题所需要的几个步骤。双方所关注的内容不同，对软件能够提供什么样的帮助，自然也会有不同的理解。</p>
+<h3 id="不断变化的业务需求" tabindex="-1">不断变化的业务需求<a class="heading-anchor" href="#不断变化的业务需求" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>面对这些问题，我们过去最熟悉的解决方式，就是继续完善软件。如果管理人员经常需要分析销售额下降的原因，研发团队就可以增加一项经营异常分析功能。但现实中的业务问题总是在变化，今天需要分析销售额下降的原因，明天可能需要研究客户投诉与产品质量之间的关系，后天又可能希望了解某项经营策略实施之后产生的实际效果。即使研发团队能够及时响应每一次需求，也很难提前考虑未来所有可能出现的问题。</p>
+<figure class="fig"><img src="../../assets/img/a6cd92f8-be3e-4d0a-bbb3-6a4c01da42ff.svg" alt="不断增长的软件功能与持续变化的业务需求" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-4</span><span class="fig-txt">不断增长的软件功能与持续变化的业务需求</span></figcaption></figure>
+<p>久而久之，我们逐渐习惯了一种软件使用方式：对于软件已经支持的工作，我们使用软件提供的功能；对于软件尚未支持的工作，我们自己寻找解决办法，或者向研发团队提出新的需求。为了使用某个软件，我们甚至需要学习它所规定的工作方法，在一定程度上调整自己的工作习惯。这种人与软件之间的关系已经存在了很多年，以至于我们很少去思考，是否还有其他选择。</p>
+<p>如果可以重新设计这些软件，我们可能更希望在遇到一个新的业务问题时，能够直接利用已经积累的信息和软件能力获得帮助，而不用每次都从寻找功能开始。过去，理解问题、选择方法和组织工作主要依赖人的知识与经验，软件很难承担其中的任务。随着 AI 开始具备这些能力，我们终于有机会重新考虑软件与使用者之间的关系。</p>
+<h2 id="13-如果软件能够理解我们的需求" tabindex="-1">1.3 如果软件能够理解我们的需求<a class="heading-anchor" href="#13-如果软件能够理解我们的需求" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>一位项目负责人在准备参加周五的项目例会时，通常需要了解各个项目最近一周的进展，哪些工作没有按照计划完成，哪些问题需要在会议上讨论，以及哪些事项需要协调其他部门。虽然项目管理软件已经记录了大量相关信息，但他往往还需要花费一些时间，将分散在任务列表、项目文档和沟通记录中的信息整理起来。有时，真正值得关注的问题并没有出现在任务列表中，而是隐藏在几次讨论或者某项设计决策的变化之中。</p>
+<p>如果 AI 能够理解这些信息，并利用软件已有的能力开展分析，那么项目负责人或许只需要说明自己对这次会议的要求，就可以获得一份有针对性的会议材料。如果发现某个项目存在潜在风险，还可以进一步了解相关的工作记录，与 AI 讨论问题的原因，并决定是否需要在会上协调解决。至于整理材料时应该查询哪些信息、按照什么顺序进行分析，则不一定需要项目负责人亲自安排。</p>
+<h3 id="从寻找功能到表达目标" tabindex="-1">从寻找功能到表达目标<a class="heading-anchor" href="#从寻找功能到表达目标" aria-label="本节链接" tabindex="-1">#</a></h3>
+<figure class="fig"><img src="../../assets/img/ce173d95-15a6-4410-bb74-2005f7fe1fab.svg" alt="从寻找软件功能到直接表达业务目标" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-5</span><span class="fig-txt">从寻找软件功能到直接表达业务目标</span></figcaption></figure>
+<p>过去，我们通常需要先了解一个软件能够做什么，再决定如何利用它完成自己的工作。现在，我们可以尝试先表达自己的业务目标，由 AI 根据实际情况判断如何利用已有的软件能力。这种变化的价值并不局限于自然语言交互所带来的便利。例如，一位客户服务人员希望了解某个客户为什么反复投诉，即使系统没有提供专门的分析功能，只要具备必要的业务信息和操作能力，AI 就有机会通过阅读购买记录、服务情况和沟通内容，协助他开展分析。</p>
+<h3 id="让过去的工作经验得到继承" tabindex="-1">让过去的工作经验得到继承<a class="heading-anchor" href="#让过去的工作经验得到继承" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在完成几次项目例会的准备工作之后，项目负责人可能已经逐渐明确了自己关注的重点：哪些进度变化值得关注，什么样的问题需要向上汇报，以及怎样组织会议材料更加有效。这些要求未必能够在第一次准备会议时就被完整地描述出来，有些甚至是项目负责人在审阅材料之后才逐渐意识到的。如果软件能够保存这些经过确认的经验，那么下一次准备会议时，他就不需要再从头解释自己的要求。</p>
+<figure class="fig"><img src="../../assets/img/8b08da5b-f7cf-4ddc-a55c-2479d094e906.svg" alt="让每一次业务活动成为下一次工作的基础" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-6</span><span class="fig-txt">让每一次业务活动成为下一次工作的基础</span></figcaption></figure>
+<p>我们在长期使用一个软件的过程中，通常会积累许多独特的工作经验。以往，这些经验主要由使用者自己掌握，软件本身并不会因为与某个人共同完成了更多工作，就更加了解他的工作方法。如果这些认识能够得到适当的保存，并在后续业务活动中被 AI 利用，那么随着使用时间的增加，软件也就有机会逐渐适应不同用户的工作习惯，以及他们所在组织的实际业务情况。</p>
+<p>当然，AI 对业务的理解并不总是准确的，很多判断仍然需要人参与确认，过去的经验也可能随着业务环境的变化而失去价值。但相比于只能按照预先设计好的方法处理业务的软件，我们现在拥有了更多选择。软件可以在可靠的业务基础之上，与用户共同探索解决问题的方法，并将其中真正有价值的认识保留下来。这种能力也为我们重新评价软件的价值提供了一个新的角度。</p>
+<h2 id="14-重新理解软件的价值" tabindex="-1">1.4 重新理解软件的价值<a class="heading-anchor" href="#14-重新理解软件的价值" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在采购企业管理软件时，我们经常会列出一张功能对照表，通过比较不同产品所提供的功能来判断它们对业务需求的支持程度。产品经理在规划一个新产品时，也习惯于通过功能清单来描述产品的建设目标。这种方式很容易理解，也方便研发团队评估工作量和制定交付计划。在过去相当长的一段时间里，软件功能已经成为我们理解、建设和评价软件的一种基本单位。</p>
+<h3 id="功能数量与软件的实际价值" tabindex="-1">功能数量与软件的实际价值<a class="heading-anchor" href="#功能数量与软件的实际价值" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设现在有两个客户管理软件，它们拥有相似的业务数据，也都具备查询客户信息、管理沟通记录和创建跟进任务等基本能力。其中一个软件提供了大量预先设计好的业务功能，另一个软件除了提供必要的常用功能之外，还允许用户借助 AI 开展一些开发人员没有预先考虑过的工作，例如分析近期客户需求的变化，或者结合历史服务记录，为某一类客户制定新的跟进策略。</p>
+<p>如果按照传统的功能对照表来评价，前一个软件可能更容易获得较高的评分。但在实际工作中，后一个软件也许更受业务人员欢迎，因为在数据、权限及业务能力允许的范围内，一些原本需要提交研发需求才能解决的问题，有机会直接得到处理。当软件可以在不增加大量专用功能的情况下，帮助用户解决更多实际问题时，功能数量就很难充分反映一个软件的实际价值。</p>
+<figure class="fig"><img src="../../assets/img/13aeee6a-e6f4-49ab-ad49-d0928e07584d.svg" alt="从功能覆盖范围到业务需求响应范围" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-7</span><span class="fig-txt">从功能覆盖范围到业务需求响应范围</span></figcaption></figure>
+<h3 id="软件的价值从哪里来" tabindex="-1">软件的价值从哪里来<a class="heading-anchor" href="#软件的价值从哪里来" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在传统的软件产品建设中，研发团队通过持续开发和完善功能来增加产品的价值。用户投入时间使用软件，则会逐渐积累业务数据，并利用这些数据开展更加深入的工作。随着 AI 的引入，使用过程中积累的内容还可以包括对业务的认识和处理业务的方法。例如，一家企业在多次经营分析之后形成的评价标准，或者一个运维团队在处理多次系统故障之后总结的排查经验，都可以成为后续业务活动的重要依据。</p>
+<figure class="fig"><img src="../../assets/img/f3bff06f-c7c6-42bd-9209-ac33d816b5a0.svg" alt="软件价值的两种增长来源" loading="lazy" decoding="async"><figcaption><span class="fig-no">图1-8</span><span class="fig-txt">软件价值的两种增长来源</span></figcaption></figure>
+<p>这给软件产品的建设带来了一个值得关注的变化。即使两家企业使用的是同一个版本的软件，随着各自在实际工作中积累的知识和经验越来越丰富，软件也可能逐渐表现出不同的业务价值。研发团队除了需要通过版本迭代完善产品，还可以通过合理的设计，使用户在使用过程中形成的有价值的认识得到保存和利用。软件的长期价值，也就不再完全取决于研发团队交付了多少新功能。</p>
+<h3 id="重新考虑软件的设计目标" tabindex="-1">重新考虑软件的设计目标<a class="heading-anchor" href="#重新考虑软件的设计目标" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果我们接受上述可能性，那么在规划一个新的软件产品时，除了考虑需要提供哪些功能，还应该研究它能够在多大范围内帮助用户解决业务问题。对于已经明确且成熟的需求，我们仍然可以通过传统的软件功能提供稳定、高效的服务；对于那些不断变化、难以提前定义的需求，则可以尝试利用 AI 的理解和分析能力，在可靠的业务基础之上探索新的解决方式。能够响应更加广泛的业务需求，才是我们引入 AI 时真正希望获得的产品价值。</p>
+<p>因此，本书所研究的应用开发框架有一个明确的设计目标：让软件具备更强的业务需求响应能力。至于一个应用需要引入多少 AI 功能，应该采用什么样的技术架构，以及用户应该通过什么方式与软件交互，都可以围绕这一目标，根据实际业务情况进行设计。</p>
+<h2 id="15-从期待走向现实" tabindex="-1">1.5 从期待走向现实<a class="heading-anchor" href="#15-从期待走向现实" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在过去的软件研发工作中，我们经常需要在产品的通用性与业务的个性化需求之间作出取舍。一套面向众多企业的软件，很难充分考虑每一家企业独特的经营方式；而专门为某家企业开发的软件，又很难以较低的成本适应未来的业务变化。即使在同一家企业内部，不同部门、不同岗位的员工，对同一个软件也可能有着完全不同的期待。这些问题长期困扰着软件设计人员，也使许多用户不得不调整自己的工作方式，以适应软件所提供的功能。</p>
+<p>随着 AI 能力的发展，我们有机会重新思考这种关系。企业管理人员可以根据自己关注的问题获得不同的经营分析，项目负责人可以按照自己的管理方式组织工作，教师也可以结合每个学生的实际情况制定不同的学习计划。过去，这些个性化需求往往意味着额外的软件开发工作，而现在，我们可以尝试在一套共同的软件基础之上，利用 AI 的理解和分析能力，为不同用户提供更加符合实际需要的业务支持。</p>
+<p>当然，我们并不需要为此放弃过去几十年所积累的软件设计经验。一个方便使用的操作界面、一套准确可靠的业务处理程序，以及完善的数据管理和安全机制，仍然具有重要价值。对于每天都需要重复完成的工作，用户可能更愿意通过熟悉的界面直接操作；而在遇到复杂问题或者需要探索新的工作方法时，则可以借助 AI 获得进一步的帮助。两种使用方式可以存在于同一个软件中，并根据实际业务需要相互配合。</p>
+<p>对于软件开发人员而言，这也意味着一个更加广阔的设计空间。许多过去因为开发成本过高、需求不够明确，或者业务变化过于频繁而难以通过软件解决的问题，都有了重新考虑的价值。我们可以将更多的精力放在理解用户真正需要完成的工作上，并重新研究软件应该具备哪些能力，才能更好地适应这些不断变化的业务需求。</p>
+<p>不过，要将这些期待变成现实，仅仅在已有的软件中增加一个 AI 对话窗口显然是不够的。我们需要重新认识 AI 在软件中所承担的角色，并进一步研究，当 AI 成为业务活动的参与者之后，软件应该如何设计，研发工作又应该如何开展。在进入具体的设计与实现方法之前，我们先来认识一种新的应用形态，它就是本书所讨论的 AI Native 应用。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-1-paradigm/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第一篇　软件研发范式的变化</span>
+<span class="pager-kind">第一篇</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第二章　从 AI Assisted 到 AI Native</span>
+<span class="pager-kind">第一篇 · 第 2 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#11-一场被低估的软件变革" data-toc-id="11-一场被低估的软件变革">1.1 一场被低估的软件变革</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#开发软件的人变了软件呢" data-toc-id="开发软件的人变了软件呢">开发软件的人变了，软件呢？</a></li>
+<li><a class="toc-link toc-l3" href="#如果我们换一种思路" data-toc-id="如果我们换一种思路">如果我们换一种思路</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#12-为什么软件总是不能完全满足我们的需求" data-toc-id="12-为什么软件总是不能完全满足我们的需求">1.2 为什么软件总是不能完全满足我们的需求</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#软件功能与实际业务需求之间的距离" data-toc-id="软件功能与实际业务需求之间的距离">软件功能与实际业务需求之间的距离</a></li>
+<li><a class="toc-link toc-l3" href="#不断变化的业务需求" data-toc-id="不断变化的业务需求">不断变化的业务需求</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#13-如果软件能够理解我们的需求" data-toc-id="13-如果软件能够理解我们的需求">1.3 如果软件能够理解我们的需求</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从寻找功能到表达目标" data-toc-id="从寻找功能到表达目标">从寻找功能到表达目标</a></li>
+<li><a class="toc-link toc-l3" href="#让过去的工作经验得到继承" data-toc-id="让过去的工作经验得到继承">让过去的工作经验得到继承</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#14-重新理解软件的价值" data-toc-id="14-重新理解软件的价值">1.4 重新理解软件的价值</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#功能数量与软件的实际价值" data-toc-id="功能数量与软件的实际价值">功能数量与软件的实际价值</a></li>
+<li><a class="toc-link toc-l3" href="#软件的价值从哪里来" data-toc-id="软件的价值从哪里来">软件的价值从哪里来</a></li>
+<li><a class="toc-link toc-l3" href="#重新考虑软件的设计目标" data-toc-id="重新考虑软件的设计目标">重新考虑软件的设计目标</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#15-从期待走向现实" data-toc-id="15-从期待走向现实">1.5 从期待走向现实</a>
+
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

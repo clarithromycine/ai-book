@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章　从业务数据到业务认知 · AI Native 应用开发框架</title>
+<meta name="description" content="在传统的软件开发过程中，数据模型的设计是一项非常基础的工作。无论是客户管理、生产制造，还是教育和医疗，开发人员都需要理解业务中涉及的各种对象及其关系，并通过软件准确地记录业务活动及…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第五章　从业务数据到业务认知 · AI Native 应用开发框架">
+<meta property="og:description" content="在传统的软件开发过程中，数据模型的设计是一项非常基础的工作。无论是客户管理、生产制造，还是教育和医疗，开发人员都需要理解业务中涉及的各种对象及其关系，并通过软件准确地记录业务活动及…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-7-practice/chapter-32/index.html">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../../part-7-practice/chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a><span class="crumb-sep">/</span><span>第 5 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第五章　从业务数据到业务认知</h1>
+        
+        <p class="doc-meta">约 11,501 字 · 阅读约 27 分钟 · 10 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#51-软件记录了什么" data-toc-id="51-软件记录了什么">5.1 软件记录了什么</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#软件中的业务记录" data-toc-id="软件中的业务记录">软件中的业务记录</a></li>
+<li><a class="toc-link toc-l3" href="#那些在业务活动中逐渐形成的认识" data-toc-id="那些在业务活动中逐渐形成的认识">那些在业务活动中逐渐形成的认识</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#52-数据与认知之间的距离" data-toc-id="52-数据与认知之间的距离">5.2 数据与认知之间的距离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从记录业务事实到理解业务现象" data-toc-id="从记录业务事实到理解业务现象">从记录业务事实到理解业务现象</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知与数据处理结果的区别" data-toc-id="业务认知与数据处理结果的区别">业务认知与数据处理结果的区别</a></li>
+<li><a class="toc-link toc-l3" href="#认知具有不确定性" data-toc-id="认知具有不确定性">认知具有不确定性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#53-业务认知是如何形成的" data-toc-id="53-业务认知是如何形成的">5.3 业务认知是如何形成的</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从已有信息形成初步认识" data-toc-id="从已有信息形成初步认识">从已有信息形成初步认识</a></li>
+<li><a class="toc-link toc-l3" href="#在业务活动中验证已有认识" data-toc-id="在业务活动中验证已有认识">在业务活动中验证已有认识</a></li>
+<li><a class="toc-link toc-l3" href="#认知的积累也包括对已有判断的修正" data-toc-id="认知的积累也包括对已有判断的修正">认知的积累也包括对已有判断的修正</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#54-为什么需要持续管理业务认知" data-toc-id="54-为什么需要持续管理业务认知">5.4 为什么需要持续管理业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务认知的继承" data-toc-id="业务认知的继承">业务认知的继承</a></li>
+<li><a class="toc-link toc-l3" href="#在持续变化的业务中维护认知" data-toc-id="在持续变化的业务中维护认知">在持续变化的业务中维护认知</a></li>
+<li><a class="toc-link toc-l3" href="#让认知积累成为业务活动的一部分" data-toc-id="让认知积累成为业务活动的一部分">让认知积累成为业务活动的一部分</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#55-重新认识软件中的业务资产" data-toc-id="55-重新认识软件中的业务资产">5.5 重新认识软件中的业务资产</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务信息到三类业务资产" data-toc-id="从业务信息到三类业务资产">从业务信息到三类业务资产</a></li>
+<li><a class="toc-link toc-l3" href="#不同业务资产之间的关系" data-toc-id="不同业务资产之间的关系">不同业务资产之间的关系</a></li>
+<li><a class="toc-link toc-l3" href="#为什么需要采用不同的管理方式" data-toc-id="为什么需要采用不同的管理方式">为什么需要采用不同的管理方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#56-当软件开始管理业务认知" data-toc-id="56-当软件开始管理业务认知">5.6 当软件开始管理业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从管理学习结果到管理学习认知" data-toc-id="从管理学习结果到管理学习认知">从管理学习结果到管理学习认知</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知如何影响已有的软件功能" data-toc-id="业务认知如何影响已有的软件功能">业务认知如何影响已有的软件功能</a></li>
+<li><a class="toc-link toc-l3" href="#学习活动也可以承担认知更新的任务" data-toc-id="学习活动也可以承担认知更新的任务">学习活动也可以承担认知更新的任务</a></li>
+<li><a class="toc-link toc-l3" href="#从管理业务数据到积累业务资产" data-toc-id="从管理业务数据到积累业务资产">从管理业务数据到积累业务资产</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在传统的软件开发过程中，数据模型的设计是一项非常基础的工作。无论是客户管理、生产制造，还是教育和医疗，开发人员都需要理解业务中涉及的各种对象及其关系，并通过软件准确地记录业务活动及其结果。经过几十年的发展，我们已经形成了一套相当成熟的数据管理体系，也习惯了从数据的角度去分析业务需求和设计软件。</p>
+<p>在第一篇的学习管理应用设计中，我们发现了一个值得进一步研究的现象。当 AI 第一次参与学生的学习分析时，它可以通过已有的评测记录了解学生的学习情况，并提出相应的学习建议。但当 AI 持续参与这名学生的学习管理时，我们希望它能够继承过去形成的认识，在已有判断的基础上分析新的学习表现，而不必每次都从历史数据开始重新认识这名学生。这就对软件的信息管理提出了新的要求。</p>
+<p>事实上，在许多专业领域，人们早已认识到业务经验和专业判断的重要性，也尝试通过各种方式将这些信息保留下来。随着 AI 逐渐成为业务活动的参与者，我们有机会重新研究这些信息的形成、积累和利用方式，并将业务认知作为软件需要持续管理的一类资产。在本章中，我们将从熟悉的业务数据出发，研究业务认知的来源、特点及其价值，进而理解 AI Native 应用为什么需要建立认知管理能力。</p>
+<h2 id="51-软件记录了什么" tabindex="-1">5.1 软件记录了什么<a class="heading-anchor" href="#51-软件记录了什么" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="软件中的业务记录" tabindex="-1">软件中的业务记录<a class="heading-anchor" href="#软件中的业务记录" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在设计一个业务应用时，开发人员通常需要分析业务对象、业务活动以及它们之间的关系，并以此建立相应的数据模型。例如，在客户管理系统中，我们需要管理客户的基本信息、产品购买记录、客户经理的拜访记录以及服务办理情况；在生产管理系统中，我们需要记录生产计划、原材料消耗、设备运行情况以及产品质量检测结果。这些数据使业务活动能够被准确记录、查询和追溯，也为业务分析提供了基础。</p>
+<p>随着软件功能的不断完善，我们还可以利用已有的数据进行计算和统计，形成更加丰富的业务信息。经营管理人员可以通过软件了解不同产品的销售表现，生产管理人员可以观察各条生产线的运行效率，运维人员可以分析服务器资源使用情况的变化趋势。这些经过处理的信息，使业务人员不必逐一查看原始记录，就能够较为全面地了解业务的运行状况。</p>
+<p>然而，在实际业务活动中，人们所掌握的信息往往比软件中所记录的信息更加丰富。一名长期服务某位客户的客户经理，除了了解客户的资产情况，还可能知道客户近期为什么减少了投资，对哪些产品存在顾虑，以及在下一次沟通时应该重点关注哪些问题。这些认识来自过去多次业务活动中的观察、交流和判断，其中相当一部分很难通过客户的基本信息和交易记录直接获得。</p>
+<p>类似的情况也存在于其他领域。一名有经验的运维人员，在多次处理某个系统的故障之后，可能逐渐发现某类异常与系统的部署方式有关，并在下一次遇到类似问题时优先检查相关配置。一名生产管理人员也可能通过长期观察发现，某些设备的故障与生产任务的安排方式存在关联。这些认识对于实际工作具有重要价值，却未必能够从软件提供的报表中直接获得。</p>
+<figure class="fig"><img src="../../assets/img/0fe98109-3c29-4dc5-9e34-9665453745be.svg" alt="软件记录的业务信息与业务人员形成的认识" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-1</span><span class="fig-txt">软件记录的业务信息与业务人员形成的认识</span></figcaption></figure>
+<h3 id="那些在业务活动中逐渐形成的认识" tabindex="-1">那些在业务活动中逐渐形成的认识<a class="heading-anchor" href="#那些在业务活动中逐渐形成的认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家企业需要更换某个项目的负责人。新任负责人可以通过项目管理软件了解项目的实施计划、任务完成情况、交付成果以及尚未解决的问题。但在实际接手项目时，他可能还需要了解为什么团队选择了目前的技术方案，哪些看似简单的需求实际上存在较大的实施风险，以及此前尝试过哪些解决方法、为什么最终没有采用。这些信息往往直接影响他对项目现状的判断，以及接下来所作出的决策。</p>
+<p>为了帮助业务人员保存和分享这些认识，许多专业软件已经提供了客户标签、项目总结、案例记录和故障知识库等功能。企业也建立了各种知识管理机制，希望将员工在工作中积累的经验转化为可以在组织内部共享的知识。然而，整理这些信息通常是一项额外的工作，业务人员需要在完成日常任务之后，另外投入时间归纳自己的认识，并判断哪些内容值得保留。</p>
+<p>当 AI 开始参与业务分析、方案讨论和具体的业务执行时，这些原本主要存在于业务人员头脑中的认识，也可能在日常的人机交互过程中得到表达。例如，在讨论一个项目的技术方案时，AI 不仅能够协助整理最终的设计结论，还可以帮助归纳不同方案的适用条件、选择当前方案的原因，以及仍然存在的不确定因素。</p>
+<p>这为软件的信息管理提供了一种新的可能性。过去需要业务人员专门整理的认识，现在有机会在业务活动开展的过程中逐渐形成和积累，并在后续工作中得到利用。软件所管理的信息，也可以从业务对象及其活动记录，进一步延伸到人和 AI 在这些活动中形成的业务认知。</p>
+<h2 id="52-数据与认知之间的距离" tabindex="-1">5.2 数据与认知之间的距离<a class="heading-anchor" href="#52-数据与认知之间的距离" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>假设一家企业发现某类产品的销售额连续三个季度下降，并组织相关业务人员分析原因。市场部门认为，销售额下降可能是由于竞争对手推出了更具吸引力的产品，导致客户需求发生转移；销售部门则认为，企业内部调整了销售渠道和人员配置，影响了产品的市场覆盖能力。两个部门所看到的销售数据完全相同，却结合各自掌握的专业知识和业务经验，对同一个经营现象形成了不同的认识。</p>
+<h3 id="从记录业务事实到理解业务现象" tabindex="-1">从记录业务事实到理解业务现象<a class="heading-anchor" href="#从记录业务事实到理解业务现象" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这个例子中，产品的销售数量、成交价格、销售额以及客户购买记录，都可以通过软件进行管理。我们还可以根据这些数据计算销售额的变化幅度、不同渠道的销售占比以及客户购买频率的变化。只要原始数据和计算方法保持一致，不同业务人员通过软件所获得的统计结果也应该是一致的。</p>
+<p>然而，当我们试图解释销售额为什么下降时，就需要进一步研究这些信息背后可能存在的业务关系。市场部门可能会更加关注竞争产品、市场价格以及客户需求的变化，销售部门则可能会分析销售人员的工作安排、渠道覆盖范围以及客户接触频率。不同部门所掌握的专业知识、业务经验和观察角度，都会影响他们如何选择和理解这些信息。</p>
+<figure class="fig"><img src="../../assets/img/ba0565c9-93ba-4ffd-8761-85bbb5d12238.svg" alt="相同的业务数据与不同的业务认知" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-2</span><span class="fig-txt">相同的业务数据与不同的业务认知</span></figcaption></figure>
+<p>在本书中，我们将人或 AI 通过对业务信息的理解、分析以及实际业务活动，形成的对业务对象、业务现象及其相互关系的认识，称为<strong>业务认知（Business Cognition）</strong>。它可以是对某个业务对象当前状态的理解，也可以是对某种业务现象产生原因的判断，或者对不同业务因素之间关系的认识。</p>
+<h3 id="业务认知与数据处理结果的区别" tabindex="-1">业务认知与数据处理结果的区别<a class="heading-anchor" href="#业务认知与数据处理结果的区别" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在传统的软件设计中，我们已经习惯通过各种数据处理方式获得具有业务价值的信息。例如，在客户管理系统中，可以根据客户的交易记录计算其交易频率、资产规模以及产品持有情况，并通过预先设定的规则对客户进行分类。这些信息虽然经过了计算和加工，但其产生过程仍然可以通过明确的数据处理规则来描述。</p>
+<p>如果一名客户近期显著减少了投资产品的购买频率，软件可以根据交易记录准确地识别这一变化。但是，客户可能正在为某项大额支出做准备，也可能对当前的投资环境缺乏信心，还可能已经将部分资产转移到了其他金融机构。不同原因对应着不同的客户需求，也会影响客户经理接下来所采用的服务方式。</p>
+<p>在这里，客户交易频率的变化与对客户需求的判断具有不同的业务意义。前者描述了可以观察到的业务现象，后者则试图解释这一现象，并为后续业务活动提供参考。当然，业务认知也可以通过算法、统计模型或者预先定义的规则产生，其性质并不取决于是否使用了 AI，而取决于它所表达的信息及其在业务活动中的作用。</p>
+<h3 id="认知具有不确定性" tabindex="-1">认知具有不确定性<a class="heading-anchor" href="#认知具有不确定性" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>与许多可以直接记录或计算的业务信息相比，业务认知往往具有更加明显的不确定性。在前面的经营分析案例中，市场部门和销售部门提出的解释都有可能成立。即使通过进一步分析发现，销售额下降的时间与销售渠道调整的时间基本一致，我们也不能仅凭这种关联就确认两者之间存在因果关系。</p>
+<p>在实际工作中，业务人员可能需要继续收集客户反馈、分析不同区域的销售表现，并比较受到渠道调整影响和未受到影响的业务情况，才能逐渐判断各种解释的合理性。最终形成的认知也未必是某个单一的结论，而可能是对多个影响因素及其相互关系的综合认识，其中仍然存在一些尚未得到充分验证的判断。</p>
+<p>这种不确定性并不意味着业务认知缺乏价值。企业的许多经营决策，本来就是在信息不完整的情况下作出的。重要的是，参与决策的人能够了解当前判断所依据的信息、判断的可靠程度以及仍然存在的疑问，并在新的业务信息出现之后重新评价已有认识。</p>
+<p>当我们开始将业务认知作为软件中的一类管理对象时，就需要考虑这些特点。一个业务判断是否值得保留，不仅取决于它目前是否正确，还取决于它是否有助于后续的业务分析，以及是否能够在新的证据出现之后得到验证和修正。相比于记录一个确定的业务结果，管理这些持续变化的认识，需要我们进一步理解认知的形成过程。</p>
+<h2 id="53-业务认知是如何形成的" tabindex="-1">5.3 业务认知是如何形成的<a class="heading-anchor" href="#53-业务认知是如何形成的" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>假设一家企业的业务系统在最近一段时间内频繁出现短暂的响应超时，但每次异常持续的时间都不长，系统随后又能够恢复正常。运维人员可以通过监控平台获取系统运行指标、应用日志以及历史告警记录，但这些信息并没有直接告诉他们故障产生的原因。为了找到解决方法，他们需要结合系统架构、历史故障经验和当前运行环境，对各种可能的原因进行分析，并通过进一步的业务活动验证自己的判断。</p>
+<h3 id="从已有信息形成初步认识" tabindex="-1">从已有信息形成初步认识<a class="heading-anchor" href="#从已有信息形成初步认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>通过检查系统的历史监控记录，运维人员发现异常期间服务器的 CPU 使用率较高，于是初步判断可能是计算资源不足，导致系统无法及时处理业务请求。这一判断并非毫无依据，它符合运维人员过去处理类似故障时积累的经验，也能够在一定程度上解释当前观察到的业务现象。但是，CPU 使用率升高也有可能是其他系统异常所产生的结果，而不是导致故障的直接原因。</p>
+<p>AI 在参与这类业务分析时，可以利用已有的专业知识，结合软件提供的系统运行信息以及历史故障处理经验，提出多种可能的解释。例如，除了计算资源不足，还可能存在数据库访问延迟、外部服务异常或者应用程序内部的资源竞争。通过比较这些解释与现有证据之间的关系，AI 可以帮助运维人员识别哪些判断值得优先验证，以及还需要获取哪些信息。</p>
+<p>在这个阶段，形成认知的目的并不一定是立即得到一个明确的结论。在信息不足的情况下，能够缩小问题的分析范围，识别几个值得进一步研究的方向，本身就是具有业务价值的认知成果。这些初步认识可以帮助业务人员更有针对性地安排接下来的工作。</p>
+<h3 id="在业务活动中验证已有认识" tabindex="-1">在业务活动中验证已有认识<a class="heading-anchor" href="#在业务活动中验证已有认识" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设运维人员在完成必要的评估之后，适当增加了应用服务器的计算资源，希望通过观察系统后续的运行表现，验证此前关于计算资源不足的判断。但调整之后，响应超时的问题仍然按照原有的频率出现。虽然这次操作没有达到解决故障的目的，却提供了一个重要的新证据：单纯增加应用服务器的计算资源，并不能有效改善当前的异常情况。</p>
+<p>在进一步分析过程中，运维人员发现，系统出现响应超时的时间与数据库执行备份任务的时间高度重合。他们由此形成了一个新的判断，认为数据库备份过程中产生的资源竞争可能影响了正常业务请求的处理。为了验证这一判断，可以在经过审批的维护窗口内调整备份任务的执行时间，并持续观察异常发生的时间是否也随之改变，同时检查数据库的磁盘访问延迟等相关指标。</p>
+<p>如果调整备份时间之后，系统异常也随之转移，而数据库运行指标进一步支持资源竞争的解释，那么运维人员对故障原因的认识就有了更加充分的依据。他们可以在此基础上继续研究备份任务与在线业务之间的资源隔离方式，并通过后续运行情况检验解决方案的有效性。</p>
+<p>在这一系列活动中，运维人员不仅在尝试解决一个实际的业务问题，也在不断获得对系统运行机制的新认识。已有认知影响了他们接下来选择开展的活动，而这些活动产生的结果又成为验证、补充和修正认知的新依据。</p>
+<figure class="fig"><img src="../../assets/img/81ed7f82-fd30-491d-866e-f4672e63184f.svg" alt="业务活动与业务认知的共同演进" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-3</span><span class="fig-txt">业务活动与业务认知的共同演进</span></figcaption></figure>
+<h3 id="认知的积累也包括对已有判断的修正" tabindex="-1">认知的积累也包括对已有判断的修正<a class="heading-anchor" href="#认知的积累也包括对已有判断的修正" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>经过上述分析和验证，运维团队对这类系统异常的认识已经发生了明显变化。最初，他们认为故障可能来自应用服务器的计算资源不足；随后，通过实际操作和新的运行数据，逐步发现问题更可能与数据库备份期间的资源竞争有关。虽然最初的判断没有得到充分支持，但这一判断及其验证过程仍然具有价值，可以帮助后续参与故障处理的人员了解哪些方向已经被研究过，以及为什么不需要重复相同的尝试。</p>
+<p>类似的认知演进也存在于其他业务领域。一家企业在推出新的客户服务方案之后，可能发现原先对客户需求的判断并不准确；一个研发团队在完成技术验证之后，也可能发现此前被认为不可行的设计方案，在新的技术条件下已经具备了实施的可能性。当业务环境发生变化时，即使过去得到过充分验证的认识，也需要重新评价其适用性。</p>
+<p>因此，认知的演进不能简单地理解为不断增加新的信息。随着业务活动持续开展，我们可能需要补充已有认识的依据，进一步明确判断的适用条件，也可能需要降低对某个判断的信任程度，或者将已经被证据否定的判断从当前有效认知中移除。认知管理的目标，是让已经积累的认识能够准确反映当前的业务情况，而不是尽可能多地保存历史结论。</p>
+<p>当 AI 持续参与业务活动时，如果能够继承已有认识、了解这些认识的形成依据，并利用新产生的业务信息对其进行修正，就有机会在每一次业务活动结束后，获得比此前更加完善的业务认知。接下来需要研究的是，软件应该如何将这些认知保留下来，使其能够成为后续业务活动的基础。</p>
+<h2 id="54-为什么需要持续管理业务认知" tabindex="-1">5.4 为什么需要持续管理业务认知<a class="heading-anchor" href="#54-为什么需要持续管理业务认知" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在许多专业领域，一名业务人员的工作能力，不仅取决于他掌握了多少专业知识，还取决于他对具体业务对象的了解程度。一名刚刚加入项目的技术专家，即使具备丰富的研发经验，也需要花费一定的时间了解项目的历史、当前的技术架构以及团队曾经作出的各种设计决策，才能有效地参与项目工作。这些与具体业务对象相关的认知，往往是在长期的业务活动中逐渐形成的，也是业务人员能够持续开展工作的基础。</p>
+<h3 id="业务认知的继承" tabindex="-1">业务认知的继承<a class="heading-anchor" href="#业务认知的继承" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一个研发团队正在建设一套企业客户管理系统。在过去几个月的实施过程中，团队已经对多个业务需求进行了分析，并在系统集成、数据同步和技术选型等方面作出了一系列设计决策。其中有些方案经过了多次讨论和验证，最终才确定下来；还有一些问题虽然暂时没有得到解决，但团队已经明确了它们产生的原因，以及可能的解决方向。</p>
+<p>当新的研发人员加入这个项目时，即使项目管理软件中完整保存了需求文档、任务记录、设计方案和测试结果，他仍然可能需要通过与其他团队成员的交流，才能理解这些信息之间的关系。例如，某个看起来并不合理的技术设计，可能是为了满足特定的部署环境要求；某项尚未完成的研发任务，也可能并非因为技术难度，而是由于相关业务条件尚不具备。如果缺乏这些认识，新成员就有可能重复讨论已经解决的问题，甚至重新提出此前已经被否定的方案。</p>
+<p>类似的问题也会发生在 AI 参与项目工作的过程中。当我们开启一个新的 AI 会话，希望它继续协助分析某个研发问题时，即使能够向它提供完整的项目文档，它也可能需要重新理解项目的目标、现有设计及其约束。如果每一次新的业务活动都需要经历这样的过程，不仅会增加信息处理的成本，还可能因为不同会话采用了不同的分析方式，而导致前后形成的认识不一致。</p>
+<p>如果软件能够持续保存项目实施过程中形成的有效认知，那么新加入项目的人员或者新的 AI 会话，就可以在了解已有认识的基础上开展工作。对于已经得到充分验证的技术判断，可以在其适用条件下直接利用；对于尚未解决的问题，则可以继承此前的分析成果，继续寻找新的证据和解决方法。</p>
+<figure class="fig"><img src="../../assets/img/342e2833-e47f-4030-ba50-ed5226d340af.svg" alt="业务认知的继承对后续业务活动的影响" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-4</span><span class="fig-txt">业务认知的继承对后续业务活动的影响</span></figcaption></figure>
+<h3 id="在持续变化的业务中维护认知" tabindex="-1">在持续变化的业务中维护认知<a class="heading-anchor" href="#在持续变化的业务中维护认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>继承已有认知，并不意味着过去形成的认识可以被永久使用。以企业客户经营为例，客户经理可能通过多次沟通，了解到某位客户近期更加关注资产的流动性，因此在提供金融服务时，会优先考虑能够满足这一需求的产品。但随着客户的经营状况、家庭安排或者投资目标发生变化，此前形成的认识也可能逐渐失去其参考价值。</p>
+<p>如果软件只是将每一次客户分析的结果分别保存下来，随着业务活动的增加，就会形成大量不同时期的判断。这些判断可能相互补充，也可能存在冲突。当 AI 再次参与客户分析时，仍然需要判断哪些认识反映了客户当前的情况，哪些已经不再适用，以及新获得的信息是否足以改变过去的判断。保存历史认识与维护当前有效认知，实际上是两项不同的工作。</p>
+<p>因此，业务认知的管理需要同时考虑继承与更新。继承使我们能够充分利用过去业务活动所取得的认知成果，更新则使这些认识能够适应业务对象及其所处环境的变化。对于已经不再适用的判断，可以根据其历史价值决定是否保留相关记录，但不应继续将其作为当前业务活动的直接依据。</p>
+<figure class="fig"><img src="../../assets/img/3a744c9e-8b25-4f5e-8c3d-a90e45ad4cc8.svg" alt="历史认知的积累与当前有效认知的维护" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-5</span><span class="fig-txt">历史认知的积累与当前有效认知的维护</span></figcaption></figure>
+<h3 id="让认知积累成为业务活动的一部分" tabindex="-1">让认知积累成为业务活动的一部分<a class="heading-anchor" href="#让认知积累成为业务活动的一部分" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>过去，企业主要通过项目总结、工作交接、案例整理以及知识库建设等方式，保存业务人员在实际工作中形成的认识。这些机制具有重要价值，但往往存在一个共同的问题：业务人员需要将认知整理作为一项独立的工作来完成。当日常业务较为繁忙时，即使产生了新的认识，也未必能够及时整理和保存；等到项目结束或者需要进行工作交接时，许多形成判断时的细节已经难以完整恢复。</p>
+<p>AI 的参与为我们提供了另一种可能性。在一次项目方案讨论结束之后，AI 可以协助识别本次讨论形成了哪些新的设计决策，原有的哪些判断发生了变化，还有哪些问题需要进一步验证。在一次客户服务活动结束之后，AI 也可以结合新的沟通信息，对此前形成的客户认知提出补充或修正建议。经过必要的检查与确认，这些认识就可以成为后续业务活动的一部分信息基础。</p>
+<p>这种方式的价值在于，认知的形成与维护可以逐渐融入日常业务活动，而不必完全依赖事后的集中整理。随着业务不断开展，软件除了积累新的业务数据，也有机会积累对业务对象更加深入的认识。当然，并不是每一次讨论和分析都能够产生值得保存的认知，我们仍然需要识别其中真正具有长期业务价值的信息，并避免未经验证的判断影响后续工作。</p>
+<p>当业务认知能够得到持续管理时，软件所积累的资产就不再局限于业务活动的记录，还包括通过这些活动逐渐形成的认识，以及在实际工作中不断完善的业务处理方法。接下来，我们将从软件设计的角度，重新研究这些不同类型的业务资产及其相互关系。</p>
+<h2 id="55-重新认识软件中的业务资产" tabindex="-1">5.5 重新认识软件中的业务资产<a class="heading-anchor" href="#55-重新认识软件中的业务资产" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>通过前面几个小节的讨论，我们已经看到，业务人员在实际工作中除了产生各种业务数据，还会逐渐形成对业务对象的认识，并在实践中积累有效的业务处理方法。在传统的软件设计中，这些信息可能分别存在于数据库、业务规则、分析报告和知识库中。当 AI 开始持续参与业务活动时，我们需要进一步研究这些信息在业务活动中所发挥的作用，以及如何通过软件对它们进行管理。</p>
+<h3 id="从业务信息到三类业务资产" tabindex="-1">从业务信息到三类业务资产<a class="heading-anchor" href="#从业务信息到三类业务资产" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>假设一家制造企业希望减少生产设备的非计划停机时间。为了实现这一目标，企业首先需要记录设备的运行状态、生产负荷、历史故障及维修情况。这些信息描述了设备在实际生产过程中的表现，是开展设备管理和故障分析的基础。</p>
+<p>经过一段时间的观察和分析，设备管理人员可能发现，某类设备在连续高负荷运行之后，更容易出现特定的故障，而现有的维护周期未能充分考虑设备实际承担的生产任务。这些认识使他们能够更加准确地理解设备的运行特点，并判断哪些设备需要得到额外的关注。</p>
+<p>在此基础上，设备管理人员可以进一步调整设备维护方法，例如根据实际运行负荷安排检查任务，而不再完全依赖固定的维护周期。经过一段时间的实践，如果新的维护方法能够有效减少设备故障，企业就可以将这种方法作为设备管理的业务策略，在后续的生产活动中持续使用。</p>
+<p>在这个过程中，企业实际上形成了三类具有不同价值的信息：设备运行及故障记录、对设备运行特点的认识，以及经过实践逐渐完善的设备维护方法。我们可以分别将它们归纳为业务数据（Business Data）、业务认知（Business Cognition）和业务策略（Business Policy）。</p>
+<figure class="fig"><img src="../../assets/img/c59eecbf-771f-4592-82ad-c746c65fdef5.svg" alt="业务活动中形成的三类业务资产" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-6</span><span class="fig-txt">业务活动中形成的三类业务资产</span></figcaption></figure>
+<p>业务数据帮助我们了解业务中发生了什么，业务认知帮助我们理解这些业务现象及其背后的关系，业务策略则为我们如何开展后续业务活动提供指导。这三类信息都可以在持续的业务活动中形成和积累，也都能够为未来的业务活动创造价值。因此，在本书的应用设计框架中，我们将它们视为三类需要管理的业务资产。</p>
+<h3 id="不同业务资产之间的关系" tabindex="-1">不同业务资产之间的关系<a class="heading-anchor" href="#不同业务资产之间的关系" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>虽然这三类资产具有不同的性质，但在实际的业务活动中，它们之间存在着密切的联系。业务认知通常需要以业务数据为依据，而已有的业务认知又会影响我们对新数据的理解。业务策略可以根据业务认知进行制定和调整，策略执行之后产生的业务结果，则能够帮助我们检验已有认知和业务策略的有效性。</p>
+<p>以客户经营为例，一家企业可以通过历史交易数据和客户服务记录，分析不同客户群体的需求特点，并据此制定差异化的服务策略。随着这些策略逐渐落实到实际的客户服务活动中，企业会获得新的客户反馈和经营数据。如果实际效果与预期存在较大差异，就需要进一步分析，是此前对客户需求的认识不够准确，还是所采用的服务方法存在问题。</p>
+<p>这两种情况可能需要完全不同的处理方式。如果原有的客户认知存在偏差，就需要重新分析客户需求；如果认知仍然具有充分的依据，但服务方法未能取得预期效果，那么需要调整的主要是业务策略。将业务认知与业务策略分别进行管理，有助于我们在业务结果不符合预期时，更加准确地识别需要改进的部分。</p>
+<figure class="fig"><img src="../../assets/img/1915e03a-9d2b-47dc-ba4a-f0833e79a7c9.svg" alt="三类业务资产在业务活动中的相互作用" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-7</span><span class="fig-txt">三类业务资产在业务活动中的相互作用</span></figcaption></figure>
+<p>在实际的软件设计中，这三类资产也不一定按照固定的顺序产生。企业可以在尚未充分了解某个业务对象时，先采用已有的通用业务策略开展工作，并在实践中逐渐形成新的认知。已有的认知也可能促使我们收集过去没有记录的业务数据，从而改变软件原有的数据管理范围。</p>
+<h3 id="为什么需要采用不同的管理方式" tabindex="-1">为什么需要采用不同的管理方式<a class="heading-anchor" href="#为什么需要采用不同的管理方式" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>传统软件已经具备管理这三类信息的各种手段。数据库可以保存业务记录，客户画像和专家知识库可以承载业务认知，业务规则和工作流程可以表达业务处理方法。但在设计 AI Native 应用时，我们还需要考虑这些信息在持续的人机协作过程中如何产生变化，以及 AI 应该如何理解和利用它们。</p>
+<p>对于业务数据，我们通常更加关注信息是否准确、完整，是否能够真实地反映业务活动及其结果。对于业务认知，除了关注内容本身，还需要了解认知形成的依据、适用条件以及尚未得到验证的部分。对于业务策略，则需要关注其适用范围、执行要求和实际效果，以及在什么情况下应该对策略进行调整。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表5-1</span><span class="fig-txt">三类业务资产及其管理特点</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>业务数据</th>
+<th>业务认知</th>
+<th>业务策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要内容</td>
+<td>业务事实与活动记录</td>
+<td>对业务对象及现象的认识</td>
+<td>业务处理方法与原则</td>
+</tr>
+<tr>
+<td>核心作用</td>
+<td>记录业务</td>
+<td>理解业务</td>
+<td>指导业务</td>
+</tr>
+<tr>
+<td>主要来源</td>
+<td>业务活动、观察与测量</td>
+<td>信息分析、专业知识与实践</td>
+<td>专业经验、业务决策与实践</td>
+</tr>
+<tr>
+<td>变化原因</td>
+<td>新的业务事实或记录修正</td>
+<td>新证据、认识深化或环境变化</td>
+<td>业务要求变化、方法改进</td>
+</tr>
+<tr>
+<td>管理重点</td>
+<td>准确性、完整性与一致性</td>
+<td>依据、有效性与不确定性</td>
+<td>适用条件、执行要求与效果</td>
+</tr>
+<tr>
+<td>典型示例</td>
+<td>交易记录、设备指标</td>
+<td>客户需求判断、故障原因分析</td>
+<td>客户服务方法、设备维护策略</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这里所进行的分类，主要依据的是信息在业务活动中的作用，而不是它在软件中的存储形式。一项客户需求判断可以保存在关系数据库中，也可以通过自然语言进行表达；一项业务策略可以由程序代码实现，也可以通过自然语言描述，由 AI 在具体的业务活动中理解和执行。不同的技术实现方式，并不会改变这些信息本身所具有的业务性质。</p>
+<p>这种分类也不意味着开发人员必须为每一类资产建设完全独立的存储系统。我们首先需要在应用设计中明确这些信息的职责及管理要求，再根据实际业务特点选择合适的表达方式和技术实现。例如，在后续的设计中，我们将使用业务认知（Business Context）这一工程概念，描述软件中用于承载和管理业务认识的信息资产。</p>
+<p>当软件能够同时管理业务数据、业务认知和业务策略时，过去需要业务人员自行完成的一些信息整理、分析判断和经验继承工作，就有机会成为软件支持的业务活动。接下来，我们将重新回到第一篇中的学习管理应用，观察在进一步完善这三类业务资产的管理能力之后，应用的功能及使用方式会发生怎样的变化。</p>
+<h2 id="56-当软件开始管理业务认知" tabindex="-1">5.6 当软件开始管理业务认知<a class="heading-anchor" href="#56-当软件开始管理业务认知" aria-label="本节链接" tabindex="-1">#</a></h2>
+<p>在第四章中，我们已经将学习管理应用从一个传统的软件逐步演进为能够支持 AI 参与学习管理的应用，并初步引入了业务认知和业务策略的管理能力。经过本章前面几个小节的讨论，我们对业务认知的形成、验证、继承以及它与其他业务资产之间的关系有了更加深入的认识。现在可以回到这个应用，重新研究这些认识能够为软件带来哪些具体的变化。</p>
+<h3 id="从管理学习结果到管理学习认知" tabindex="-1">从管理学习结果到管理学习认知<a class="heading-anchor" href="#从管理学习结果到管理学习认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在原有的学习管理应用中，家长可以通过成绩统计、评测记录和错题管理等功能，了解学生过去一段时间的学习表现。当 AI 参与学习分析时，它能够利用这些数据帮助家长分析学习过程中存在的问题，并提出相应的学习建议。但对于这些分析过程中形成的认识，第四章只是提出了需要持续保存和管理的设想，还没有进一步研究它们应该包含哪些内容，以及如何在后续的学习活动中发挥作用。</p>
+<p>例如，经过多次英语阅读评测和针对性的学习分析，我们可能已经形成了对学生阅读能力的一些认识：学生能够理解大部分文章的主要内容，但对题干中部分词汇的理解存在困难；此前怀疑学生缺乏长难句分析能力，目前还没有足够的证据支持这一判断。这些信息与学生的评测成绩具有不同的性质，它们描述的是我们目前对学生学习能力的理解，以及仍然需要进一步研究的问题。</p>
+<p>基于这样的认识，我们可以在原有的学习管理应用中增加学习认知的管理和展示能力。家长除了查看学生的成绩及学习任务完成情况，还可以了解目前已经形成了哪些关于学生的认识，这些认识来自哪些学习活动，以及还有哪些问题尚未得到充分验证。当家长对某项判断存在疑问时，也可以与 AI 继续讨论，补充相关信息或者提出不同的看法。</p>
+<figure class="fig"><img src="../../assets/img/790453b6-89fd-49be-bf65-4e5879f99beb.svg" alt="增加业务认知管理后的学习管理应用" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-8</span><span class="fig-txt">增加业务认知管理后的学习管理应用</span></figcaption></figure>
+<p>学习认知并不需要取代原有的成绩统计和错题记录。这些传统功能仍然具有独立的使用价值，也是形成和验证学习认知的重要依据。应用需要增加的是一种新的信息管理能力，使家长、教师和 AI 能够在已有业务数据的基础上，共同形成并维护对学生学习情况的认识。</p>
+<h3 id="业务认知如何影响已有的软件功能" tabindex="-1">业务认知如何影响已有的软件功能<a class="heading-anchor" href="#业务认知如何影响已有的软件功能" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>增加业务认知管理之后，应用的变化并不局限于新增一个学习认知的展示界面。更加值得关注的是，原有的一些业务功能也可以利用这些认知，采用不同的方式开展工作。</p>
+<p>以学习任务的安排为例，在传统的学习管理应用中，家长可能根据学生的错题记录，选择相应知识点的练习并安排学习任务。引入 AI 之后，应用可以根据历史评测数据生成具有针对性的练习。而当应用进一步具备持续的认知管理能力时，AI 在安排新的学习任务之前，就可以先了解此前已经形成的认识，判断哪些学习问题需要继续改善，哪些尚未得到验证，以及哪些原有问题可能已经解决。</p>
+<p>例如，如果已有的学习认知表明，学生的阅读困难主要与题干词汇有关，那么下一次阅读练习就可以有意识地引入相关词汇，观察学生能否在不同语境中正确理解它们。如果现有信息尚不足以判断长难句是否构成了阅读障碍，则可以另外安排一次具有明确验证目标的专项评测。虽然这两类任务都表现为阅读练习，但它们所承担的学习目标并不相同。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表5-2</span><span class="fig-txt">业务认知管理对已有学习管理功能的影响</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务功能</th>
+<th>主要利用业务数据</th>
+<th>进一步利用业务认知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学习情况分析</td>
+<td>分析成绩、正确率和历史记录</td>
+<td>在已有认识的基础上分析新的学习表现</td>
+</tr>
+<tr>
+<td>错题管理</td>
+<td>记录错题及其所属知识点</td>
+<td>结合已有认识分析错误原因，发现重复出现的问题</td>
+</tr>
+<tr>
+<td>练习内容生成</td>
+<td>根据成绩和错题选择练习内容</td>
+<td>根据当前学习认知设计有针对性的训练或验证内容</td>
+</tr>
+<tr>
+<td>学习任务安排</td>
+<td>根据学习计划和评测结果安排任务</td>
+<td>根据已识别的问题及待验证的判断安排任务</td>
+</tr>
+<tr>
+<td>评测结果处理</td>
+<td>保存答题记录、计算成绩</td>
+<td>分析新结果是否支持或改变已有认知</td>
+</tr>
+<tr>
+<td>学习情况展示</td>
+<td>展示成绩、趋势及任务完成情况</td>
+<td>同时展示当前认识、判断依据和尚未解决的问题</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>这些变化并不意味着每一项原有功能都需要重新实现。评测结果的保存、成绩的计算以及学习任务的发布，仍然可以沿用传统的软件实现方式。业务认知主要影响的是人和 AI 如何理解这些信息，如何选择和组织已有的业务能力，以及如何根据实际学习情况调整后续的业务活动。</p>
+<h3 id="学习活动也可以承担认知更新的任务" tabindex="-1">学习活动也可以承担认知更新的任务<a class="heading-anchor" href="#学习活动也可以承担认知更新的任务" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在引入认知管理之前，一次学习任务通常在学生完成练习、软件保存答题记录并计算成绩之后就结束了。家长可以在需要的时候查看这些结果，并决定是否安排新的学习任务。虽然这样的过程已经能够支持日常学习管理，但一次练习所获得的信息，与此前形成的学习认识之间，并没有必然建立联系。</p>
+<p>现在，我们可以进一步完善这一业务过程。当 AI 根据当前学习认知设计一次专项评测时，可以同时明确这次评测希望验证什么问题，以及需要重点观察哪些学习表现。评测结束之后，除了保存学生的实际答题记录和成绩，还可以结合此前的判断，对新的学习结果进行分析。</p>
+<p>假设学生完成了一次用于验证长难句理解能力的专项评测，结果显示他能够正确理解大部分复杂句子的含义，但仍然因为不认识部分题干词汇而出现错误。这些结果可以为此前关于词汇问题的判断提供进一步的支持，同时降低长难句理解能力不足这一假设的可信程度。在下一次学习分析中，AI 就可以利用这些经过更新的认识，而不必再次从头研究同样的问题。</p>
+<figure class="fig"><img src="../../assets/img/f16400d9-5c6a-434c-99f9-8d5598600525.svg" alt="基于业务认知开展学习活动并持续更新认知" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-9</span><span class="fig-txt">基于业务认知开展学习活动并持续更新认知</span></figcaption></figure>
+<p>在这样的设计中，一次学习活动可以同时产生两种具有不同价值的结果。一种是学生的答题记录、评测成绩等新的业务数据，另一种是人和 AI 根据这些数据形成或者修正的学习认知。并不是每一次评测都必须产生新的认知，但当评测结果能够支持、补充或者否定已有判断时，应用就有机会将这些变化保留下来。</p>
+<h3 id="从管理业务数据到积累业务资产" tabindex="-1">从管理业务数据到积累业务资产<a class="heading-anchor" href="#从管理业务数据到积累业务资产" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>回到第四章所建立的应用模型，我们现在可以更加具体地理解业务数据、业务认知和业务策略在学习管理应用中的作用。学生的历史评测记录、学习任务和答题结果构成了业务数据；对学生学习能力、错误原因及学习特点的认识构成了业务认知；词汇训练方法、练习设计原则以及学习效果的评价方法，则可以作为业务策略进行管理。</p>
+<p>随着学习活动持续开展，这三类资产可以分别得到积累和完善。如果学生在一段时间的训练之后没有取得预期的学习效果，我们既可以检查此前对学生学习困难的判断是否准确，也可以研究当前采用的训练方法是否合适。如果发现已有的评测信息不足以支持某项判断，还可以进一步完善评测设计和数据记录方式。</p>
+<figure class="fig"><img src="../../assets/img/9208de5f-5a5e-4998-9d0d-1f26239c1cb2.svg" alt="学习管理应用中的三类业务资产及其演进" loading="lazy" decoding="async"><figcaption><span class="fig-no">图5-10</span><span class="fig-txt">学习管理应用中的三类业务资产及其演进</span></figcaption></figure>
+<p>这种设计为学习管理应用提供了新的演进空间。即使软件没有增加新的传统业务功能，人和 AI 也可能随着学习认知的完善及教学方法的改进，更加合理地利用已有的评测、练习生成和任务管理能力，为学生提供更加适合其当前学习情况的学习安排。</p>
+<p>不过，要使这样的业务过程能够持续开展，我们还需要解决一些更加具体的应用设计问题。例如，软件应该采用怎样的信息结构来表达对学生的认识，如何保存这些认识及其形成依据，如何在新的业务活动结束之后更新已有认知，以及如何使不同的 AI 会话能够继承这些信息。这些问题已经超出了传统评测数据的管理范围，也是下一章将要重点研究的内容。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-2-cognition/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第二篇　AI Native 应用的认知基础</span>
+<span class="pager-kind">第二篇</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-2-cognition/chapter-06/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第六章　业务认知的表达与管理</span>
+<span class="pager-kind">第二篇 · 第 6 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#51-软件记录了什么" data-toc-id="51-软件记录了什么">5.1 软件记录了什么</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#软件中的业务记录" data-toc-id="软件中的业务记录">软件中的业务记录</a></li>
+<li><a class="toc-link toc-l3" href="#那些在业务活动中逐渐形成的认识" data-toc-id="那些在业务活动中逐渐形成的认识">那些在业务活动中逐渐形成的认识</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#52-数据与认知之间的距离" data-toc-id="52-数据与认知之间的距离">5.2 数据与认知之间的距离</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从记录业务事实到理解业务现象" data-toc-id="从记录业务事实到理解业务现象">从记录业务事实到理解业务现象</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知与数据处理结果的区别" data-toc-id="业务认知与数据处理结果的区别">业务认知与数据处理结果的区别</a></li>
+<li><a class="toc-link toc-l3" href="#认知具有不确定性" data-toc-id="认知具有不确定性">认知具有不确定性</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#53-业务认知是如何形成的" data-toc-id="53-业务认知是如何形成的">5.3 业务认知是如何形成的</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从已有信息形成初步认识" data-toc-id="从已有信息形成初步认识">从已有信息形成初步认识</a></li>
+<li><a class="toc-link toc-l3" href="#在业务活动中验证已有认识" data-toc-id="在业务活动中验证已有认识">在业务活动中验证已有认识</a></li>
+<li><a class="toc-link toc-l3" href="#认知的积累也包括对已有判断的修正" data-toc-id="认知的积累也包括对已有判断的修正">认知的积累也包括对已有判断的修正</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#54-为什么需要持续管理业务认知" data-toc-id="54-为什么需要持续管理业务认知">5.4 为什么需要持续管理业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#业务认知的继承" data-toc-id="业务认知的继承">业务认知的继承</a></li>
+<li><a class="toc-link toc-l3" href="#在持续变化的业务中维护认知" data-toc-id="在持续变化的业务中维护认知">在持续变化的业务中维护认知</a></li>
+<li><a class="toc-link toc-l3" href="#让认知积累成为业务活动的一部分" data-toc-id="让认知积累成为业务活动的一部分">让认知积累成为业务活动的一部分</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#55-重新认识软件中的业务资产" data-toc-id="55-重新认识软件中的业务资产">5.5 重新认识软件中的业务资产</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从业务信息到三类业务资产" data-toc-id="从业务信息到三类业务资产">从业务信息到三类业务资产</a></li>
+<li><a class="toc-link toc-l3" href="#不同业务资产之间的关系" data-toc-id="不同业务资产之间的关系">不同业务资产之间的关系</a></li>
+<li><a class="toc-link toc-l3" href="#为什么需要采用不同的管理方式" data-toc-id="为什么需要采用不同的管理方式">为什么需要采用不同的管理方式</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#56-当软件开始管理业务认知" data-toc-id="56-当软件开始管理业务认知">5.6 当软件开始管理业务认知</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从管理学习结果到管理学习认知" data-toc-id="从管理学习结果到管理学习认知">从管理学习结果到管理学习认知</a></li>
+<li><a class="toc-link toc-l3" href="#业务认知如何影响已有的软件功能" data-toc-id="业务认知如何影响已有的软件功能">业务认知如何影响已有的软件功能</a></li>
+<li><a class="toc-link toc-l3" href="#学习活动也可以承担认知更新的任务" data-toc-id="学习活动也可以承担认知更新的任务">学习活动也可以承担认知更新的任务</a></li>
+<li><a class="toc-link toc-l3" href="#从管理业务数据到积累业务资产" data-toc-id="从管理业务数据到积累业务资产">从管理业务数据到积累业务资产</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../../part-7-practice/index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

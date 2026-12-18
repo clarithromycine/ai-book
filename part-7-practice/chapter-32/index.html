@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三十二章　三条通向 AI Native 的实践路径 · AI Native 应用开发框架</title>
+<meta name="description" content="在前面的章节中，我们围绕 AI 参与业务活动之后软件所发生的变化，逐步建立了有关应用架构、业务认知、开发方法、工程治理及产品演进的认识。贯穿这些研究的学习管理应用，有相当一部分设计…">
+<meta name="generator" content="AI Native Book Site Builder">
+<meta property="og:title" content="第三十二章　三条通向 AI Native 的实践路径 · AI Native 应用开发框架">
+<meta property="og:description" content="在前面的章节中，我们围绕 AI 参与业务活动之后软件所发生的变化，逐步建立了有关应用架构、业务认知、开发方法、工程治理及产品演进的认识。贯穿这些研究的学习管理应用，有相当一部分设计…">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script>(function(){try{var t=localStorage.getItem('book-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();</script>
+</head>
+<body class="page-doc has-toc" data-root="../../">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html" aria-label="AI Native 应用开发框架 首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+      <span class="brand-name">AI Native 应用开发框架</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a class="topnav-link" href="../../index.html">首页</a>
+      <a class="topnav-link is-active" href="../../index.html#parts" aria-current="page">目录</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="searchOpen" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span class="search-btn-label">搜索</span><kbd class="search-kbd"><span class="kbd-cmd">⌘</span>K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="sidebar-head">
+    <span class="sidebar-title">全书目录</span>
+    <button class="sidebar-close" type="button" data-close-sidebar aria-label="关闭目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="side-nav">
+    <div class="side-group side-group-first">
+      <a class="side-top-link" href="../../foreword/index.html">
+        <span class="side-top-kicker">卷首</span>
+        <span class="side-top-title">为什么要写这本书</span>
+      </a>
+    </div>
+    <div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 01</span>
+    <a class="side-part-title" href="../../part-1-paradigm/index.html">第一篇　软件研发范式的变化</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-1-paradigm/chapter-01/index.html">
+<span class="side-no">01</span><span class="side-txt">第一章　AI 时代，我们需要怎样的软件</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-02/index.html">
+<span class="side-no">02</span><span class="side-txt">第二章　从 AI Assisted 到 AI Native</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-03/index.html">
+<span class="side-no">03</span><span class="side-txt">第三章　重新定义软件与 AI 的职责</span></a></li>
+<li><a class="side-link" href="../../part-1-paradigm/chapter-04/index.html">
+<span class="side-no">04</span><span class="side-txt">第四章　AI Native 应用的基本模型</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-1-paradigm/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">重新认识软件的设计</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 02</span>
+    <a class="side-part-title" href="../../part-2-cognition/index.html">第二篇　AI Native 应用的认知基础</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-2-cognition/chapter-05/index.html">
+<span class="side-no">05</span><span class="side-txt">第五章　从业务数据到业务认知</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-06/index.html">
+<span class="side-no">06</span><span class="side-txt">第六章　业务认知的表达与管理</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-07/index.html">
+<span class="side-no">07</span><span class="side-txt">第七章　业务认知的划分与组合</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-08/index.html">
+<span class="side-no">08</span><span class="side-txt">第八章　业务认知的呈现与投影</span></a></li>
+<li><a class="side-link" href="../../part-2-cognition/chapter-09/index.html">
+<span class="side-no">09</span><span class="side-txt">第九章　可持续演进的业务策略</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-2-cognition/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">为应用建立持续演进的认知基础</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 03</span>
+    <a class="side-part-title" href="../../part-3-architecture/index.html">第三篇　AI Native 应用架构</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-3-architecture/chapter-10/index.html">
+<span class="side-no">10</span><span class="side-txt">第十章　认识 AI 应用的基本技术体系</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-11/index.html">
+<span class="side-no">11</span><span class="side-txt">第十一章　AI Native 应用的基础能力</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-12/index.html">
+<span class="side-no">12</span><span class="side-txt">第十二章　面向 AI 的业务能力接口</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-13/index.html">
+<span class="side-no">13</span><span class="side-txt">第十三章　AI Harness 的架构与选型</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-14/index.html">
+<span class="side-no">14</span><span class="side-txt">第十四章　AI Client 与应用集成</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-15/index.html">
+<span class="side-no">15</span><span class="side-txt">第十五章　AI 执行环境的部署架构</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-16/index.html">
+<span class="side-no">16</span><span class="side-txt">第十六章　AI Session 与业务执行</span></a></li>
+<li><a class="side-link" href="../../part-3-architecture/chapter-17/index.html">
+<span class="side-no">17</span><span class="side-txt">第十七章　AI Native 应用的统一参考架构</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-3-architecture/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务认知走向可执行的应用架构</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 04</span>
+    <a class="side-part-title" href="../../part-4-development/index.html">第四篇　从需求到实现的开发指南</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-4-development/chapter-18/index.html">
+<span class="side-no">18</span><span class="side-txt">第十八章　AI 驱动的需求探索</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-19/index.html">
+<span class="side-no">19</span><span class="side-txt">第十九章　架构决策</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-20/index.html">
+<span class="side-no">20</span><span class="side-txt">第二十章　Data、Scope 与 Context 设计</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-21/index.html">
+<span class="side-no">21</span><span class="side-txt">第二十一章　AI 业务流程与 MCP</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-22/index.html">
+<span class="side-no">22</span><span class="side-txt">第二十二章　最小可用应用</span></a></li>
+<li><a class="side-link" href="../../part-4-development/chapter-23/index.html">
+<span class="side-no">23</span><span class="side-txt">第二十三章　AI 集成与产品交付</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-4-development/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务需求走向实际产品</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 05</span>
+    <a class="side-part-title" href="../../part-5-governance/index.html">第五篇　工程规范与质量治理</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-5-governance/chapter-24/index.html">
+<span class="side-no">24</span><span class="side-txt">第二十四章　统一业务交互协议</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-25/index.html">
+<span class="side-no">25</span><span class="side-txt">第二十五章　数据一致性与安全治理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-26/index.html">
+<span class="side-no">26</span><span class="side-txt">第二十六章　AI 质量管理</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-27/index.html">
+<span class="side-no">27</span><span class="side-txt">第二十七章　标准化与可复用组件</span></a></li>
+<li><a class="side-link" href="../../part-5-governance/chapter-28/index.html">
+<span class="side-no">28</span><span class="side-txt">第二十八章　从规范定义到质量治理的实践</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-5-governance/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">从业务灵活性走向可靠的业务活动</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 06</span>
+    <a class="side-part-title" href="../../part-6-evolution/index.html">第六篇　AI Native 产品的持续演进</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link" href="../../part-6-evolution/chapter-29/index.html">
+<span class="side-no">29</span><span class="side-txt">第二十九章　从预定义功能到动态业务能力</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-30/index.html">
+<span class="side-no">30</span><span class="side-txt">第三十章　认知、策略与功能的渐进式固化</span></a></li>
+<li><a class="side-link" href="../../part-6-evolution/chapter-31/index.html">
+<span class="side-no">31</span><span class="side-txt">第三十一章　从产品演进到人机共同成长</span></a></li>
+    <li><a class="side-link side-link-summary" href="../../part-6-evolution/summary/index.html">
+<span class="side-no">小结</span><span class="side-txt">在共同的业务实践中持续成长</span></a></li>
+  </ul>
+</div>
+<div class="side-group">
+  <div class="side-part">
+    <span class="side-part-no">PART 07</span>
+    <a class="side-part-title" href="../index.html">第七篇　真实项目与实践验证</a>
+  </div>
+  <ul class="side-list">
+    <li><a class="side-link is-active" href="index.html" aria-current="page">
+<span class="side-no">32</span><span class="side-txt">第三十二章　三条通向 AI Native 的实践路径</span></a></li>
+<li><a class="side-link" href="../chapter-33/index.html">
+<span class="side-no">33</span><span class="side-txt">第三十三章　从具体实践到通用开发框架</span></a></li>
+<li><a class="side-link" href="../chapter-34/index.html">
+<span class="side-no">34</span><span class="side-txt">第三十四章　Vibe Writing：这本书是如何形成的</span></a></li>
+    
+  </ul>
+</div>
+  </nav>
+  <div class="side-foot">
+    <span>AI Native Application Development Framework</span>
+  </div>
+</aside>
+  <div class="scrim" id="scrim" data-close-sidebar></div>
+  <main class="main" id="main">
+    <div class="doc">
+      <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span class="crumb-sep">/</span><a href="../../part-7-practice/index.html">第七篇　真实项目与实践验证</a><span class="crumb-sep">/</span><span>第 32 章</span></nav>
+      <header class="doc-head">
+        
+        <h1 class="doc-title">第三十二章　三条通向 AI Native 的实践路径</h1>
+        
+        <p class="doc-meta">约 20,266 字 · 阅读约 48 分钟 · 31 幅图表</p>
+      </header>
+      <details class="toc-mobile">
+  <summary>本页目录</summary>
+  <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#321-timebank从家庭时间管理到-ai-native-学习应用" data-toc-id="321-timebank从家庭时间管理到-ai-native-学习应用">32.1 TimeBank：从家庭时间管理到 AI Native 学习应用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一个家庭生活中的问题出发" data-toc-id="从一个家庭生活中的问题出发">从一个家庭生活中的问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#从完成学习任务到研究学习本身" data-toc-id="从完成学习任务到研究学习本身">从完成学习任务到研究学习本身</a></li>
+<li><a class="toc-link toc-l3" href="#让-ai-进入已经存在的业务活动" data-toc-id="让-ai-进入已经存在的业务活动">让 AI 进入已经存在的业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#理想化设计与现实中的工程选择" data-toc-id="理想化设计与现实中的工程选择">理想化设计与现实中的工程选择</a></li>
+<li><a class="toc-link toc-l3" href="#从实践中发现下一阶段的建设方向" data-toc-id="从实践中发现下一阶段的建设方向">从实践中发现下一阶段的建设方向</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#322-pios从内容无损迁移到-ai-integrated-document-ide" data-toc-id="322-pios从内容无损迁移到-ai-integrated-document-ide">32.2 PIOS：从内容无损迁移到 AI Integrated Document IDE</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一个内容复制问题出发" data-toc-id="从一个内容复制问题出发">从一个内容复制问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#从文档编辑器到-document-ide" data-toc-id="从文档编辑器到-document-ide">从文档编辑器到 Document IDE</a></li>
+<li><a class="toc-link toc-l3" href="#将-ai-引入文档工作环境" data-toc-id="将-ai-引入文档工作环境">将 AI 引入文档工作环境</a></li>
+<li><a class="toc-link toc-l3" href="#从自行建设到复用成熟的-ai-harness" data-toc-id="从自行建设到复用成熟的-ai-harness">从自行建设到复用成熟的 AI Harness</a></li>
+<li><a class="toc-link toc-l3" href="#利用-ai-持续改善软件" data-toc-id="利用-ai-持续改善软件">利用 AI 持续改善软件</a></li>
+<li><a class="toc-link toc-l3" href="#从真实业务活动到新的应用能力" data-toc-id="从真实业务活动到新的应用能力">从真实业务活动到新的应用能力</a></li>
+<li><a class="toc-link toc-l3" href="#重新审视私密区的安全设计" data-toc-id="重新审视私密区的安全设计">重新审视私密区的安全设计</a></li>
+<li><a class="toc-link toc-l3" href="#从产品建设到跨项目复用" data-toc-id="从产品建设到跨项目复用">从产品建设到跨项目复用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#323-praxisbank生长于-ai-工作环境中的认知管理平台" data-toc-id="323-praxisbank生长于-ai-工作环境中的认知管理平台">32.3 PraxisBank：生长于 AI 工作环境中的认知管理平台</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从-ai-工作环境中的问题出发" data-toc-id="从-ai-工作环境中的问题出发">从 AI 工作环境中的问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#为项目建立独立的认知载体" data-toc-id="为项目建立独立的认知载体">为项目建立独立的认知载体</a></li>
+<li><a class="toc-link toc-l3" href="#人与-ai-如何利用同一份项目认知" data-toc-id="人与-ai-如何利用同一份项目认知">人与 AI 如何利用同一份项目认知</a></li>
+<li><a class="toc-link toc-l3" href="#超越项目-context-的认知生命周期" data-toc-id="超越项目-context-的认知生命周期">超越项目 Context 的认知生命周期</a></li>
+<li><a class="toc-link toc-l3" href="#从存储认知到正确利用认知" data-toc-id="从存储认知到正确利用认知">从存储认知到正确利用认知</a></li>
+<li><a class="toc-link toc-l3" href="#在本书的创作过程中利用-praxisbank" data-toc-id="在本书的创作过程中利用-praxisbank">在本书的创作过程中利用 PraxisBank</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#324-从实际问题到共同的研究基础" data-toc-id="324-从实际问题到共同的研究基础">32.4 从实际问题到共同的研究基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#三个项目所经历的不同变化" data-toc-id="三个项目所经历的不同变化">三个项目所经历的不同变化</a></li>
+<li><a class="toc-link toc-l3" href="#实际业务活动如何产生新的研发方向" data-toc-id="实际业务活动如何产生新的研发方向">实际业务活动如何产生新的研发方向</a></li>
+<li><a class="toc-link toc-l3" href="#从实践中获得研究依据" data-toc-id="从实践中获得研究依据">从实践中获得研究依据</a></li>
+</ul>
+</li>
+</ul>
+</details>
+      <article class="prose">
+<p>在前面的章节中，我们围绕 AI 参与业务活动之后软件所发生的变化，逐步建立了有关应用架构、业务认知、开发方法、工程治理及产品演进的认识。贯穿这些研究的学习管理应用，有相当一部分设计来源于真实的软件建设及使用经验，但为了充分讨论各种设计的可能性，我们并没有将研究限制在某个产品已经实现的能力之内。现在，我们可以回到这些研究最初发生的环境，看看实际的软件究竟发展成了怎样的形态。</p>
+<p>本章所介绍的三个项目并不是为了验证这套开发框架而专门建设的。TimeBank 起源于家庭生活中的时间管理问题，PIOS 则与使用 TimeBank 时产生的文档内容迁移需求有关，而 PraxisBank 所面对的认知管理问题，直接产生于人与 AI 持续开展研究和研发活动的过程。它们的设计目标和技术路线都曾随着实际工作的开展发生变化，其中有些认识先于本书的研究形成，也有一些设计是在本书研究过程中得到重新审视的。</p>
+<p>真实的软件建设需要面对许多概念设计中可以暂时不考虑的因素，包括产品的实际运行环境、技术能力、使用成本、已有业务基础及用户的操作习惯。因此，本章将尽可能保留这些项目在实际建设过程中所经历的选择、调整及尚未解决的问题。读者可以通过真实的产品界面及业务活动理解相关设计的实际价值，也可以观察到设计思想与最终工程形态之间存在的差异。这些材料将成为我们进一步研究通用开发框架的实践依据。</p>
+<h2 id="321-timebank从家庭时间管理到-ai-native-学习应用" tabindex="-1">32.1 TimeBank：从家庭时间管理到 AI Native 学习应用<a class="heading-anchor" href="#321-timebank从家庭时间管理到-ai-native-学习应用" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="从一个家庭生活中的问题出发" tabindex="-1">从一个家庭生活中的问题出发<a class="heading-anchor" href="#从一个家庭生活中的问题出发" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>TimeBank 最初的建设动机与 AI 并没有直接关系。作者在家庭生活中遇到了一个相当具体的问题：孩子使用 iPad 的时间较长，希望能够建立一种适合家庭实际情况的时间管理方式。最初的想法是让孩子通过完成一定的学习任务获得相应的 iPad 使用时间。家长可以根据实际需要设置任务及其对应的时间奖励，孩子完成任务之后获得可以用于兑换设备使用时间的分钟数，从而使学习任务与设备使用之间建立一种明确的业务关系。</p>
+<p>为了支持这一想法，软件需要管理家庭成员、任务、任务完成情况、奖励规则以及可以使用的时间余额。孩子提交任务之后，家长可以进行审核，在任务得到批准之后将相应的奖励计入分钟账本。孩子希望使用受到限制的应用时，可以按照相应的兑换规则使用账本中的时间，由软件管理兑换及设备端的使用授权。这些业务活动具有比较明确的状态及处理规则，采用传统的软件设计方式就可以为家庭提供相应的支持。</p>
+<figure class="fig"><img src="../../assets/img/0acc8d4a-b9ed-5a33-a1f5-f0ed8b1e27e6.svg" alt="家庭任务与分钟奖励的业务关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-1</span><span class="fig-txt">家庭任务与分钟奖励的业务关系</span></figcaption></figure>
+<p>图32-1所表达的是 TimeBank 原有业务的基本关系。在实际实现中，任务批准、奖励入账和时间兑换需要保持相应的业务一致性，设备端则需要根据已经获得的授权管理使用时间及其到期后的限制。学习任务只是可以获得奖励的任务类型之一，家庭中的其他日常任务也可以通过类似的方式组织。即使完全不引入 AI，应用所建立的这一套家庭任务与时间管理能力仍然具有相对独立的业务价值。</p>
+<figure class="fig"><img src="../../assets/img/5f71360f-81c6-5fe2-8454-179b7a9f2937.png" alt="TimeBank 孩子端的任务与时间管理界面" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-2</span><span class="fig-txt">TimeBank 孩子端的任务与时间管理界面</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/fbd0756b-68c4-5a07-aaeb-8883f9dd68b9.png" alt="TimeBank 的分钟账本与时间兑换记录" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-3</span><span class="fig-txt">TimeBank 的分钟账本与时间兑换记录</span></figcaption></figure>
+<p>从孩子使用软件的角度来看，这种应用形态十分直接：了解自己需要完成哪些任务，提交完成结果，查看获得的奖励以及可以使用的时间。图32-2展示了孩子端的时间余额、日常任务及学习任务，图32-3则呈现了历史账本中的奖励入账与兑换扣账记录。对于开发人员而言，这也是一个重要的建设基础，因为 AI 后续参与的学习活动并不需要重新定义整个家庭任务及时间管理机制，而可以利用应用已经具备的业务能力。</p>
+<h3 id="从完成学习任务到研究学习本身" tabindex="-1">从完成学习任务到研究学习本身<a class="heading-anchor" href="#从完成学习任务到研究学习本身" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在这样的家庭活动中，完成学习任务与获得良好的学习效果是两个不同的问题。一份数学练习可以按照约定完成，一篇英语阅读也可以得到相应的分数，但这些结果并不足以解释孩子是否理解了相关知识、某个错误是怎样产生的，以及下一次应该安排怎样的训练。随着学习活动不断开展，家长除了需要管理任务及其完成情况，还希望能够逐渐理解孩子的学习表现，并利用这些认识改善后续的学习安排。</p>
+<p>TimeBank 在家庭任务管理的基础上提供了学习内容及作答管理能力。应用可以管理由家长准备的练习，将其作为学习任务交给孩子，保存实际提交的答案及相关评价。对于具有明确判分规则的题目，软件可以进行相应的确定性处理；对于需要结合题目、作答表现及教学目标开展的分析，则需要更加丰富的业务理解。这样的设计使一次学习活动能够留下可以在后续研究中利用的业务记录，而不只是产生一次奖励时间的结算结果。</p>
+<figure class="fig"><img src="../../assets/img/4b04feef-33a2-5d56-9b26-92bf5db7e536.png" alt="TimeBank 孩子端的学习任务与历史答卷回看" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-4</span><span class="fig-txt">TimeBank 孩子端的学习任务与历史答卷回看</span></figcaption></figure>
+<p>图32-4展示的是孩子端已经完成的英语阅读练习的第三次答卷回看，阅读材料、题目、作答结果及评价入口均由专业应用呈现。孩子在使用 TimeBank 完成练习时，并不需要直接与 AI 进行对话。软件已经为这种相对稳定的学习活动建立了适合孩子使用的操作方式。题目以相应的形式展示，答案由孩子提交，并由软件保存为实际发生的学习事实。即使练习内容由 AI 参与设计，孩子端的交互方式也可以保持原有形态，AI 的参与并不要求每一个业务参与者都改变自己的软件使用习惯。</p>
+<p>对于家长而言，准备练习和研究作答结果所涉及的工作则有很大的变化空间。不同的孩子、不同的学科以及同一个孩子在不同时期的学习情况，都可能产生不同的教学需求。如果针对这些需求不断增加固定的题目生成和分析功能，开发工作可能会越来越复杂，而且仍然很难预先覆盖所有值得研究的学习问题。AI 所具备的理解、推理和生成能力，为这部分业务活动提供了另一种实现方式。</p>
+<h3 id="让-ai-进入已经存在的业务活动" tabindex="-1">让 AI 进入已经存在的业务活动<a class="heading-anchor" href="#让-ai-进入已经存在的业务活动" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在实际使用中，TimeBank 采用了一种与前面章节中的概念设计有所不同的交互方式。家长可以直接在 ChatGPT 中与 AI 讨论学习问题，结合孩子此前的学习情况研究本次训练目标，并逐步形成适合的题目内容。TimeBank 通过 MCP 提供相应的业务能力，使 AI 在获得授权后能够查询相关信息、生成学习任务草稿、获取实际答卷以及保存评价结果。家长并不需要将 AI 生成的全部内容逐项重新输入到应用中。</p>
+<p>TimeBank 同时保留了专业应用中的题库及任务管理机制。AI 可以生成 Assessment 草稿，家长仍然可以在题库中检查题目内容，并按照已有的业务流程进行确认和布置。草稿与已经交付给孩子的学习任务具有不同的业务状态，不能因为 AI 已经生成一份练习，就将其视为孩子已经收到的正式任务。对于已经布置的内容，也需要保护实际学习记录与相应题目版本之间的关系。</p>
+<figure class="fig"><img src="../../assets/img/7a57aceb-8b1a-5cf8-82e9-693c929c927d.png" alt="图32-5（a） 家长在题库中核对学习任务草稿" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-5（a） 家长在题库中核对学习任务草稿</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/8180e2f6-de8b-5f1e-b761-9f90c6a9966a.png" alt="图32-5（b） 家长端正式布置的学习任务及时间奖励" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-5（b） 家长端正式布置的学习任务及时间奖励</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/b57ac902-514b-5cdd-a8b2-ba0d19efba26.png" alt="图32-6（a） 家长在 ChatGPT 中提出训练需求，AI 设计练习" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-6（a） 家长在 ChatGPT 中提出训练需求，AI 设计练习</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/974fa232-960f-5679-8938-89638efb758b.png" alt="图32-6（b） ChatGPT 中呈现的 TimeBank 草稿创建结果与词汇召回安排" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-6（b） ChatGPT 中呈现的 TimeBank 草稿创建结果与词汇召回安排</span></figcaption></figure>
+<p>图32-5（a）和图32-5（b）分别展示家长端的题库草稿和正式布置后的任务，图32-6则展示外部 AI 环境中的出题过程及草稿创建结果。这些截图选自实际使用中的代表性场景，并非同一次学习任务的连续记录。家长在 ChatGPT 中可以较为自由地讨论学习需求，必要时对生成的题目提出修改要求；TimeBank 则提供相对稳定的题库管理、任务布置及状态维护能力。在这一协作关系中，ChatGPT 负责组织需要进行理解和生成的工作，TimeBank 负责维护业务对象及其状态，人负责决定训练目标和正式交付的内容。</p>
+<p>孩子完成任务之后，家长还可以在 ChatGPT 中发起答卷分析。AI 利用应用提供的查询能力获得对应的题目、实际提交的答案及已有评价信息，研究错误产生的可能原因，并形成适合家长和孩子阅读的反馈。应用已经保存的题目与作答是评价的事实依据，AI 对学习问题的解释则需要结合这些依据进行判断。对于无法从实际记录中得到充分支持的认识，应当保留其不确定性，而不应将分析结果直接当作已经确认的学习事实。</p>
+<figure class="fig"><img src="../../assets/img/cedbf735-219d-52f5-a2d6-503527234e7a.png" alt="图32-7（a） AI 对实际答卷中的阅读错误开展分析" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-7（a） AI 对实际答卷中的阅读错误开展分析</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/c915bd8d-3d86-5526-ac0f-98312f25d2dd.png" alt="图32-7（b） AI 提出后续训练建议及词汇复习安排" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-7（b） AI 提出后续训练建议及词汇复习安排</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/1a7e9a5a-01a1-52fd-879e-35bc13b3e87b.png" alt="AI 学习评价在 TimeBank 孩子端的呈现" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-8</span><span class="fig-txt">AI 学习评价在 TimeBank 孩子端的呈现</span></figcaption></figure>
+<p>图32-7（a）中的评价指出，学生曾将历史文字记录误解为事件首次发生的证据，并区分首次答错与重做纠正所能支持的不同认识。图32-7（b）进一步给出同义表达识别的专项训练建议以及词汇复习日期的更新结果。由此可以看到，AI 参与的学习研究能够根据作答证据形成新的训练方向，而不局限于解释某道题为什么答错。</p>
+<p>图32-8选自另一份历史学习评价。评价中同时保留了系统评分与人工复核结果，并结合前一天的词汇学习情况及本次作答中的具体问题，给出适合孩子阅读的反馈。这既体现了确定性判分与语义评价的互补，也展示了不同业务参与者所需要的信息表达方式：家长可以研究较为详细的分析，孩子则可以在熟悉的学习界面中获得面向自身学习活动的指导。</p>
+<p>AI 在这个过程中参与的不只是信息生成。通过对专业应用业务能力的调用，讨论所产生的练习内容及评价可以进入实际的业务系统，而孩子在应用中完成任务所产生的事实又可以成为 AI 下一次分析的依据。图32-9归纳了这种业务协作中的主要对象和交接关系。原有家庭任务审核及奖励机制仍然存在，评价的生成并不自动意味着任务已经批准，更不意味着软件应该直接改变账本中的时间余额。</p>
+<figure class="fig"><img src="../../assets/img/5c291682-f3cc-5242-839b-b7174e90bb1f.svg" alt="学习任务从设计到实际反馈的业务闭环" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-9</span><span class="fig-txt">学习任务从设计到实际反馈的业务闭环</span></figcaption></figure>
+<p>这种实现也使人与 AI 可以逐渐研究更加深入的学习问题。例如，在实际开展英语阅读训练的过程中，家长与 AI 需要区分孩子对词汇的掌握情况和理解文章、寻找依据、进行推理的能力。学生正确回答某个问题，并不必然意味着他已经掌握了其中出现的词汇；某次作答错误也不一定能够说明某种阅读能力存在不足。TimeBank 已有的词汇标记及答卷记录，使这类研究能够结合不同的业务证据开展，并为后续的专项验证提供材料。</p>
+<p>在这个案例中，还可以看到认知积累与当前工程实现之间的区别。家长和 AI 已经在实际训练中形成了一些需要反复利用的出题原则和词汇训练方法，但不能因此认为这些原则已经全部成为 TimeBank 中独立管理的、具有版本记录的业务策略。正如第六篇所讨论的，实际活动中形成的认识需要根据其复用价值及当前实现条件，逐步转化为适当的业务资产。这也是 TimeBank 后续演进需要研究的内容。</p>
+<h3 id="理想化设计与现实中的工程选择" tabindex="-1">理想化设计与现实中的工程选择<a class="heading-anchor" href="#理想化设计与现实中的工程选择" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>读者可能已经发现，TimeBank 的实际界面与本书前面所描述的学习管理应用并不完全相同。在前面的研究中，我们采用了相对理想化的设计条件来讨论业务认知、动态交互和 AI 参与业务活动的各种可能性，其中部分设计示例将 AI 对话与传统操作界面放在同一个工作环境中。而实际运行的 TimeBank 并没有要求这些交互必须发生在同一个 App 内。它保留了原有的专业业务界面，并通过外部 ChatGPT 提供另一种业务交互方式。</p>
+<p>在选择实际的实现路径时，开发人员需要考虑如何获得相应的 AI 执行环境。按照本项目当时所考虑的技术条件，如果在专业应用中直接集成所选的通用 Harness，需要考虑桌面端运行环境的依赖，或者建设可以由移动端访问的服务端执行环境。对于一个主要服务于家庭学习和 iPad 使用管理的应用而言，要求用户额外依赖桌面计算机并不一定合适，而独立部署服务端 Harness 也会带来额外的开发、运行及维护成本。</p>
+<p>TimeBank 当前采用的方案是将专业业务能力与外部 AI 环境连接起来。应用可以通过 MCP 向经过授权的 ChatGPT 连接提供相应的业务操作，而无需在孩子端或家长端运行独立的模型执行机制。ChatGPT 所提供的交互、模型调用以及任务组织能力由宿主环境承担，TimeBank 则负责业务服务、数据管理和相关的业务约束。图32-10展示了这种实现的主要逻辑关系，并不代表所有组件都必须采用某种固定的物理部署方式。</p>
+<figure class="fig"><img src="../../assets/img/eb9bb8fd-8340-5481-8aae-c4eb78a204dd.svg" alt="TimeBank 与外部通用 AI Harness 的实际集成关系" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-10</span><span class="fig-txt">TimeBank 与外部通用 AI Harness 的实际集成关系</span></figcaption></figure>
+<p>这种架构选择还有一个重要的经济因素。在本项目当前的实际使用方式下，家长利用已有的 ChatGPT 服务权益开展学习研究，TimeBank 不需要为这些活动另外发起模型 API 调用，也没有因此产生独立的模型推理费用。对于希望以较低成本尝试 AI Native 应用的开发团队而言，这使其可以优先建设真正具有专业业务价值的内容，而不是先投入大量资源建设通用 AI 运行基础设施。</p>
+<p>不过，这里的免费连接需要结合实际使用条件理解。它并不意味着模型推理不需要计算资源，也不意味着所有用户在任何时候都能够免费获得同样的 AI 能力。宿主产品的账号权益、连接能力、使用额度及收费方式都可能发生变化，TimeBank 自身的业务服务同样存在建设和维护成本。外部 Harness 的复用是当前条件下的实际工程选择，其经济性及可用性仍然需要随着这些条件的变化重新评价。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表32-1</span><span class="fig-txt">理想化设计与 TimeBank 当前实现的比较</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设计维度</th>
+<th>本书中的设计示例</th>
+<th>TimeBank 当前实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务交互</td>
+<td>可将 AI 对话与专业界面集成</td>
+<td>专业 App 与外部 ChatGPT 分离</td>
+</tr>
+<tr>
+<td>AI 执行</td>
+<td>可根据需求选择不同的 Harness 及部署方式</td>
+<td>复用 ChatGPT 所提供的执行环境</td>
+</tr>
+<tr>
+<td>能力接入</td>
+<td>通过业务能力接口管理可用操作</td>
+<td>通过 MCP 提供已经建设的业务能力</td>
+</tr>
+<tr>
+<td>学习交付</td>
+<td>AI 设计与程序交付相互协作</td>
+<td>草稿、家长核对、正式任务及实际答卷</td>
+</tr>
+<tr>
+<td>运行经济性</td>
+<td>根据实施方案评估建设与模型成本</td>
+<td>当前不额外承担独立模型 API 推理费用</td>
+</tr>
+<tr>
+<td>认知与策略</td>
+<td>研究相对完整的持久化及治理机制</td>
+<td>按已有学习记录、词汇能力及实际需求逐步扩展</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>从表32-1可以看出，理想化设计与实际产品之间的差异，既包括交互方式和运行环境的选择，也包括业务能力建设的成熟程度。前者说明同样的业务协作关系可以存在于不同的软件环境中，后者则提醒我们，理论上合理的设计仍然需要根据实际价值逐步建设，不能通过架构图或界面示例来证明某项能力已经实现。TimeBank 的现实形态并不构成对书中所有设计的验证，但能够为其中部分设计认识提供具体的实践依据。</p>
+<h3 id="从实践中发现下一阶段的建设方向" tabindex="-1">从实践中发现下一阶段的建设方向<a class="heading-anchor" href="#从实践中发现下一阶段的建设方向" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>随着 TimeBank 被持续用于学习管理，实际使用也暴露出新的建设需求。例如，家长已经形成了一些出题及检查原则，希望在更换 AI 会话之后仍然能够得到可靠的继承；针对孩子不同学科的学习情况，也希望能够在家长端获得更加容易理解的认知表达。现有词汇训练过程中逐渐积累的记录，则使家长有机会研究如何安排已经学习过的词汇复测，并在存在较多待消化词汇时适当调整新词引入的数量。</p>
+<p>这些问题与本书关于认知管理、业务策略和认知投影的研究存在直接联系，但在当前项目中仍然需要进一步实施和验证。按照目前的演进计划，出题及检查策略的独立版本管理、按学生和学科呈现的认知视图，以及更加完善的词汇复习安排，都属于下一阶段的建设方向。对需要语义理解的开放式答案进行结构化延后评卷，也是已经提出的设计需求，不能与现有的确定性判分及 AI 文字评价能力混为一谈。</p>
+<p>这一演进过程还需要保护原有的家庭业务。新的学习认知管理及 AI 评价能力不应因为自身的执行异常而阻断孩子提交任务、家长审核、奖励入账和设备时间兑换。研发团队可以根据实际需要逐步完善专业能力接口及数据模型，在每一次建设中验证已有业务是否仍然可靠。对于尚未获得足够业务证据的设计，则可以继续通过家长与 AI 的讨论和实际学习活动加以研究，而没有必要一次性完成所有预想中的产品功能。</p>
+<p>回顾 TimeBank 的建设过程，可以发现它最初所面对的只是一个家庭时间管理问题。随着应用的实际使用，人对学习活动的认识逐渐发生变化，软件所需要支持的业务范围也随之扩大。AI 的参与为这些活动提供了新的处理方式，而新的实际活动又使人和 AI 有机会发现更多值得建设的能力。对于本书所讨论的开发方法而言，这个案例的价值正在于它保留了这种真实的渐进过程：开发人员不必从一个完整的 AI Native 产品开始，既有业务基础同样可以成为持续演进的起点。</p>
+<p>TimeBank 说明了专业应用如何利用外部通用 AI Harness 参与实际业务。在另一类应用中，人和 AI 需要更加频繁地围绕相同的业务对象进行交流、修改和创造，交互环境本身便可能成为重要的设计对象。接下来，我们将通过本书实际使用的文档工作环境，研究这种协作关系的另一种工程实现。</p>
+<h2 id="322-pios从内容无损迁移到-ai-integrated-document-ide" tabindex="-1">32.2 PIOS：从内容无损迁移到 AI Integrated Document IDE<a class="heading-anchor" href="#322-pios从内容无损迁移到-ai-integrated-document-ide" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="从一个内容复制问题出发" tabindex="-1">从一个内容复制问题出发<a class="heading-anchor" href="#从一个内容复制问题出发" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>PIOS（Personal Intelligence OS）的建设与上一节介绍的 TimeBank 存在直接联系。在利用 ChatGPT 为孩子设计学习任务的过程中，作者经常需要将 AI 生成的内容保存下来，供后续编辑、打印或再次使用。与普通的文字材料不同，学习内容中可能包含数学公式、几何图形、表格以及需要保持相互引用关系的图文内容。即使这些内容在 AI 对话界面中已经得到了正确的呈现，将它们迁移到另一个应用之后，也不一定能够保持原有的结构与表现效果。</p>
+<p>在当时的实际使用过程中，作者曾尝试使用 Obsidian 和 Notion 等文档工具保存这些内容，但在所采用的复制路径及具体学习材料上，未能达到期望的完整迁移效果。对于一份数学练习而言，如果公式需要重新录入、图形需要单独保存、表格结构需要重新调整，那么即使 AI 已经完成了题目设计，人仍然需要花费额外的时间整理这些内容。正是为了减少这类重复工作，作者决定自行建设一个文档工具。</p>
+<figure class="fig"><img src="../../assets/img/2910774d-df8c-5fc3-a0a8-53d8f0aa238b.png" alt="图32-11（a） ChatGPT 生成包含数学符号与图形的学习材料" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-11（a） ChatGPT 生成包含数学符号与图形的学习材料</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/10ee95f0-31b6-5b68-a8b3-c723971996fe.png" alt="图32-11（b） 学习材料迁移至 PIOS 后的呈现效果" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-11（b） 学习材料迁移至 PIOS 后的呈现效果</span></figcaption></figure>
+<p>这个需求所涉及的内容迁移，并不只是将已经呈现的页面保存为一张图片。作者希望在迁移之后仍然能够修改题目文字和数学公式，保留图形资源与正文之间的引用关系，并利用原有的文档结构继续组织内容。因此，PIOS 需要处理的是可以继续使用的文档及其相关资源，而不仅仅是页面的视觉结果。图32-11展示了同一份往返运动练习在 ChatGPT 和 PIOS 中的呈现，题目文字、标题层级、数学符号和示意图得以保留，而具体排版可以随编辑环境变化。这个实例体现了内容迁移的目标，但不能据此认定所有复杂材料都已实现无损迁移。</p>
+<p>从研发的起点来看，当时的 PIOS 还不是一个已经完成整体设计的个人智能工作环境。它所要解决的是在两个应用之间迁移 AI 生成内容时出现的具体问题。随着使用逐渐深入，保存下来的内容越来越多，作者开始需要对这些文档进行长期组织和维护。原先用于承接 AI 输出结果的工具，也逐渐成为独立的知识工作环境，新的产品方向在这一过程中形成。</p>
+<h3 id="从文档编辑器到-document-ide" tabindex="-1">从文档编辑器到 Document IDE<a class="heading-anchor" href="#从文档编辑器到-document-ide" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>AI 对话中的内容通常与一段具体的交流过程有关，而人在持续开展工作时，所关心的对象可能是一篇正在修改的文章、一套不断完善的技术方案，或者由大量文档及附件构成的知识体系。同一个工作对象可能经历多次讨论，并在不同的 AI 会话中获得补充。对于这样的工作方式，仅仅将每次对话结果分别保存下来还不够，还需要有一个能够持续管理文档及其变化的空间。</p>
+<p>PIOS 采用本地工作区组织文档，以 Markdown 及相关附件作为主要的内容载体，并引入了 GitHub 与 Git 的版本管理机制。文档及其资源可以按照目录组织，在日常编辑过程中保存到本地工作区；对于需要进行版本维护和跨设备使用的工作区，可以通过已有的 Git 仓库及同步机制管理内容的变化。这样，PIOS 可以将研发资源更多地用于文档编辑及知识工作的实际需求，而不是从头建设一套通用的版本管理服务。</p>
+<figure class="fig"><img src="../../assets/img/7cda65a5-bfce-5f60-b489-579675498ab0.png" alt="图32-12（a） PIOS 文档历史版本列表" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-12（a） PIOS 文档历史版本列表</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/2cad5cd8-8999-5ba9-abbd-785edebc8a89.png" alt="图32-12（b） 历史版本查看与恢复" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-12（b） 历史版本查看与恢复</span></figcaption></figure>
+<p>图32-12展示了文档历史版本列表及历史内容的查看与恢复入口。用户能够选择恢复某个版本，同时保留现有历史。这里还需要区分本地文档的保存与远端同步。用户修改文档之后，首先需要确保相应内容能够可靠地保存在工作区中；远端版本记录及跨设备同步则是另外的业务活动，需要处理同步时机、内容冲突以及同步范围等问题。项目已经建设了本地历史和 GitHub 同步能力，并对部分同步场景进行了验证，但真实工作区在不同设备上的完整同步情况仍需继续验收，不能仅依据本地测试认定所有使用场景已经得到保障。</p>
+<p>随着文档目录、附件、历史版本、搜索及编辑能力的逐步完善，PIOS 的建设目标也发生了变化。与一般的文档阅读或记录工具相比，作者希望在同一个工作区内完成知识内容的组织、编辑、研究以及与 AI 的协作，因此开始将其作为面向文档的集成工作环境（Document IDE）来建设。文档及其关联资源成为这些活动所围绕的主要业务对象，AI 生成的内容则是知识工作可能产生的多种结果之一。</p>
+<h3 id="将-ai-引入文档工作环境" tabindex="-1">将 AI 引入文档工作环境<a class="heading-anchor" href="#将-ai-引入文档工作环境" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>当文档工作逐渐成为一个持续进行的活动时，原先的内容迁移问题可以从另外一个角度进行研究。如果 AI 已经能够参与文档内容的生成、研究与修改，那么每次修改是否都必须先在独立的 AI 对话界面中完成，再由人将结果复制回文档？对于包含多个相互关联的文档的工作区，这类操作还可能要求人不断向 AI 提供最新的内容，并说明当前所研究的问题与已有文档之间的关系。</p>
+<p>PIOS 由此开始尝试将 AI 直接引入文档工作环境。当前产品采用三栏工作台的交互方式，左侧用于组织工作区及文档，中间是用户阅读和编辑内容的区域，右侧用于开展 AI 对话。在共享区的授权范围内，AI 会话能够围绕工作区中的文档开展研究，并通过相应的文档能力参与内容修改。用户仍然可以直接使用熟悉的编辑器完成修改，也可以先与 AI 讨论一项具体的工作，再根据实际需要采用 AI 提出的内容。</p>
+<figure class="fig"><img src="../../assets/img/25c29319-ada9-5671-a781-a3b142bcf5f1.png" alt="本书在 PIOS 中的文档工作台" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-13</span><span class="fig-txt">本书在 PIOS 中的文档工作台</span></figcaption></figure>
+<p>对于文档编辑而言，AI 参与工作的能力与用户对文档的控制权需要同时得到保障。PIOS 已经为共享区建设了单篇 Markdown 的编辑提案机制：AI 可以基于当前文档及相应版本提出具体的替换或追加内容，用户可以查看修改差异，再决定是否采用。采用时需要检查文档版本，以避免将基于旧内容形成的修改覆盖到用户已经更新的文档上。这是 AI 参与专业业务操作的一种具体实现，而不是将 AI 产生的每一段文字都直接视为正式文档内容。</p>
+<figure class="fig"><img src="../../assets/img/3c46dd61-0a1a-5c70-8478-13ef336aef12.png" alt="图32-14（a） AI 理解需求并提交文档修改提案" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-14（a） AI 理解需求并提交文档修改提案</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/5133c822-ca49-5d4b-94c3-5f56b10c18c0.png" alt="图32-14（b） 用户审阅文档差异并决定是否采纳" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-14（b） 用户审阅文档差异并决定是否采纳</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/3d16c20c-313d-5326-968d-2cadf1a9e0f0.png" alt="图32-14（c） 修改采纳后的文档呈现" loading="lazy" decoding="async"><figcaption><span class="fig-txt">图32-14（c） 修改采纳后的文档呈现</span></figcaption></figure>
+<p>图32-14展示了一次真实的文档修改活动：用户要求在数学学习资料末尾增加一道典型例题，AI 提交修改提案，用户通过差异视图审阅并采纳，文档随后呈现新增的公式和符号表，界面同时保留撤销上次采用的入口。这个过程使 AI 的内容生成与专业应用的可靠写入能够相互配合。</p>
+<p>本书的书稿就是 PIOS 所管理的一类实际工作对象。作者可以通过工作区维护书稿结构、图形资源和具体内容，并利用不同的 AI 交互环境开展研究与写作。不过，这并不意味着本书的全部创作活动都在 PIOS 的内嵌会话中完成，也不意味着已经在产品内部实现了本书所讨论的全部认知管理能力。将文档工作台与 AI 执行环境集成，为这些活动提供了一种工程形态；具体采用哪一种交互入口，仍然可以由实际工作需要及运行条件决定。</p>
+<h3 id="从自行建设到复用成熟的-ai-harness" tabindex="-1">从自行建设到复用成熟的 AI Harness<a class="heading-anchor" href="#从自行建设到复用成熟的-ai-harness" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在为 PIOS 建设 AI 交互能力的过程中，作者最初曾尝试基于 Pi Agent Framework 自行组织 AI 执行环境。这条技术路线可以让应用建设者对执行流程拥有更多的设计自由，但也需要处理模型接入、工具调用、会话组织、权限审批及异常处理等大量通用问题。随着研发工作的推进，作者发现，在 PIOS 当时的业务目标及研发条件下，自行组织的执行环境所达到的综合使用效果，与直接集成成熟 AI Harness 的方式仍然存在较大差距。</p>
+<p>这并不是一项针对不同 AI Framework 的通用性能评测，项目也没有通过统一的实验条件证明其中一种框架在所有场景下都具有优势。对于 PIOS 而言，需要首先考虑的是，它希望为文档工作提供怎样的 AI 能力，以及这些能力是否值得由应用自身承担建设和维护成本。当成熟的执行环境已经能够支持所需的主要交互及执行活动时，复用这些能力可以使 PIOS 更加集中于自身的专业业务设计。</p>
+<p>项目随后采用了基于 Codex App Server 的集成方案。PIOS 负责自身的工作台、工作区及会话引用、文档业务能力和相应的权限设计，而通用 AI Harness 负责其原生的认证、模型交互、会话历史、工具执行及审批等机制。两者之间需要建立明确的工程连接，使应用可以呈现 AI 的交互过程，并在需要的时候通过业务接口提供专业文档能力。PIOS 并不因此取得对 Harness 内部所有状态及行为的完全控制权。</p>
+<figure class="fig"><img src="../../assets/img/283df5b7-1337-5c67-93f3-144282debf9b.svg" alt="PIOS 与成熟 AI Harness 的职责划分" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-15</span><span class="fig-txt">PIOS 与成熟 AI Harness 的职责划分</span></figcaption></figure>
+<p>图32-15所表达的职责划分与 TimeBank 存在一定的共性：两个应用都将专业业务能力与通用 AI 执行能力相对分离，但在交互方式上采用了不同的选择。TimeBank 保留了独立的 App 和外部 ChatGPT 交互环境，PIOS 则将 AI 对话纳入自身的文档工作台。对于需要频繁查看、讨论和修改相同工作对象的场景，这种集成能够减少界面之间的信息搬运，但同时也引入了本地执行环境、交互集成及会话管理等新的工程成本。</p>
+<p>在这一技术路线的研究过程中，PIOS 还曾经通过同机实验验证在 PIOS 与 Codex Work 之间延续同一个会话的可行性。不过，实际应用中还需要考虑多个客户端之间的会话使用权、交接状态和额度归属。综合这些条件之后，项目选择为 PIOS 使用独立的 Codex Home，原先跨客户端直接继承同一会话的设计不再作为产品目标。这次实验所验证的技术可能性与最终采用的产品设计，需要分别理解。</p>
+<h3 id="利用-ai-持续改善软件" tabindex="-1">利用 AI 持续改善软件<a class="heading-anchor" href="#利用-ai-持续改善软件" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>PIOS 的另一条实践线索来自其自身的研发活动。随着作者使用这个工作环境开展实际工作，早期设计中未能充分考虑的问题不断出现。一份只有少量文字和插图的 Markdown 文档能够顺利编辑，并不意味着同样的编辑机制能够在包含大量插图的长篇书稿上提供相同的体验。在使用 PIOS 编写本书的过程中，大文档的图片操作、文字输入以及自动保存等活动都成为需要进一步研究的工程问题。</p>
+<p>在这些问题的处理过程中，作者利用 AI 工具分析软件的实现、研究可能的改进方法、修改代码并开展测试。例如，项目曾发现图片点选路径存在重复的全文 DOM 到 Markdown 转换。在大文档中，原本只是选择一幅图片的交互活动，却可能多次触发与整篇文档相关的计算。项目通过缓存文档信息及复用快照，将这个操作路径中的全文转换次数从十五次减少为一次，并使滚动过程不再需要进行此类转换。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表32-2</span><span class="fig-txt">PIOS 大文档编辑性能优化的部分实际记录</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>优化对象</th>
+<th>原有实现或测试结果</th>
+<th>优化后的实现或测试结果</th>
+<th>记录范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图片点选</td>
+<td>15 次全文转换</td>
+<td>1 次全文转换</td>
+<td>Windows，大文档，0.5.5–0.5.6</td>
+</tr>
+<tr>
+<td>图片旋转</td>
+<td>重建文档并进行全文转换</td>
+<td>就地修改目标图片的 IR 标记</td>
+<td>Windows，0.5.5–0.5.6</td>
+</tr>
+<tr>
+<td>中文输入提交至下一帧</td>
+<td>92–128 ms</td>
+<td>13–14 ms</td>
+<td>Apple Silicon，0.6.2，模拟输入提交</td>
+</tr>
+<tr>
+<td>Markdown 自动保存</td>
+<td>全文转换参与编辑保存路径</td>
+<td>后台转换、合并保存，默认停手约 30 秒后保存</td>
+<td>Apple Silicon，0.6.1–0.6.4</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>表32-2所列内容来自项目中不同版本及测试场景的研发记录，不能将这些结果相加或作为整个应用的统一性能提升指标。其中图片点选与旋转的改进获得过作者实际使用确认，中文输入的时间数据则来自真实大文档隔离副本上的模拟输入提交测试。自动保存的调整也需要在编辑流畅性、保存及时性以及文档内容完整性之间取得平衡。对于真实输入法和不同设备上的使用效果，仍然需要继续观察。</p>
+<p>优化过程中还有一些仅靠性能数字无法发现的问题。例如，图片旋转功能改为局部修改之后，项目还需要确认没有标题标记的 SVG 图片能否正确处理，目标图片的引用是否会被破坏，以及修改之后其他正文内容是否仍然保持不变。对于文档工具而言，性能改进不能以内容丢失为代价，因此项目同时利用实际编辑器的转换结果及回归测试检查修改范围。这些具体的验收条件与实现方式本身同样重要。</p>
+<p>AI 的参与也使软件的交互设计能够在实际使用中逐渐得到完善。PIOS 曾经将私密库管理与原有的工作台分开考虑，当作者实际切换不同区域时，发现菜单栏、侧栏布局和目录操作等体验存在差异。后续设计逐步将两种区域的界面组织方式统一，使用户可以在熟悉的工作台中查看不同类型的文档资产，同时保留各自所需要的安全约束。这些问题并非一定能够在建设初期通过需求分析完整发现，而是在软件被持续使用之后获得了更加明确的改进依据。</p>
+<p>对于这一类研发活动，AI 能够帮助作者将使用感受进一步转化为需要调查的具体问题，并参与实现和验证。但从发现问题到确认软件得到改善，仍然需要区分实际观察、候选原因、代码修改和最终使用效果。项目中的部分版本通过了专项测试及安装包验证，同时也保留了未通过的其他回归项目及尚待完成的真实场景验收。这样才能使每次改进所获得的工程认识具有明确的证据边界，而不仅仅依赖 AI 对任务完成情况的描述。</p>
+<h3 id="从真实业务活动到新的应用能力" tabindex="-1">从真实业务活动到新的应用能力<a class="heading-anchor" href="#从真实业务活动到新的应用能力" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>随着本书主体内容逐步完成，作者开始尝试将部分章节以网络专栏的形式进行发布。在这一过程中，原本能够在 PIOS 中正常阅读和编辑的文档，进入外部内容发布平台之后，又遇到了新的内容迁移问题。例如，某些内容发布平台未能正常显示 SVG 图片中的文字，而文档中采用相对路径引用的本地图片，也无法直接成为网络文章中的可访问资源。这些问题并没有出现在 PIOS 最初的需求设计中，而是在作者使用软件开展新的业务活动时被发现的。</p>
+<p>作者与 AI 围绕这些问题开展了一系列小规模实验。首先通过包含多种字体的 SVG 图片检查发布平台的渲染表现，随后通过文字转曲验证矢量图的兼容性问题是否能够得到解决。在研究图片资源的访问方式时，作者进一步提出，如果发布平台能够自行将外部图片转存到其图床，那么 PIOS 可能并不需要建设长期运行的图片存储服务。通过一张网络图片进行测试，作者观察到平台在预览阶段已经将图片地址转换为自身域名下的地址。</p>
+<p>这些实验为新的产品能力提供了设计依据。作者与 AI 随后形成了发布桥接器（Publishing Bridge）的建设方案：在保留原始文档及图片资源的前提下，对需要发布的 SVG 图片进行文字转曲，通过临时资源服务提供图片访问能力，并生成采用网络资源地址的 Markdown 文档。外部访问链路由用户自行配置，PIOS 不需要为此建设完整的内容发布平台。</p>
+<p>从作者在网络发布过程中发现问题，到与 AI 共同分析原因、开展技术实验、确定解决方案，再到由 AI 完成软件功能的实施，并最终成功满足实际的文档发布需求，整个过程大约经历了60分钟。这里所记录的并不是一次代码生成任务的耗时，而是从真实业务需求产生到软件完成相应演进的完整周期。对于具有传统软件研发经历的作者而言，这样的变化在过去是很难想象的。</p>
+<p>这一实践使我们有机会重新思考软件研发与业务活动之间的关系。在传统的软件建设过程中，业务人员往往需要在既有的软件能力范围内组织自己的工作，对于暂时无法满足的需求，则需要通过额外的人工操作进行弥补，或者等待后续的软件版本。而当 AI 大幅降低需求分析、技术研究及工程实施的成本之后，改变软件本身可能逐渐成为解决业务问题的一种日常选择。</p>
+<p>在这样的工作方式下，应用不再仅仅是承载业务活动的工具，业务活动本身也成为驱动应用持续演进的重要力量。人在使用软件的过程中发现问题、形成新的业务认识，AI 将这些认识进一步转化为可以实施的工程方案，而新的软件能力又能够迅速回到业务活动中接受检验。这种不断发生的循环，正在改变软件与其使用者之间的关系，也使应用与业务共同成长成为一种具有现实可行性的建设方式。</p>
+<h3 id="重新审视私密区的安全设计" tabindex="-1">重新审视私密区的安全设计<a class="heading-anchor" href="#重新审视私密区的安全设计" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>与前面的实现优化相比，PIOS 的私密区重构涉及对原有设计假设的重新研究。在早期设计中，作者希望将部分文档放到专门的私密目录中，并通过规则要求 AI 不访问这些文档。这种方式可以表达应用建设者对于 AI 行为的期望，也可以指导 AI 在一般业务活动中选择适当的操作范围，但如果底层执行环境仍然具有读取相关明文文件的能力，单纯依赖规则就不能形成可靠的安全边界。</p>
+<p>在本书关于业务策略、能力接口和安全治理的研究过程中，我们一直强调需要区分对 AI 行为的指导与程序所实施的强制约束。将这一认识重新应用于 PIOS，私密区的建设目标就发生了变化：除了向 AI 说明哪些文档不应读取，还需要在实际的资产存储、文档访问和解密机制中建立相应的边界，使专业应用所提供的 AI 文档能力不能直接取得私密文档的内容。</p>
+<p>项目最终将 Private Vault 作为独立的加密资产存储机制进行建设。私密文档及其附件、目录组织等信息由相应的加密机制管理，用户在需要使用私密资产时主动解锁，并通过受控的私密文档工作环境阅读和编辑。与此同时，AI 所使用的专业文档工具仍然面向共享区，私密区的文档能力不会因为采用了类似的操作界面，就被作为相同的 AI 工具提供出去。</p>
+<figure class="fig"><img src="../../assets/img/4c7ab2a8-8365-59f3-af56-e1b8f9d149dc.svg" alt="PIOS 私密区安全假设与工程边界的变化" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-16</span><span class="fig-txt">PIOS 私密区安全假设与工程边界的变化</span></figcaption></figure>
+<p>加密资产存储并不能单独解决所有运行期间的安全问题。在文档被用户解锁之后，应用仍然需要处理明文内容，并使编辑器能够正常工作。因此，PIOS 还对共享区与私密区的渲染及访问环境进行了区分，使私密区采用独立的安全域、受控的访问接口以及相应的锁定与清理机制。当前私密区虽然也保留了 AI Chat，但该会话不携带文档内容，不提供文档编辑工具，并与共享区文档会话分开管理。用户主动向 AI 提供信息则属于另一种业务操作，需要由用户自行判断。</p>
+<p>在私密区的交互设计中，PIOS 还对屏幕截图进行了限制，以减少用户阅读和编辑私密内容时可能产生的信息泄露。按照当前产品的设计，私密区不支持截图，因此本节不再提供这一部分的实际界面。截图限制是对加密存储及访问控制的进一步补充，并不能代替对运行环境和其他信息泄露渠道的安全治理。</p>
+<p>在资产管理方面，PIOS 还尝试通过相同的工作区同步操作管理共享文档及允许同步的私密库密文。这样可以减少用户在两个区域之间切换时需要理解的额外操作，但不代表它们具有相同的内容访问权限。项目已经开展了本地加密库、密文同步及成品运行等方面的测试，真实 GitHub 跨设备同步仍有待完整验收。对于宿主设备被控制、运行期间的明文泄露以及其他更广泛的安全威胁，也不能仅依据这一设计或已有功能测试作出全面安全的结论。</p>
+<p>这一重构的价值在于，本书研究所形成的认识改变了实际软件的设计。原先对于私密区的研究更多地集中在 AI 应当如何遵守规则，后来则进一步关注软件如何管理数据、权限及解密后的内容。用户所期望的操作体验没有因此被放弃，研发工作反而需要进一步解决不同安全域如何复用文档工作台的问题。业务要求与技术实现之间的这种相互影响，是软件研发过程中值得持续研究的内容。</p>
+<h3 id="从产品建设到跨项目复用" tabindex="-1">从产品建设到跨项目复用<a class="heading-anchor" href="#从产品建设到跨项目复用" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>按照作者的后续研发经验，Private Vault 的相关设计及实现还成为了另一个项目的建设基础。虽然这里暂不展开那个项目的具体业务和复用范围，但这段经历使我们能够从实际软件建设出发理解第27章所研究的复用方式：一个具有独立职责的工程能力，首先可以在具体的业务条件下得到建设和验证，随后再根据其他项目的需求，研究其设计、实现或验证方法是否具有迁移价值。</p>
+<p>从 PIOS 的发展过程来看，最初的需求只涉及 AI 生成内容的迁移，随后逐渐扩展到文档版本管理、工作区内的人机协作，以及不同类型知识资产的管理。实际使用产生的新需求、技术选择所受到的约束，以及人和 AI 在研发中形成的认识，共同影响了软件后续的发展。这些活动所获得的成果既可能是用户能够直接感知的功能，也可能是可以在其他工程中继续利用的技术能力或设计认识。</p>
+<p>PIOS 与 TimeBank 所采用的工程形态并不相同，但它们的研究过程都依赖于实际问题的持续发现及相应经验的积累。当多个项目不断发展，同时又存在不同的 AI 会话、执行环境和研发活动时，如何使其中具有长期价值的认识得到继承，并在新的业务问题中得到正确利用，就会成为一个具有独立价值的设计问题。下一节将通过 PraxisBank 的建设过程，研究业务认知及认知资产如何在工程中获得相对独立的生命周期。</p>
+<h2 id="323-praxisbank生长于-ai-工作环境中的认知管理平台" tabindex="-1">32.3 PraxisBank：生长于 AI 工作环境中的认知管理平台<a class="heading-anchor" href="#323-praxisbank生长于-ai-工作环境中的认知管理平台" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="从-ai-工作环境中的问题出发" tabindex="-1">从 AI 工作环境中的问题出发<a class="heading-anchor" href="#从-ai-工作环境中的问题出发" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>与 TimeBank 和 PIOS 相比，PraxisBank 的建设有着不同的起点。前两个应用都有相对明确的传统业务对象，可以在原有的软件能力基础上逐渐引入 AI。PraxisBank 所要解决的问题，则是在持续使用 AI 开展研究、设计和软件研发的过程中才逐渐显现出来的。随着人与 AI 共同处理的项目越来越多，单次对话已经难以承载一个长期项目所涉及的全部讨论、设计决定、实施进展和后续工作。这些认识往往具有超越一次 AI 会话的业务价值，但当时的工作方式还缺少适合管理它们的独立机制。</p>
+<p>例如，在一个软件研发项目中，作者可能先在 Chat 环境中与 AI 讨论某项新的业务需求，比较不同的实现方式，逐渐确定需要建设的内容以及相关技术约束。当讨论达到一定成熟程度之后，再将这些认识整理成一份文档，交给另一个具有工程执行能力的 AI 工作环境。实施过程中又可能发现新的技术问题，改变原有设计，或者产生需要进一步研究的业务需求。这些变化还需要重新回到讨论环境，才能成为后续研究的依据。</p>
+<p>在这个过程中，整理和传递信息并不是项目本身的建设目标，而是为了使不同的 AI 工作环境能够继续参与同一个项目所付出的额外劳动。如果只是将讨论过程完整复制给另一个会话，新会话仍然需要从大量历史信息中识别当前有效的认识。原有讨论中的一些方案可能已经被否定，实施状态也可能已经发生变化。因此，真正需要继承的并不是所有对话内容，而是当前对于项目的理解，以及能够解释这些理解的必要依据。</p>
+<p>PraxisBank 最初正是围绕 Chat 与 Work 两种工作方式之间的认知交接问题开展建设的。作者希望能够为一个持续发展的项目建立独立的认知载体，使不同的 AI 会话在开始工作之前可以获得已经形成的认识，在产生具有持续价值的新认识之后又可以将其保存下来。这样，人的讨论与 AI 的工程执行仍然可以在不同的工作环境中进行，而项目认知的生命周期则不必随着某一个会话的结束而结束。</p>
+<figure class="fig"><img src="../../assets/img/97cab859-65dc-5da0-92df-2423ae93fcca.svg" alt="从会话间的信息交接到独立的项目认知管理" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-17</span><span class="fig-txt">从会话间的信息交接到独立的项目认知管理</span></figcaption></figure>
+<p>这里需要特别说明，PraxisBank 并不以替代 AI 客户端的会话历史、宿主记忆或工程工作区为建设目标。一个执行环境仍然需要管理自己的会话、工具和任务状态，专业应用仍然需要管理实际的业务数据及工作成果。PraxisBank 主要负责使已经形成的项目认识能够被保存、重新取得和持续更新。至于某一次执行是否可以从原有位置恢复，还取决于相应的执行环境及实际业务状态，不能仅通过加载项目认知来保证。</p>
+<h3 id="为项目建立独立的认知载体" tabindex="-1">为项目建立独立的认知载体<a class="heading-anchor" href="#为项目建立独立的认知载体" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在 PraxisBank 的实际工程设计中，项目本身成为认知管理的基本对象。项目可以是软件研发、研究探索或其他持续开展的活动，并不要求在创建时已经确定完整的需求和实施计划。项目的目标、设计认识、已经作出的决定以及未解决的问题，可以随着人与 AI 的讨论和实际工作逐渐得到补充。不同类型的项目也可以采用不同的认知组织方式，以适应自身的业务特点及信息需求。</p>
+<p>为了支持这一设计，PraxisBank 使用 Profile 描述项目认知所采用的组织结构，并通过 Context 保存当前阶段已经形成的项目认识。AI 在了解项目情况之后，可以按照相应的认知组织要求提炼内容；当已有结构不足以表达新的认识时，还可以根据实际需要研究 Profile 的调整。Profile 与 Context 分别具有版本，发生结构变化时，需要保证新结构与相应的认知内容能够一致地保存。这使认知组织方式本身也能够随着项目的发展而演进。</p>
+<p>项目认知的更新采用完整快照的方式。每次有效提交形成新的 Context 版本，保留在当时已经获得的认识，而不是不断覆盖同一份文档。这样可以在需要继续工作时获取当前版本，也可以在回顾项目演进时读取历史版本，研究某项设计决定是怎样形成的。对于曾经采用、后来又被否定的技术方案，历史快照及保留的决策理由还可以帮助后续的 AI 理解为什么不应在条件没有变化时重复提出相同建议。</p>
+<figure class="fig"><img src="../../assets/img/0a0c07c6-8f4d-5cea-a9a9-762eecaf0d99.png" alt="PraxisBank 中的实际项目与 Human View" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-18</span><span class="fig-txt">PraxisBank 中的实际项目与 Human View</span></figcaption></figure>
+<figure class="fig"><img src="../../assets/img/69f38676-ae25-5ca5-b398-716fe416359a.png" alt="项目待办事项及认知版本历史" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-19</span><span class="fig-txt">项目待办事项及认知版本历史</span></figcaption></figure>
+<p>图32-18和图32-19所展示的是本书创作期间保存的历史状态。前者在同一个界面中呈现了项目类型、Context 与 Profile 的版本、阶段摘要和下一步工作，后者则展示了待办事项以及多个历史版本的提交说明。读者可以借助这些信息理解当时的工作进展，并追溯研究方向及写作安排的变化。这里展示的版本是截图时所保存的历史记录，而不是本书完成时的最新状态。 界面中的无关项目及账户信息已作脱敏处理。</p>
+<p>为了使项目认知能够在多个执行环境中得到可靠利用，服务端需要负责身份识别、项目归属、认知结构及版本一致性。提交时对预期版本进行检查，并通过事务及请求标识保护写入过程。假设两个独立的 AI 会话读取了同一个版本，其中一个会话已经提交了新的认识，另一个会话就不能在未考虑这些变化的情况下直接覆盖它。发生版本冲突时，需要重新取得当前认知，分析各自形成的认识及其关系，再决定怎样组织新的快照。</p>
+<p>这与本书关于业务认知生命周期及数据一致性的研究具有直接联系。认知更新既涉及对业务语义的理解，也涉及程序能够确定处理的状态及约束。在 PraxisBank 中，语义提炼、合并和研究回顾主要由宿主 AI 完成，服务端则为这些活动提供稳定的认知读写能力及版本保护。服务端能够验证某一次提交是否满足结构和版本条件，却不能仅根据这些条件判断其中的业务认识是否正确；对于具有重要影响的设计决定，人仍然需要参与相应的判断。</p>
+<h3 id="人与-ai-如何利用同一份项目认知" tabindex="-1">人与 AI 如何利用同一份项目认知<a class="heading-anchor" href="#人与-ai-如何利用同一份项目认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>如果一个软件的主要业务对象是供 AI 在工作过程中利用的认知，那么它的人类操作界面应该采用怎样的设计？这是 PraxisBank 在建设过程中遇到的一个具有代表性的问题。对于 AI 而言，完整的项目认知可能需要保存大量设计细节、决策理由、验证记录及工程约束；对于项目的建设者而言，日常查看时却往往更关心当前研究方向、已经取得的成果、还没有解决的问题，以及接下来可以开展的工作。</p>
+<p>PraxisBank 将 Unified Project Knowledge 作为项目认知的统一来源，在此基础上为人类提供 Human View。这里的 Human View 并不是另外维护的一份人工项目报告，而是面向观察需求形成的只读表达。项目的认知更新仍然通过 AI 工作环境中的业务活动进行，Portal 则使人能够在不启动相应 AI 会话的情况下查看已经保存的认识及项目状态。当前 Human View 的基础呈现主要采用结构化投影方式，并不是每次打开界面都重新调用模型生成一份报告。</p>
+<figure class="fig"><img src="../../assets/img/f2884314-2675-5643-a4bb-c8f92d629403.svg" alt="统一项目认知及其不同使用方式" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-20</span><span class="fig-txt">统一项目认知及其不同使用方式</span></figcaption></figure>
+<p>实际使用中，Human View 也需要随着人的观察需求不断调整。例如，在一个已经持续实施了一段时间的项目中，如果将全部历史实施事项不断累积并展示出来，最近发生的重要变化可能反而难以发现。项目曾针对这一问题区分近期进展与当前实施状态，使尚未完成或受到阻碍的工作不会仅仅因为发生时间较早而从需要关注的信息中消失。这一调整不需要重新建立一套项目认知，而是需要重新研究怎样利用现有认知回答人的信息需求。</p>
+<p>第八章从一般的业务应用出发研究了认知投影的设计价值，而 PraxisBank 将认知管理本身作为核心业务，使这一设计问题更加容易观察。对同一份认知的理解、组织和利用，可以分别面向 AI 的业务执行及人的信息获取需求。未来还可以根据不同角色及实际工作目标研究更加灵活的表达方式，但不能将这些可能性理解为当前已经具备任意角色的自动投影能力。具体的投影范围、信息来源及呈现方式仍然需要结合实际实现进行判断。</p>
+<h3 id="超越项目-context-的认知生命周期" tabindex="-1">超越项目 Context 的认知生命周期<a class="heading-anchor" href="#超越项目-context-的认知生命周期" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>随着 PraxisBank 在真实项目中的持续使用，另一个问题逐渐显现出来：项目所形成的认识并不都具有相同的生命周期。有些认识主要用于描述当前项目，例如已经确定的设计方案、实际实施状态和需要继续研究的问题；另一些认识则可能对未来的多次业务活动产生影响，例如经过实践确认的部署规范、文档编写要求、技术研究方法及质量验证经验。后者即使是在某个项目中形成，也不一定只服务于当前这个项目。</p>
+<p>如果将所有长期有效的规范及方法都保存在完整的项目 Context 中，每次加载项目就可能需要同时取得大量与当前任务无关的信息。对于具有跨项目参考价值的方法，还需要在不同项目中重复保存和维护。当这些方法发生变化时，又会产生版本一致性问题。PraxisBank 因此开始研究一种具有独立身份、版本及生命周期的认知对象，使其能够在不同的业务活动中按实际需要取得和利用，这就是平台后来建设的 Cognitive Asset。</p>
+<p>在实际设计中，项目 Context 侧重表达项目当前的认识，认知资产则用于保存具有后续利用价值的独立认识。认知资产可以归属于某个项目，也可以归属于用户；前者用于管理与特定项目有关的长期认识，后者可以在该用户的不同项目或非项目任务中使用。归属范围决定资产属于谁及相应的访问边界，而它可能适用于哪些业务活动，则需要通过资产本身的召回条件及正文来描述。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表32-3</span><span class="fig-txt">PraxisBank 中项目 Context 与 Cognitive Asset 的主要区别</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>Project Context</th>
+<th>Cognitive Asset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要用途</td>
+<td>延续对当前项目的理解</td>
+<td>保存具有持续利用价值的认识</td>
+</tr>
+<tr>
+<td>认知组织</td>
+<td>按项目 Profile 形成完整快照</td>
+<td>独立资产及版本，记录召回条件</td>
+</tr>
+<tr>
+<td>获取方式</td>
+<td>按项目加载或同步当前版本</td>
+<td>根据实际任务发现并按需读取</td>
+</tr>
+<tr>
+<td>归属与利用</td>
+<td>属于相应项目</td>
+<td>用户级或项目级归属，在授权范围内利用</td>
+</tr>
+<tr>
+<td>演进方式</td>
+<td>随项目认识变化提交新快照</td>
+<td>按独立资产的有效性、适用性及反馈更新或归档</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>认知资产的建设还需要区分不同认识所具有的权威程度。AI 在完成业务活动之后，可以主动总结有价值的经验，作为后续工作的参考；但是，某项经验是否应当成为必须遵守的规范，涉及人对业务要求及风险的判断。在 PraxisBank 的认知资产协议中，参考经验与经过人确认的约束具有不同的权威标识。服务端对约束的创建、修改及归档设置相应的确认要求，AI 不能仅根据自己的判断将一项经验升级为必须遵守的要求。</p>
+<figure class="fig"><img src="../../assets/img/9a4c9078-10de-5bdb-a181-c6c3056f5f9d.png" alt="PraxisBank 中的认知资产目录" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-21</span><span class="fig-txt">PraxisBank 中的认知资产目录</span></figcaption></figure>
+<p>图32-21中的认知目录来自本书的实际写作项目，其中分别组织了写作与书稿规范、结尾章与写作实践素材等认知资产。即使在同一个项目中，不同的资产也有各自的版本和适用情境。AI 在开始编写正文时需要取得写作规范，在研究本书自身的创作过程时则可以进一步取得相应的实践资料，而不必将所有认知资产的完整内容同时加载到每一次工作活动中。</p>
+<p>为了支持认知资产数量的持续增长，PraxisBank 进一步将归属（Scope）与目录组织（Catalog）分离。一个资产可以通过不同的目录被发现，而不需要为每一种分类复制一份正文。目录结构发生调整时，资产本身的身份及内容版本也不需要因此改变。通过这种设计，认知资产可以按照业务领域、活动类型或其他适合发现的方式进行组织，而实际归属关系仍然由独立的权限及数据约束管理。</p>
+<figure class="fig"><img src="../../assets/img/90289a21-babc-535a-b6ff-d9c03b5a3cdf.svg" alt="认知资产的归属与目录组织" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-22</span><span class="fig-txt">认知资产的归属与目录组织</span></figcaption></figure>
+<h3 id="从存储认知到正确利用认知" tabindex="-1">从存储认知到正确利用认知<a class="heading-anchor" href="#从存储认知到正确利用认知" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>对于认知资产而言，将正文可靠地保存下来只是建设工作的一个部分。更重要的问题是，当人与 AI 在新的业务活动中需要利用已经积累的认识时，AI 是否能够发现相应的资产，在合适的时机取得正文，并将其中的内容应用到实际工作中。PraxisBank 在这一方面经历了几次具体的设计调整，这些变化也使得本书关于认知召回与质量治理的讨论获得了真实的工程研究材料。</p>
+<p>认知资产的初期实现采用基于关键词的查找机制。服务端返回与查询匹配的资产描述，AI 再根据描述判断是否需要获取正文。这种方式的实现相对简单，也适合通过较小的工具集合建立认知保存与读取的基本闭环。不过，实际业务活动中的问题描述并不一定采用与资产描述相同的词语。如果检索结果没有包含适用的资产，AI 即使已经主动开展了查找活动，也可能无法正确利用本来已经保存的认识。</p>
+<p>在一次真实的技术选型讨论中，作者要求 AI 评估使用 SQLite 替代 PostgreSQL 的方案。新会话主动调用了认知资产查询能力，但针对数据库选型和架构决策等内容的检索没有返回结果。后续对照查询发现，以技术选型、技术方案或架构评审作为检索条件时，能够取得一项相关的用户级研究规范。这个案例表明，在当时的实现中存在词语差异导致的漏召回现象；它并不表明所有关键词检索都会失败，也不能说明宿主 AI 在所有任务中都能够主动发起查找。</p>
+<p>在资产规模尚小的条件下，项目随后采用了轻量索引及由 AI 判断适用性的方案，使服务端能够将资产名称、稳定标识、召回条件、权威及版本等必要信息交给 AI，而不需要同时传送全部认知正文。索引采用分页机制，明确表达是否还有后续内容。这样，AI 在了解当前任务之后可以根据索引判断需要读取哪些资产，降低单纯依赖查询关键词造成的发现遗漏。随着资产数量增加，还可以利用目录结构逐层取得相关索引，减少每次工作需要处理的发现信息。</p>
+<figure class="fig"><img src="../../assets/img/65f02ad9-2ae4-5eea-903c-2bea49bb5ea6.png" alt="写作规范认知资产的详情及读取记录" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-23</span><span class="fig-txt">写作规范认知资产的详情及读取记录</span></figcaption></figure>
+<p>图32-23展示的是本书写作规范的实际资产详情。该资产属于当前项目，权威标识为参考，具有独立的第四版，并记录了适用的召回条件。截图中还显示了截至当时通过 MCP 读取正文的累计次数为28次，覆盖3天。这里的读取统计不包括人在 Portal 中的浏览，也不能据此判断规范被遵守了28次。这样的观察信息可以帮助人了解认知是否曾被取得，并为进一步研究实际利用效果提供依据。</p>
+<figure class="fig"><img src="../../assets/img/da57ba63-271b-55c5-8072-84e09aa366e1.svg" alt="PraxisBank 中认知资产的渐进式召回机制" loading="lazy" decoding="async"><figcaption><span class="fig-no">图32-24</span><span class="fig-txt">PraxisBank 中认知资产的渐进式召回机制</span></figcaption></figure>
+<p>目前的生命周期设计采用目录、层级索引及正文相分离的召回方式，同时使经过人确认的约束在根目录信息中保持可见。当目录不适用或信息不完整时，还可以通过扁平索引补充发现。这些机制能够为宿主 AI 提供更加明确的工作依据，但它们并不能保证 AI 每次都选择正确的资产，也不能保证 AI 在读过资产之后一定按照其中的要求开展工作。召回机制的工程正确性与 AI 实际利用认知的效果，需要通过不同的验证方式进行评价。</p>
+<p>PraxisBank 还对认知资产的读取事实进行记录，并通过 Review 和 Harvest 协议研究业务活动中是否形成了值得保留的新认识。这里的 Harvest 并不是要求 AI 每完成一次任务都创建新的资产，而是根据后续利用价值判断已有资产是否需要更新、是否存在值得独立保存的认识，以及哪些经验暂时不值得进一步沉淀。对于人发现的资产内容问题，Portal 可以帮助形成带有版本及资产标识的修正请求，交由 AI 结合业务认识及权限要求处理。</p>
+<p>截至本次研究所依据的项目记录，认知资产相关的接口、权限隔离、目录及分页等机制已经完成相应的程序验证，并在生产环境中对内部账号开放。生命周期版的生产检查记录包含33项目录相关检查通过的结果。不过，真实新会话是否能够稳定地发现并利用适用认知，以及 Harvest 所获得的内容是否具有持续业务价值，仍有专门的行为验收工作需要开展。这也是项目对外表达时将已经实现、正在验证和长期研究方向分开说明的原因。</p>
+<h3 id="在本书的创作过程中利用-praxisbank" tabindex="-1">在本书的创作过程中利用 PraxisBank<a class="heading-anchor" href="#在本书的创作过程中利用-praxisbank" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>PraxisBank 不仅是本书所研究的一个实际工程案例，也是本书创作过程中所使用的认知管理工具。对于一项需要经历大量讨论、逐章形成研究成果并持续修订的工作，某个具体的 AI 会话可能随时结束，而项目本身仍然需要继续发展。通过保存书稿研究方向、已经确认的概念、写作规范、章节进度及后续研究问题，可以使新的 AI 会话在开始工作之前获得必要的项目认识，而不必要求作者每次都重新介绍整本书的建设情况。</p>
+<p>在本书的实际创作过程中，曾有一次写作会话因为达到长度上限而无法继续使用。新的会话读取了 PraxisBank 中已经保存的项目 Context，并据此恢复研究方向、当前写作进度及有关规范的引用，随后从文件库取得所需书稿，继续开展章节修订和后续写作。此次恢复并没有重新获得原会话的完整历史，也没有恢复尚未保存的认知或原有工具运行状态；它所继承的是当时已经形成并持久化的项目认识，以及可以重新取得的实际工作资料。</p>
+<p>这一经历使我们能够更加具体地理解项目生命周期与 AI 会话生命周期相分离的意义。人的研究活动可以跨越多次会话、不同的工作环境及软件版本持续进行，已经确认的认识也可以成为新的工作活动的起点。不过，能否取得符合要求的研究成果，还取决于认知保存的完整性、资产发现与召回、原始材料的取得，以及后续工作中的质量检查。认知持久化为连续工作提供了必要支持，而不是对后续工作质量的自动保证。</p>
+<h2 id="324-从实际问题到共同的研究基础" tabindex="-1">32.4 从实际问题到共同的研究基础<a class="heading-anchor" href="#324-从实际问题到共同的研究基础" aria-label="本节链接" tabindex="-1">#</a></h2>
+<h3 id="三个项目所经历的不同变化" tabindex="-1">三个项目所经历的不同变化<a class="heading-anchor" href="#三个项目所经历的不同变化" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>回顾这三个项目的建设过程，可以发现它们对于 AI 的需求并不具有相同的起点。TimeBank 已经具备独立的家庭任务和时间管理能力，AI 的参与使原有的学习活动获得了新的处理方式。PIOS 最初解决的是使用 AI 时产生的内容迁移问题，随后逐渐将 AI 引入文档工作环境。PraxisBank 则将人与 AI 共同工作过程中形成的认知作为主要业务对象，尝试为这种新出现的工作需求提供相应的软件支持。</p>
+<p>这种差异还可以帮助我们理解软件业务对象的变化。对于 TimeBank 而言，任务、题目和实际作答都是人们原本就能够理解和管理的业务对象；对于 PIOS 而言，文档仍然是主要的工作对象，但文档的形成和演进越来越多地受到 AI 参与的影响。PraxisBank 则需要进一步研究，哪些在讨论和执行过程中形成的认识具有独立的业务价值，以及如何对这些认识进行组织、维护和持续利用。</p>
+<figure class="tbl"><figcaption class="tbl-cap"><span class="fig-no">表32-4</span><span class="fig-txt">三项实践中的业务变化与工程研究重点</span></figcaption><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>最初需要解决的问题</th>
+<th>实际建设过程中出现的新需求</th>
+<th>尚需继续研究的代表性问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TimeBank</td>
+<td>管理孩子使用 iPad 的时间</td>
+<td>AI 参与学习任务设计及学习结果分析</td>
+<td>教学策略的持久化、开放题评分及学科学习认知</td>
+</tr>
+<tr>
+<td>PIOS</td>
+<td>保存并继续使用 AI 生成的复杂文档内容</td>
+<td>文档版本管理、工作区协作及私密资产保护</td>
+<td>实际协作体验、跨设备同步及安全边界验证</td>
+</tr>
+<tr>
+<td>PraxisBank</td>
+<td>在不同 AI 会话和工作环境之间继承项目认识</td>
+<td>项目认知持久化、Human View 及独立认知资产</td>
+<td>认知召回与实际遵循、Harvest 的持续利用价值</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>表32-4所归纳的并不是三个应用各自应该达到的目标形态，而是当前实践中已经出现的问题及仍然值得研究的内容。对于 TimeBank，现有的家庭业务可以在不使用 AI 的情况下继续运行；对于 PIOS，可靠的文档编辑及资产管理仍然是产品的重要基础；对于 PraxisBank，认知的语义处理虽然主要由 AI 承担，但相应的身份、权限和版本管理同样需要可靠的软件实现。AI 的引入并没有消除这些专业软件能力的建设价值。</p>
+<h3 id="实际业务活动如何产生新的研发方向" tabindex="-1">实际业务活动如何产生新的研发方向<a class="heading-anchor" href="#实际业务活动如何产生新的研发方向" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>三个项目之间还存在一定的业务联系。TimeBank 的学习活动产生了对 AI 生成内容进行完整保存和编辑的需求，这成为 PIOS 的建设起点。随着文档工作和软件研发活动逐渐深入，人与 AI 在不同会话及执行环境之间继承已有认识的问题也变得更加突出。这些工作需求与 PraxisBank 所研究的问题存在直接联系。因此，原本发生在一个项目中的业务活动，有时也会为另一个项目提供值得研究的软件需求。</p>
+<p>从软件开发的角度来看，这种需求发现方式与直接根据产品功能规划开展建设有所不同。当作者发现学习任务需要更加灵活的内容设计时，可以首先与 AI 讨论具体的学习问题；当作者发现文档操作出现性能问题时，可以围绕实际操作及程序行为开展调查；当不同 AI 会话无法可靠地继承已经形成的认识时，则需要进一步研究新的认知组织及管理机制。每一次研究首先面对的是一个具体问题，而所获得的认识可能超越这个问题本身。</p>
+<p>PIOS 的私密区重构及 PraxisBank 的认知资产召回机制演进尤其值得关注。前者发现原有的安全假设不能充分保障预期的业务边界，因而改变了底层资产管理及访问设计；后者则在已经具有认知资产查询能力的情况下，发现实际任务仍然可能遗漏适用的认识，进而调整了资产发现方式。这两项变化都说明，已经完成某项功能的开发，并不代表相应的业务问题已经得到充分解决，实际使用仍然可以为研发提供新的认识。</p>
+<h3 id="从实践中获得研究依据" tabindex="-1">从实践中获得研究依据<a class="heading-anchor" href="#从实践中获得研究依据" aria-label="本节链接" tabindex="-1">#</a></h3>
+<p>在评价这三个案例时，我们还需要注意它们所提供的证据具有不同的性质。真实的产品界面可以帮助我们了解用户如何使用软件，任务记录及文档版本可以反映部分实际发生的业务活动，工程测试则可以验证特定条件下的程序行为。例如，PIOS 的大文档性能测试能够说明具体操作路径得到改善，但不能据此推断所有文档操作的性能；PraxisBank 的目录及权限检查能够验证相关程序机制，却不能直接证明 AI 已经能够稳定地遵循所有适用的认知资产。</p>
+<p>书中的理想化设计与实际产品之间的差异，也应该作为研究材料保留下来。TimeBank 采用外部 ChatGPT 组织 AI 业务活动，PIOS 则根据文档工作需要集成成熟的 AI Harness。两种方案都与当时的运行环境、成本及使用体验有关，并不要求开发人员在其他业务场景中作出相同选择。未来这些现实条件发生变化时，现有的实现方式也可能需要重新研究，而已经获得的业务认识及经过验证的专业能力则有机会继续发挥作用。</p>
+<p>本书的研究与三个项目的建设在一定程度上是相互促进的。真实工作使我们发现值得研究的设计问题，在讨论中形成的认识又可以用于重新审视软件的建设方式。项目中尚未实施的设计、实际运行中的问题及已经完成的验证，分别为这个过程提供了不同的研究材料。由此积累起来的认识，并不只属于某一次研发活动，也使我们能够进一步思考其他软件建设中可能遇到的类似问题。</p>
+<p>不过，三个项目的实践经验本身还不足以回答所有应用建设问题。哪些设计认识具有跨项目的利用价值，哪些工程决策与具体业务条件有关，以及开发人员如何根据实际情况选择适当的认知管理、业务能力和 AI 执行方式，都需要进一步研究。下一章将以本章的实践材料及前面各篇的研究为基础，将这些认识组织成一套能够支持不同应用建设的开发框架，并讨论它在实际使用中需要保留的选择空间。</p>
+
+      </article>
+      
+      <nav class="pager" aria-label="篇章导航">
+  <a class="pager-card pager-prev" href="../../part-7-practice/index.html">
+<span class="pager-label">上一篇</span>
+<span class="pager-title">第七篇　真实项目与实践验证</span>
+<span class="pager-kind">第七篇</span>
+</a>
+  <a class="pager-card pager-next" href="../../part-7-practice/chapter-33/index.html">
+<span class="pager-label">下一篇</span>
+<span class="pager-title">第三十三章　从具体实践到通用开发框架</span>
+<span class="pager-kind">第七篇 · 第 33 章</span>
+</a>
+</nav>
+      <div class="doc-end">
+        <span class="doc-end-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cb4"/><stop offset="1" stop-color="#1f466d"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg-mark)"/><path d="M9.4 22.2 16 9.4l6.6 12.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="9.6" r="2.3" fill="#fff"/><circle cx="9.6" cy="22" r="2.3" fill="#fff"/><circle cx="22.4" cy="22" r="2.3" fill="#fff"/></svg></span>
+        <p>以上内容选自成书稿，更多章节请通过目录浏览。</p>
+      </div>
+    </div>
+  </main>
+  <aside class="toc" aria-label="本页目录">
+  <div class="toc-inner">
+    <p class="toc-title">本页目录</p>
+    <ul class="toc-list">
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#321-timebank从家庭时间管理到-ai-native-学习应用" data-toc-id="321-timebank从家庭时间管理到-ai-native-学习应用">32.1 TimeBank：从家庭时间管理到 AI Native 学习应用</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一个家庭生活中的问题出发" data-toc-id="从一个家庭生活中的问题出发">从一个家庭生活中的问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#从完成学习任务到研究学习本身" data-toc-id="从完成学习任务到研究学习本身">从完成学习任务到研究学习本身</a></li>
+<li><a class="toc-link toc-l3" href="#让-ai-进入已经存在的业务活动" data-toc-id="让-ai-进入已经存在的业务活动">让 AI 进入已经存在的业务活动</a></li>
+<li><a class="toc-link toc-l3" href="#理想化设计与现实中的工程选择" data-toc-id="理想化设计与现实中的工程选择">理想化设计与现实中的工程选择</a></li>
+<li><a class="toc-link toc-l3" href="#从实践中发现下一阶段的建设方向" data-toc-id="从实践中发现下一阶段的建设方向">从实践中发现下一阶段的建设方向</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#322-pios从内容无损迁移到-ai-integrated-document-ide" data-toc-id="322-pios从内容无损迁移到-ai-integrated-document-ide">32.2 PIOS：从内容无损迁移到 AI Integrated Document IDE</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从一个内容复制问题出发" data-toc-id="从一个内容复制问题出发">从一个内容复制问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#从文档编辑器到-document-ide" data-toc-id="从文档编辑器到-document-ide">从文档编辑器到 Document IDE</a></li>
+<li><a class="toc-link toc-l3" href="#将-ai-引入文档工作环境" data-toc-id="将-ai-引入文档工作环境">将 AI 引入文档工作环境</a></li>
+<li><a class="toc-link toc-l3" href="#从自行建设到复用成熟的-ai-harness" data-toc-id="从自行建设到复用成熟的-ai-harness">从自行建设到复用成熟的 AI Harness</a></li>
+<li><a class="toc-link toc-l3" href="#利用-ai-持续改善软件" data-toc-id="利用-ai-持续改善软件">利用 AI 持续改善软件</a></li>
+<li><a class="toc-link toc-l3" href="#从真实业务活动到新的应用能力" data-toc-id="从真实业务活动到新的应用能力">从真实业务活动到新的应用能力</a></li>
+<li><a class="toc-link toc-l3" href="#重新审视私密区的安全设计" data-toc-id="重新审视私密区的安全设计">重新审视私密区的安全设计</a></li>
+<li><a class="toc-link toc-l3" href="#从产品建设到跨项目复用" data-toc-id="从产品建设到跨项目复用">从产品建设到跨项目复用</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#323-praxisbank生长于-ai-工作环境中的认知管理平台" data-toc-id="323-praxisbank生长于-ai-工作环境中的认知管理平台">32.3 PraxisBank：生长于 AI 工作环境中的认知管理平台</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#从-ai-工作环境中的问题出发" data-toc-id="从-ai-工作环境中的问题出发">从 AI 工作环境中的问题出发</a></li>
+<li><a class="toc-link toc-l3" href="#为项目建立独立的认知载体" data-toc-id="为项目建立独立的认知载体">为项目建立独立的认知载体</a></li>
+<li><a class="toc-link toc-l3" href="#人与-ai-如何利用同一份项目认知" data-toc-id="人与-ai-如何利用同一份项目认知">人与 AI 如何利用同一份项目认知</a></li>
+<li><a class="toc-link toc-l3" href="#超越项目-context-的认知生命周期" data-toc-id="超越项目-context-的认知生命周期">超越项目 Context 的认知生命周期</a></li>
+<li><a class="toc-link toc-l3" href="#从存储认知到正确利用认知" data-toc-id="从存储认知到正确利用认知">从存储认知到正确利用认知</a></li>
+<li><a class="toc-link toc-l3" href="#在本书的创作过程中利用-praxisbank" data-toc-id="在本书的创作过程中利用-praxisbank">在本书的创作过程中利用 PraxisBank</a></li>
+</ul>
+</li>
+<li class="toc-item">
+<a class="toc-link toc-l2" href="#324-从实际问题到共同的研究基础" data-toc-id="324-从实际问题到共同的研究基础">32.4 从实际问题到共同的研究基础</a>
+<ul class="toc-sub">
+<li><a class="toc-link toc-l3" href="#三个项目所经历的不同变化" data-toc-id="三个项目所经历的不同变化">三个项目所经历的不同变化</a></li>
+<li><a class="toc-link toc-l3" href="#实际业务活动如何产生新的研发方向" data-toc-id="实际业务活动如何产生新的研发方向">实际业务活动如何产生新的研发方向</a></li>
+<li><a class="toc-link toc-l3" href="#从实践中获得研究依据" data-toc-id="从实践中获得研究依据">从实践中获得研究依据</a></li>
+</ul>
+</li>
+</ul>
+  </div>
+</aside>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索全书">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念与图表…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox">
+      <p class="sr-hint">输入关键词，搜索全书章节、概念与图表说明，支持多个关键词组合。</p>
+      <div class="sr-quick">
+<a class="sr-quick-link" href="../../foreword/index.html"><span class="sr-quick-no">卷首</span>前言　为什么要写这本书</a>
+<a class="sr-quick-link" href="../../part-1-paradigm/index.html"><span class="sr-quick-no">01</span>第一篇　软件研发范式的变化</a>
+<a class="sr-quick-link" href="../../part-2-cognition/index.html"><span class="sr-quick-no">02</span>第二篇　AI Native 应用的认知基础</a>
+<a class="sr-quick-link" href="../../part-3-architecture/index.html"><span class="sr-quick-no">03</span>第三篇　AI Native 应用架构</a>
+<a class="sr-quick-link" href="../../part-4-development/index.html"><span class="sr-quick-no">04</span>第四篇　从需求到实现的开发指南</a>
+<a class="sr-quick-link" href="../../part-5-governance/index.html"><span class="sr-quick-no">05</span>第五篇　工程规范与质量治理</a>
+<a class="sr-quick-link" href="../../part-6-evolution/index.html"><span class="sr-quick-no">06</span>第六篇　AI Native 产品的持续演进</a>
+<a class="sr-quick-link" href="../index.html"><span class="sr-quick-no">07</span>第七篇　真实项目与实践验证</a>
+      </div>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-foot-brand">AI Native 应用开发框架</span>
+    </div>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
